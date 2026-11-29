@@ -536,6 +536,11 @@ main {
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
 }
 
+.mv-select option {
+  background: var(--bg-vault-deep);
+  color: var(--text-cream);
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   margin-top: auto;
@@ -691,6 +696,10 @@ main {
 }
 
 @media (max-width: 1024px) {
+  .brand-wrap {
+    max-width: calc(100% - 56px);
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
