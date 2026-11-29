@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Multiverse Vault — Page 4: New Releases (css/new-releases.css)
+   ========================================================================== */
+
+.nr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.15rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.nr-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nr-pill {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-gold);
+  background: var(--bg-vault-deep);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.nr-pill:hover {
+  color: var(--gold-light);
+  border-color: var(--border-gold-strong);
+}
+
+.nr-pill.is-active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+  color: var(--text-dark);
+  border-color: transparent;
+}
+
+.nr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex: 1 1 260px;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.nr-search {
+  flex: 1 1 190px;
+  min-width: 0;
+  max-width: 280px;
+}
+
+.nr-sort,
+.nr-category {
+  width: auto;
+  min-width: 160px;
+  max-width: 100%;
+}
+
+.nr-badge-row {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.nr-badge-tag {
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(18, 11, 30, 0.88);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-primary);
+}
+
+.nr-price {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.nr-release-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.nr-coming-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.btn.is-added,
+.btn.is-preordered {
+  background: rgba(63, 163, 112, 0.2);
+  color: #8ee5b6;
+  border-color: rgba(63, 163, 112, 0.75);
+  box-shadow: none;
+}
+
+.nr-empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.nr-section-hidden {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .nr-controls {
+    flex-basis: 100%;
+    justify-content: stretch;
+  }
+
+  .nr-search,
+  .nr-category,
+  .nr-sort {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+}
