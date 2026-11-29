@@ -39,9 +39,9 @@
       category: "Manga",
       price: 1350,
       badge: "New Volume",
-      image: "../images/reader-panel-2.jpg",
-      imagePos: "25% center",
-      imageAlt: "Moon Courier carrying a glowing lantern across floating cosmic stones toward astral portals"
+      image: "../images/covers/nr-moon-courier.jpg",
+      imagePos: "center",
+      imageAlt: "Moon Courier cloaked messenger carrying a glowing antique-gold lantern across floating mossy stones toward a crescent moon and torii shrine"
     },
     {
       id: "ember-and-ash",
@@ -50,9 +50,9 @@
       category: "Webtoons",
       price: 1500,
       badge: "Collector",
-      image: "../images/category-webtoons.jpg",
-      imagePos: "50% center",
-      imageAlt: "Ember & Ash illuminated botanical grimoire glowing with golden embers"
+      image: "../images/covers/nr-ember-and-ash.jpg",
+      imagePos: "center",
+      imageAlt: "Ember & Ash mage-scholar holding a glowing phoenix feather and illuminated botanical grimoire before an obsidian citadel"
     }
   ];
 
@@ -89,9 +89,9 @@
       releaseDate: "26 Dec",
       price: 1750,
       badge: "26 Dec",
-      image: "../images/reader-panel-1.jpg",
-      imagePos: "68% center",
-      imageAlt: "Lotus Court hooded archivist reading a glowing manuscript under golden constellations"
+      image: "../images/covers/nr-lotus-court.jpg",
+      imagePos: "center",
+      imageAlt: "Lotus Court moonlit imperial courtyard with luminous golden lotus blossoms on a dark pond and silken purple banners"
     },
     {
       id: "void-tales",

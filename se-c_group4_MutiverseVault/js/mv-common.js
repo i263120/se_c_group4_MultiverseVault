@@ -99,17 +99,35 @@
     var menu = document.getElementById("nav-menu");
     if (!toggle || !menu) return;
 
+    function closeMenu(returnFocus) {
+      toggle.setAttribute("aria-expanded", "false");
+      menu.classList.remove("is-open");
+      if (returnFocus) {
+        toggle.focus();
+      }
+    }
+
     toggle.addEventListener("click", function () {
       var expanded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!expanded));
       menu.classList.toggle("is-open", !expanded);
     });
 
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (menu.classList.contains("is-open") && !menu.contains(event.target) && !toggle.contains(event.target)) {
+        closeMenu(false);
+      }
+    });
+
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && menu.classList.contains("is-open")) {
-        toggle.setAttribute("aria-expanded", "false");
-        menu.classList.remove("is-open");
-        toggle.focus();
+        closeMenu(true);
       }
     });
   }

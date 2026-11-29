@@ -162,6 +162,22 @@
           feedbackEl.className = "review-form-feedback";
         }
       });
+
+      btn.addEventListener("keydown", function (event) {
+        var nextRate = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+          nextRate = Math.min(5, (selectedRating || rate) + 1);
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+          nextRate = Math.max(1, (selectedRating || rate) - 1);
+        }
+        if (nextRate !== null) {
+          event.preventDefault();
+          selectedRating = nextRate;
+          paintStarPicker(0);
+          var targetBtn = picker.querySelector('.star-btn[data-rate="' + nextRate + '"]');
+          if (targetBtn) targetBtn.focus();
+        }
+      });
     });
 
     picker.addEventListener("mouseleave", function () {
@@ -211,16 +227,21 @@
         return;
       }
 
+      var userReviews = getSavedUserReviews();
+      var minNewestTs = Date.UTC(2026, 10, 13);
+      var highestExistingTs = userReviews.reduce(function (maxTs, rev) {
+        return Math.max(maxTs, Number(rev.timestamp) || 0);
+      }, minNewestTs);
+
       var newReview = {
         id: "rev-" + Date.now(),
         name: name,
         rating: selectedRating,
         comment: comment,
         dateLabel: formatTodayLabel(),
-        timestamp: Date.now()
+        timestamp: Math.max(Date.now(), highestExistingTs + 1)
       };
 
-      var userReviews = getSavedUserReviews();
       userReviews.unshift(newReview);
       window.MVPageCommon.writeStorage(REVIEWS_KEY, userReviews);
 
