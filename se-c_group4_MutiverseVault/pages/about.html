@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Multiverse Vault</title>
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Shared Project Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+
+  <style>
+    :root {
+      --bg-vault: #120b1e;
+      --bg-surface: #1b112c;
+      --bg-elevated: #25183c;
+      --bg-header: rgba(18, 11, 30, 0.95);
+      --bg-footer: #0c0714;
+      --gold-primary: #d4af37;
+      --gold-light: #ebd074;
+      --gold-dark: #9c7c21;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-gold-strong: rgba(212, 175, 55, 0.65);
+      --text-cream: #f5efe0;
+      --text-muted: #c4b7d4;
+      --text-dark: #120b1e;
+      --font-heading: 'Cinzel', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-gold: 0 0 22px rgba(212, 175, 55, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-vault);
+      background-image: radial-gradient(circle at 85% 10%, rgba(102, 51, 153, 0.2), transparent 45%);
+      color: var(--text-cream);
+      font-family: var(--font-body);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .font-cinzel {
+      font-family: var(--font-heading);
+      color: var(--text-cream);
+      letter-spacing: 0.04em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Shared Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-gold-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-tagline {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .brand-ai-note {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-style: italic;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .navbar-toggler {
+      border: 1px solid var(--border-gold-strong);
+      padding: 0.35rem 0.55rem;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+    }
+
+    .mv-nav-link {
+      color: var(--text-cream);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem !important;
+      border-radius: 6px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .mv-nav-link:hover,
+    .mv-nav-link:focus-visible,
+    .mv-nav-link.active {
+      color: var(--gold-light);
+      background-color: rgba(212, 175, 55, 0.1);
+    }
+
+    .mv-dropdown-menu {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+      padding: 0.4rem;
+    }
+
+    .mv-dropdown-menu .dropdown-item {
+      color: var(--text-cream);
+      font-size: 0.9rem;
+      border-radius: 6px;
+      padding: 0.45rem 0.85rem;
+    }
+
+    .mv-dropdown-menu .dropdown-item:hover,
+    .mv-dropdown-menu .dropdown-item:focus-visible {
+      background-color: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+    }
+
+    .nav-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: rgba(37, 24, 60, 0.65);
+      color: var(--text-cream);
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-icon-btn:hover,
+    .nav-icon-btn:focus-visible {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      outline: none;
+    }
+
+    .btn-mv-outline {
+      border: 1px solid var(--border-gold-strong);
+      color: var(--gold-light);
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 0.48rem 1rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-mv-outline:hover,
+    .btn-mv-outline:focus-visible {
+      background-color: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+      outline: none;
+    }
+
+    .btn-mv-gold {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: var(--text-dark);
+      border: 1px solid var(--gold-light);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-mv-gold:hover,
+    .btn-mv-gold:focus-visible {
+      color: var(--text-dark);
+      filter: brightness(1.08);
+      box-shadow: var(--shadow-gold);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* About Us Main Layout (strictly matching paper prototype) */
+    .about-main {
+      flex: 1 0 auto;
+      padding: 3rem 0 3.75rem;
+    }
+
+    .about-hero {
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-gold);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-eyebrow {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .about-headline {
+      font-family: var(--font-heading);
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text-cream);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      max-width: 780px;
+    }
+
+    .about-intro-text {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      max-width: 760px;
+      margin: 0;
+    }
+
+    /* Three Feature Cards */
+    .about-cards-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .pillar-card {
+      height: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 1.6rem 1.45rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .pillar-card:hover,
+    .pillar-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+      background: var(--bg-elevated);
+      outline: none;
+    }
+
+    .pillar-card:focus-visible {
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.35), var(--shadow-card);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.05rem;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .pillar-card:hover .pillar-icon,
+    .pillar-card:focus-visible .pillar-icon {
+      background: rgba(212, 175, 55, 0.28);
+      border-color: var(--gold-light);
+    }
+
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+      transition: color 0.28s ease;
+    }
+
+    .pillar-card:hover .pillar-title,
+    .pillar-card:focus-visible .pillar-title {
+      color: var(--gold-primary);
+    }
+
+    .pillar-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Information Strip / Highlight Section */
+    .about-info-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .strip-item-label {
+      font-family: var(--font-heading);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-cream);
+      letter-spacing: 0.04em;
+    }
+
+    .strip-item-label--gold {
+      color: var(--gold-light);
+    }
+
+    .strip-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Search Modal */
+    .mv-modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold-strong);
+      color: var(--text-cream);
+      border-radius: 12px;
+    }
+
+    .mv-modal-header {
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .mv-search-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      color: var(--text-cream);
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+    }
+
+    .mv-search-input:focus {
+      background: var(--bg-elevated);
+      color: var(--text-cream);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+    }
+
+    .mv-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-elevated);
+      margin-bottom: 0.6rem;
+    }
+
+    .search-result-item:hover {
+      border-color: var(--gold-primary);
+    }
+
+    /* Shared Footer (4 Prototype Sections) */
+    .site-footer {
+      background: var(--bg-footer);
+      border-top: 1px solid var(--border-gold);
+      padding: 2.75rem 0 1.5rem;
+      margin-top: auto;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li + li {
+      margin-top: 0.45rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--gold-light);
+    }
+
+    .footer-input-group {
+      display: flex;
+      align-items: stretch;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .footer-input-group:focus-within {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .footer-email-icon {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 0.75rem;
+      color: var(--gold-primary);
+    }
+
+    .footer-email-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      color: var(--text-cream);
+      padding: 0.58rem 0.5rem 0.58rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-email-input:focus {
+      outline: none;
+    }
+
+    .footer-email-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .footer-subscribe-btn {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: var(--text-dark);
+      border: 0;
+      padding: 0 1rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .footer-subscribe-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .footer-feedback {
+      margin-top: 0.55rem;
+      font-size: 0.82rem;
+      min-height: 1.2em;
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pillar-card,
+      .pillar-icon,
+      .pillar-title,
+      .btn-mv-gold,
+      .btn-mv-outline {
+        transition: none;
+      }
+
+      .pillar-card:hover,
+      .pillar-card:focus-visible {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Header / Navigation -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand brand-lockup me-3" href="../index.html">
+          <img
+            src="../images/logo.jpg"
+            alt="Multiverse Vault logo"
+            class="brand-logo"
+            title="This image has been generated by Google Gemini."
+          />
+          <span class="brand-text-wrap">
+            <span class="brand-name">Multiverse Vault</span>
+            <span class="brand-tagline">Read. Collect. Belong.</span>
+            <span class="brand-ai-note">This image has been generated by Google Gemini.</span>
+          </span>
+        </a>
+
+        <button
+          id="nav-toggle"
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav-menu"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="nav-menu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link mv-nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mv-nav-link" href="explore.html">Explore</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mv-nav-link" href="explore.html?category=comics">Comics</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mv-nav-link" href="explore.html?category=manga">Manga</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link mv-nav-link dropdown-toggle"
+                href="#"
+                id="webtoonsNovelsDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Webtoons &amp; Novels
+              </a>
+              <ul class="dropdown-menu mv-dropdown-menu" aria-labelledby="webtoonsNovelsDropdown">
+                <li><a class="dropdown-item" href="explore.html?category=webtoons">Webtoons</a></li>
+                <li><a class="dropdown-item" href="explore.html?category=novels">Illustrated Novels</a></li>
+                <li><a class="dropdown-item" href="new-releases.html">New Releases</a></li>
+                <li><a class="dropdown-item" href="deals.html">Vault Deals</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist" title="Wishlist">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="nav-icon-btn"
+              data-bs-toggle="modal"
+              data-bs-target="#vaultSearchModal"
+              aria-label="Search Multiverse Vault"
+              title="Search"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+
+            <a href="login.html" class="btn btn-mv-outline">Account</a>
+            <a href="reader.html" class="btn btn-mv-gold">Read Online</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main About Us Content -->
+  <main class="about-main">
+    <div class="container">
+      <!-- 1. Introduction / Hero Section -->
+      <section class="about-hero" aria-labelledby="about-main-heading">
+        <p class="about-eyebrow">ABOUT MULTIVERSE VAULT</p>
+        <h1 id="about-main-heading" class="about-headline">BUILT FOR READERS WHO TREASURE EVERY PANEL</h1>
+        <p class="about-intro-text">
+          Multiverse Vault is a dedicated platform for readers who love comics, manga, webtoons, and original storytelling. Whether you collect physical editions for your bookshelf or open chapters online in our digital reader, every world in our vault is curated with care.
+        </p>
+      </section>
+
+      <!-- 2. Exactly Three Feature Cards -->
+      <section class="about-cards-section" aria-label="Our Core Commitments">
+        <div class="row g-4 align-items-stretch">
+          <!-- Card 1 -->
+          <div class="col-12 col-lg-4">
+            <article
+              class="pillar-card"
+              tabindex="0"
+              aria-label="01. Read Before You Buy"
+            >
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <h2 class="pillar-title">01. READ BEFORE YOU BUY</h2>
+              <p class="pillar-desc">
+                Explore opening chapters and preview selected panels in our digital reader so you can connect with the artwork and story before adding a volume to your collection.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col-12 col-lg-4">
+            <article
+              class="pillar-card"
+              tabindex="0"
+              aria-label="02. Print Care"
+            >
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <h2 class="pillar-title">02. PRINT CARE</h2>
+              <p class="pillar-desc">
+                We value the craft of physical books and illustrated editions. Every printed volume is handled and packed thoughtfully to help protect spines, corners, and covers on the way to your door.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-12 col-lg-4">
+            <article
+              class="pillar-card"
+              tabindex="0"
+              aria-label="03. Original Works Only"
+            >
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <h2 class="pillar-title">03. ORIGINAL WORKS ONLY</h2>
+              <p class="pillar-desc">
+                Multiverse Vault champions authentic creative worlds and original storytelling, giving readers a trusted space to discover fresh series across fantasy, action, and illustrated fiction.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Information Strip / Highlight Section -->
+      <section class="about-info-strip" aria-label="Vault Highlights and Actions">
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-md-4 col-lg-2">
+            <div class="strip-item-label">Original Series</div>
+            <div class="strip-sub">Curated fantasy worlds</div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="strip-item-label">Storytelling Formats</div>
+            <div class="strip-sub">Comics, manga, webtoons &amp; novels</div>
+          </div>
+
+          <div class="col-12 col-md-4 col-lg-3">
+            <div class="strip-item-label strip-item-label--gold">PKR 6,000+ FREE PRINT DELIVERY</div>
+            <div class="strip-sub">Available on qualifying print orders</div>
+          </div>
+
+          <div class="col-12 col-lg-4 d-flex flex-wrap justify-content-lg-end gap-2">
+            <a
+              href="explore.html"
+              class="btn btn-mv-gold"
+              aria-label="Explore the Multiverse Vault catalogue"
+            >
+              Explore
+            </a>
+            <a
+              href="contact.html"
+              class="btn btn-mv-outline"
+              aria-label="Contact Support and open Contact and FAQ page"
+            >
+              Contact Support
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared Footer (4 Prototype Sections) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Section 1: JOIN THE VAULT! -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img
+              src="../images/logo.jpg"
+              alt="Multiverse Vault crest logo"
+              class="brand-logo"
+              title="This image has been generated by Google Gemini."
+            />
+            <div>
+              <h2 class="footer-heading mb-0">JOIN THE VAULT!</h2>
+              <p class="brand-ai-note mb-0">This image has been generated by Google Gemini.</p>
+            </div>
+          </div>
+
+          <form id="footer-newsletter-form" novalidate>
+            <label for="footer-email" class="form-label small text-muted mb-1">Email Address</label>
+            <div class="footer-input-group">
+              <span class="footer-email-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <input
+                id="footer-email"
+                type="email"
+                class="footer-email-input"
+                placeholder="reader@multiversevault.pk"
+                required
+              />
+              <button type="submit" class="footer-subscribe-btn">Subscribe</button>
+            </div>
+            <div id="footer-newsletter-feedback" class="footer-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Section 2: SHOP -->
+        <div class="col-6 col-md-6 col-lg-2 offset-lg-1">
+          <h2 class="footer-heading">SHOP</h2>
+          <ul class="footer-links">
+            <li><a href="explore.html">Catalogue</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </div>
+
+        <!-- Section 3: ACCOUNT -->
+        <div class="col-6 col-md-6 col-lg-3">
+          <h2 class="footer-heading">ACCOUNT</h2>
+          <ul class="footer-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="my-library.html">My Library</a></li>
+            <li><a href="cart.html">Cart</a></li>
+          </ul>
+        </div>
+
+        <!-- Section 4: HELP -->
+        <div class="col-12 col-md-6 col-lg-2">
+          <h2 class="footer-heading">HELP</h2>
+          <ul class="footer-links">
+            <li><a href="about.html" aria-current="page">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong. &bull; Currency: PKR</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="modal fade" id="vaultSearchModal" tabindex="-1" aria-labelledby="vaultSearchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content mv-modal-content">
+        <div class="modal-header mv-modal-header">
+          <h2 class="modal-title fs-5 font-cinzel text-warning" id="vaultSearchModalLabel">Search Multiverse Vault</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label for="vault-search-input" class="form-label small text-muted">
+            Search comics, manga, or jump directly to the Digital Reader
+          </label>
+          <input
+            id="vault-search-input"
+            type="search"
+            class="form-control mv-search-input mb-3"
+            placeholder="Try Shadow King, Crimson Quest, Moonlight, Crystal Hearts..."
+          />
+          <div id="vault-search-results"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared Project JS -->
+  <script src="../js/main.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SEARCH_CATALOG = [
+        { slug: 'chronicles-of-the-vault', title: 'Chronicles of the Multiverse Vault', category: 'Comics', pricePkr: 1450 },
+        { slug: 'shadow-king', title: 'Shadow King', category: 'Comics', pricePkr: 1650 },
+        { slug: 'crimson-quest', title: 'Crimson Quest', category: 'Comics', pricePkr: 1550 },
+        { slug: 'guardians-of-eldoria', title: 'Guardians of Eldoria', category: 'Comics', pricePkr: 1750 },
+        { slug: 'the-last-realm', title: 'The Last Realm', category: 'Comics', pricePkr: 1500 },
+        { slug: 'moonlight', title: 'Moonlight', category: 'Manga', pricePkr: 1250 },
+        { slug: 'crystal-hearts', title: 'Crystal Hearts', category: 'Manga', pricePkr: 1350 },
+        { slug: 'whispering-sky', title: 'Whispering Sky', category: 'Manga', pricePkr: 1300 },
+        { slug: 'crimson-moon', title: 'Crimson Moon', category: 'Manga', pricePkr: 1400 }
+      ];
+
+      var searchInput = document.getElementById('vault-search-input');
+      var searchResults = document.getElementById('vault-search-results');
+
+      function renderSearchResults(query) {
+        var term = (query || '').trim().toLowerCase();
+        var matches = SEARCH_CATALOG.filter(function (item) {
+          return !term || item.title.toLowerCase().indexOf(term) !== -1 || item.category.toLowerCase().indexOf(term) !== -1;
+        });
+
+        if (matches.length === 0) {
+          searchResults.innerHTML =
+            '<p class="text-muted mb-0">No titles matched your search. Try another comic or manga name.</p>';
+          return;
+        }
+
+        searchResults.innerHTML = matches
+          .map(function (item) {
+            return (
+              '<div class="search-result-item">' +
+              '<div>' +
+              '<div class="fw-semibold text-cream">' + item.title + '</div>' +
+              '<div class="small text-muted">' + item.category + ' &bull; PKR ' + item.pricePkr.toLocaleString('en-PK') + '</div>' +
+              '</div>' +
+              '<a href="reader.html?book=' + encodeURIComponent(item.slug) + '" class="btn btn-mv-gold btn-sm">Read Online</a>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      if (searchInput && searchResults) {
+        renderSearchResults('');
+        searchInput.addEventListener('input', function () {
+          renderSearchResults(searchInput.value);
+        });
+      }
+
+      var newsletterForm = document.getElementById('footer-newsletter-form');
+      var newsletterEmail = document.getElementById('footer-email');
+      var newsletterFeedback = document.getElementById('footer-newsletter-feedback');
+
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var emailVal = newsletterEmail.value.trim();
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!emailPattern.test(emailVal)) {
+            newsletterFeedback.textContent = 'Please enter a valid email address.';
+            newsletterFeedback.style.color = '#f0a8a8';
+            newsletterEmail.focus();
+            return;
+          }
+
+          newsletterFeedback.textContent =
+            'Subscribed ' + emailVal + ' (frontend demo — no external email server is connected).';
+          newsletterFeedback.style.color = '#8ce0b3';
+          newsletterForm.reset();
+        });
+      }
+
+      var yearEl = document.getElementById('footer-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
