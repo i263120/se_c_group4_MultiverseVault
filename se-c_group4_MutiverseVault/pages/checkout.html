@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Multiverse Vault</title>
+  <meta name="description" content="Complete your Multiverse Vault order by entering your delivery address and selecting a payment method." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/cart-checkout.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="logo-link" aria-label="Multiverse Vault — Home">
+        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="logo-img" />
+        <span class="logo-text">
+          <span class="logo-name">Multiverse Vault</span>
+          <span class="logo-tagline">Read. Collect. Belong.</span>
+        </span>
+      </a>
+
+      <!-- Mobile toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation -->
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html"             class="nav-link">Home</a></li>
+          <li><a href="explore.html"              class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html"         class="nav-link">New Releases</a></li>
+          <li><a href="deals.html"                class="nav-link">Deals</a></li>
+          <li><a href="about.html"                class="nav-link">About</a></li>
+          <li><a href="contact.html"              class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Icons -->
+      <div class="nav-icons">
+        <a href="login.html" class="nav-icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </a>
+        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="cart.html" class="nav-icon-btn" aria-label="Cart" style="position:relative">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         PAGE HERO
+    ============================================================ -->
+    <section class="mv-page-hero" aria-label="Checkout">
+      <div class="container">
+        <span class="mv-hero-eyebrow">Secure Vault Dispatch</span>
+        <h1 class="page-hero-title">Order <span class="gold-text">Checkout</span></h1>
+        <p class="page-hero-desc">
+          Enter your delivery address and choose how you would like to pay for your Multiverse Vault order.
+        </p>
+
+        <div class="checkout-steps" aria-label="Order progress">
+          <span class="step-pill completed">1. Cart</span>
+          <span class="step-divider" aria-hidden="true"></span>
+          <span class="step-pill active">2. Checkout</span>
+          <span class="step-divider" aria-hidden="true"></span>
+          <span class="step-pill">3. Confirmed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHECKOUT CONTENT
+    ============================================================ -->
+    <section class="mv-cart-main">
+      <div class="container">
+        <a href="cart.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to Cart
+        </a>
+
+        <div class="checkout-inline-alert" id="checkoutEmptyNotice" hidden role="alert">
+          Your cart is currently empty. <a href="explore.html" style="text-decoration:underline; color:var(--gold-light);">Browse the Catalogue</a> or <a href="cart.html" style="text-decoration:underline; color:var(--gold-light);">return to Cart</a> before placing an order.
+        </div>
+
+        <div class="checkout-layout">
+
+          <!-- Left: Delivery & Payment Form -->
+          <section class="vault-panel" aria-labelledby="deliveryHeading">
+            <div class="vault-panel-header">
+              <h2 class="vault-panel-title" id="deliveryHeading">Delivery &amp; Payment</h2>
+              <span class="vault-panel-meta">Expected delivery: 3 to 5 business days</span>
+            </div>
+
+            <form id="checkoutForm" novalidate>
+              <!-- Delivery Address -->
+              <div class="checkout-section-group">
+                <h3 class="checkout-section-title">1. Delivery Address</h3>
+
+                <div class="form-grid-2">
+                  <div class="form-field">
+                    <label for="fullName">Full Name <span class="required-star">*</span></label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      class="form-input"
+                      placeholder="e.g. Rayyan Rashid"
+                      autocomplete="name"
+                      required
+                    />
+                    <div class="field-error-msg" id="fullNameError" role="alert"></div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="phone">Phone Number <span class="required-star">*</span></label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      class="form-input"
+                      placeholder="e.g. 0300-1234567"
+                      autocomplete="tel"
+                      required
+                    />
+                    <div class="field-error-msg" id="phoneError" role="alert"></div>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="address">Street Address <span class="required-star">*</span></label>
+                  <input
+                    type="text"
+                    id="address"
+                    name="address"
+                    class="form-input"
+                    placeholder="House / Flat #, Street, Sector or Area"
+                    autocomplete="street-address"
+                    required
+                  />
+                  <div class="field-error-msg" id="addressError" role="alert"></div>
+                </div>
+
+                <div class="form-field">
+                  <label for="city">City <span class="required-star">*</span></label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    class="form-input"
+                    placeholder="e.g. Islamabad, Lahore, Karachi"
+                    autocomplete="address-level2"
+                    required
+                  />
+                  <div class="field-error-msg" id="cityError" role="alert"></div>
+                </div>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="checkout-section-group">
+                <h3 class="checkout-section-title">2. Payment Method</h3>
+
+                <div class="payment-options" role="radiogroup" aria-label="Payment method">
+                  <label class="payment-option is-selected">
+                    <span class="payment-option-title">
+                      <input type="radio" name="paymentMethod" value="COD" checked />
+                      Cash on Delivery (COD)
+                    </span>
+                    <span class="payment-option-desc">Pay in cash when your parcel arrives.</span>
+                  </label>
+
+                  <label class="payment-option">
+                    <span class="payment-option-title">
+                      <input type="radio" name="paymentMethod" value="Card" />
+                      Debit / Credit Card
+                    </span>
+                    <span class="payment-option-desc">Visa or Mastercard upon dispatch.</span>
+                  </label>
+
+                  <label class="payment-option">
+                    <span class="payment-option-title">
+                      <input type="radio" name="paymentMethod" value="Online" />
+                      Online Transfer
+                    </span>
+                    <span class="payment-option-desc">JazzCash, Easypaisa, or IBFT.</span>
+                  </label>
+                </div>
+                <div class="field-error-msg" id="paymentError" role="alert"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg summary-cta" id="placeOrderBtn">
+                Place Order
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </form>
+          </section>
+
+          <!-- Right: Your Order Summary -->
+          <aside class="vault-panel summary-panel" aria-labelledby="yourOrderHeading">
+            <div class="vault-panel-header">
+              <h2 class="vault-panel-title" id="yourOrderHeading">Your Order</h2>
+              <a href="cart.html" style="font-size:0.82rem; color:var(--gold-light); text-decoration:underline;">Edit Cart</a>
+            </div>
+
+            <div class="order-mini-list" id="checkoutOrderItems"></div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="checkoutSubtotal">Rs 0</strong>
+              </div>
+              <div class="summary-row discount-row" id="checkoutDiscountRow" hidden>
+                <span id="checkoutDiscountLabel">Discount</span>
+                <strong id="checkoutDiscount">- Rs 0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <strong id="checkoutShipping">Free</strong>
+              </div>
+              <div class="summary-row">
+                <span>Tax</span>
+                <strong id="checkoutTax">Rs 0</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span>Total</span>
+                <strong id="checkoutTotal">Rs 0</strong>
+              </div>
+            </div>
+
+            <p class="summary-note">Estimated arrival: 3 to 5 business days across Pakistan.</p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="footer-logo-img" />
+            <span class="footer-brand-name">Multiverse Vault</span>
+          </div>
+          <span class="ai-disclaimer" style="text-align:left; margin-bottom:0.75rem;">This image has been generated by Google Gemini.</span>
+          <p class="footer-desc">
+            A fantasy-inspired comic, manga and illustrated bookstore. Discover stories that
+            deserve shelf space — and screen time.
+          </p>
+          <span class="footer-tagline">Read. Collect. Belong.</span>
+        </div>
+
+        <!-- Discover -->
+        <div>
+          <h4 class="footer-col-title">Discover</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html?collection=comics"   class="footer-link">Comics &amp; Graphic Novels</a></li>
+            <li><a href="explore.html?collection=manga"    class="footer-link">Manga</a></li>
+            <li><a href="explore.html?collection=webtoons" class="footer-link">Webtoons</a></li>
+            <li><a href="new-releases.html"                class="footer-link">New Releases</a></li>
+            <li><a href="deals.html"                       class="footer-link">Deals &amp; Bundles</a></li>
+          </ul>
+        </div>
+
+        <!-- Your Vault -->
+        <div>
+          <h4 class="footer-col-title">Your Vault</h4>
+          <ul class="footer-links">
+            <li><a href="login.html"              class="footer-link">My Account</a></li>
+            <li><a href="wishlist.html"           class="footer-link">Wishlist</a></li>
+            <li><a href="my-library.html"         class="footer-link">My Library</a></li>
+            <li><a href="cart.html"               class="footer-link">Cart</a></li>
+            <li><a href="order-confirmation.html" class="footer-link">Order History</a></li>
+          </ul>
+        </div>
+
+        <!-- Help -->
+        <div>
+          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"          class="footer-link">About Us</a></li>
+            <li><a href="contact.html"        class="footer-link">Contact</a></li>
+            <li><a href="about.html#faq"      class="footer-link">FAQ</a></li>
+            <li><a href="about.html#shipping" class="footer-link">Shipping Info</a></li>
+            <li><a href="about.html#returns"  class="footer-link">Returns</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 Multiverse Vault. All rights reserved. &nbsp;|&nbsp;
+          University IICT Group Project — Roll 26i-3292 (Rayyan Rashid).
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/cart-checkout.js"></script>
+
+</body>
+</html>
