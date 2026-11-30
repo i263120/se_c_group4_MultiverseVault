@@ -1,0 +1,105 @@
+
+      ▄▀▀▄        Antigravity CLI 1.5.20
+     ▀▀▀▀▀▀       i263116@isb.nu.edu.pk (Antigravity Starter Quota)
+    ▀▀▀▀▀▀▀▀      GPT-OSS 120B (Medium)
+   ▄▀▀    ▀▀▄     ~/Documents/GitHub/se_c_group4_MultiverseVault
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> I want you to FIX AND REBUILD my existing Contact + FAQ page according to my original hand-drawn/digital Contact + FAQ prototype (Page 15). The
+  current page is incorrect and previous attempts did not make the required changes.
+
+  IMPORTANT: First inspect the existing project files and identify the actual Contact + FAQ HTML, CSS and JavaScript files. Then make the changes
+  directly in those existing files. Do not just explain what needs to be changed. Do not only give me code in the chat. Actually edit and save the
+  files.
+
+  FOLLOW THIS EXACT PROTOTYPE:
+
+  1. SHARED HEADER
+  - Add the thin dark announcement strip at the top.
+  - Text: FREE DELIVERY ON PRINT ORDERS OVER RS 5,000 • DIGITAL EDITIONS UNLOCK INSTANTLY
+  - Below it, use the same Multiverse Vault logo and navigation as my Readers and About Us pages.
+  - Navigation: Home, Catalogue, New releases, Deals, Reviews, Log in and Cart · 3.
+  - Keep the same styling as the other pages.
+
+  2. PAGE INTRODUCTION
+  - Add breadcrumb: Home / Contact + FAQ
+  - Main heading: CONTACT US
+  - Subtitle: Have a question? We are here to help!
+
+  3. MAIN CONTENT — TWO COLUMNS
+  This is the most important part. Follow the prototype's exact arrangement.
+
+  LEFT COLUMN — CONTACT FORM
+  - Add a bordered form card.
+  - Heading: SEND US A MESSAGE
+  - Field 1: Full Name
+  - Field 2: Email Address
+  - Field 3: Subject
+  - Field 4: Your Message
+  - Add a wide red button at the bottom with the text SEND MESSAGE.
+  - Keep the form fields vertically arranged, just like the prototype.
+  - Add proper required-field and email validation.
+  - When submitted, show a clear confirmation message. Do not pretend a message was actually sent to a server if there is no backend.
+
+  RIGHT COLUMN — FREQUENTLY ASKED QUESTIONS
+  - Heading: FREQUENTLY ASKED QUESTIONS
+  - Show exactly these four questions in separate bordered accordion rows:
+
+  1. How can I order a comic?
+  Answer: Choose a book and select Get it delivered.
+
+  2. Can I read comics online?
+  Answer: Yes, choose the digital edition.
+
+  3. How long does delivery take?
+  Answer: Print orders take 3 to 5 days.
+
+  4. How can I contact support?
+  Answer: Send us a message using the form.
+
+  - Show a small red plus sign on the right side of each question.
+  - When a question is clicked, its answer should expand.
+  - The plus sign should change when the answer is expanded.
+  - Keep all four questions visible in the FAQ section.
+
+  4. SHARED FOOTER
+  Use the same dark footer as the other two pages, with four sections:
+  - MULTIVERSE VAULT: Comics and manga from every universe.
+  - SHOP: Catalogue, New releases, Deals, Wishlist.
+  - ACCOUNT: Log in, My library, Cart, Reviews.
+  - HELP: About us, Contact + FAQ.
+  - Add: © 2026 Multiverse Vault. A student project; all series and characters are fictional.
+
+  5. DESIGN AND LAYOUT RULES
+  - Match the original Contact + FAQ prototype, not a new design.
+  - The contact form must be on the LEFT and FAQ must be on the RIGHT.
+  - Keep the form and FAQ side by side on desktop.
+  - Use the same cream/off-white background, dark purple-black text and outlines, red accents and yellow highlights used in the original prototype
+  and shared website design.
+  - Use the same heading style, fonts, header and footer as my Readers and About Us pages.
+  - Keep the page clean and properly spaced.
+  - Do not add any pictures or unnecessary illustrations.
+  - Do not add extra FAQ categories, a FAQ search bar, a query dropdown, or additional sections. These are not part of this original prototype.
+  - Make the page responsive on smaller screens without changing the desktop prototype layout.
+
+  6. IMPORTANT CLEANUP
+  The existing Contact + FAQ code may contain duplicated headings, forms, IDs, CSS rules, FAQ sections and JavaScript event listeners.
+  - Remove the incorrect and duplicate sections.
+  - Keep only ONE contact form.
+  - Keep only ONE FAQ section with the four questions above.
+  - Remove duplicate IDs and conflicting JavaScript.
+  - Make sure all HTML elements are correctly opened and closed.
+  - Make sure the page has no JavaScript console errors.
+  - Do not break the shared header, footer, or other members' pages.
+
+  7. FINAL VERIFICATION
+  After editing, open and inspect the actual Contact + FAQ page in the browser.
+  Check that the layout visibly matches the prototype: contact form on the left, FAQ on the right, four accordion questions, and the shared header
+  and footer.
+  Do not tell me the task is complete unless you have actually edited the files and checked the result.
+
+  Only modify my existing Contact + FAQ page files. Do not create a new page or unnecessary files.
+
+⚠ Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 115h56m18s.
+Error ID: e7fbd431-d817-4a53-908c-5f0db234ed32-1
