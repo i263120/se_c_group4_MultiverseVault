@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Multiverse Vault</title>
+  <meta name="description" content="Your Multiverse Vault order has been confirmed. View your itemized receipt, delivery details, and estimated arrival." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/cart-checkout.css" />
+  <link rel="stylesheet" href="../css/confirmed.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="../index.html" class="logo-link" aria-label="Multiverse Vault — Home">
+        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="logo-img" />
+        <span class="logo-text">
+          <span class="logo-name">Multiverse Vault</span>
+          <span class="logo-tagline">Read. Collect. Belong.</span>
+        </span>
+      </a>
+
+      <!-- Mobile toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation -->
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html"             class="nav-link">Home</a></li>
+          <li><a href="explore.html"              class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html"         class="nav-link">New Releases</a></li>
+          <li><a href="deals.html"                class="nav-link">Deals</a></li>
+          <li><a href="about.html"                class="nav-link">About</a></li>
+          <li><a href="contact.html"              class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Icons -->
+      <div class="nav-icons">
+        <a href="login.html" class="nav-icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </a>
+        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="cart.html" class="nav-icon-btn" aria-label="Cart" style="position:relative">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         PAGE HERO
+    ============================================================ -->
+    <section class="mv-page-hero" aria-label="Order Confirmation">
+      <div class="container">
+        <span class="mv-hero-eyebrow">Vault Receipt</span>
+        <h1 class="page-hero-title">Thank You for <span class="gold-text">Collecting</span></h1>
+        <p class="page-hero-desc">
+          Your editions are reserved and being prepared for dispatch from Multiverse Vault.
+        </p>
+
+        <div class="checkout-steps" aria-label="Order progress">
+          <span class="step-pill completed">1. Cart</span>
+          <span class="step-divider" aria-hidden="true"></span>
+          <span class="step-pill completed">2. Checkout</span>
+          <span class="step-divider" aria-hidden="true"></span>
+          <span class="step-pill active">3. Confirmed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONFIRMATION DETAILS
+    ============================================================ -->
+    <section class="mv-cart-main">
+      <div class="container">
+
+        <!-- Confirmation Banner -->
+        <section class="confirmed-banner" aria-labelledby="confirmedHeading">
+          <div class="confirmed-seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2 class="confirmed-heading" id="confirmedHeading">Order Confirmed</h2>
+          <p class="confirmed-lead">
+            We have received your order and locked in your collector editions. Keep your order number handy for tracking.
+          </p>
+          <div class="order-number-pill">
+            <span>Order #</span>
+            <span id="confirmedOrderNumber">MV-1043</span>
+          </div>
+          <p class="fallback-notice" id="confirmedFallbackNotice" hidden>
+            Previewing a sample receipt because no recent checkout order was found in this browser. Place an order from <a href="checkout.html" style="color:var(--gold-light); text-decoration:underline;">Checkout</a> to see your live receipt.
+          </p>
+        </section>
+
+        <!-- Order Summary & Delivery Grid -->
+        <div class="confirmed-grid">
+
+          <!-- Left: Itemized Order Summary -->
+          <section class="vault-panel" aria-labelledby="receiptHeading">
+            <div class="vault-panel-header">
+              <div>
+                <h2 class="vault-panel-title" id="receiptHeading">Itemized Order Summary</h2>
+                <span class="vault-panel-meta" id="confirmedPlacedDate">Sample Vault Receipt</span>
+              </div>
+              <span class="vault-panel-meta" id="confirmedItemCount">2 books</span>
+            </div>
+
+            <div class="confirmed-items-list" id="confirmedItemsList" aria-live="polite"></div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="confirmedSubtotal">Rs 0</strong>
+              </div>
+              <div class="summary-row discount-row" id="confirmedDiscountRow" hidden>
+                <span id="confirmedDiscountLabel">Discount</span>
+                <strong id="confirmedDiscount">- Rs 0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Shipping</span>
+                <strong id="confirmedShipping">Free</strong>
+              </div>
+              <div class="summary-row">
+                <span>Tax</span>
+                <strong id="confirmedTax">Rs 0</strong>
+              </div>
+              <div class="summary-row total-row">
+                <span>Total Paid / Due</span>
+                <strong id="confirmedTotal">Rs 0</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: Delivery Details & Next Actions -->
+          <aside class="vault-panel" aria-labelledby="dispatchHeading">
+            <div class="vault-panel-header">
+              <h2 class="vault-panel-title" id="dispatchHeading">Dispatch Details</h2>
+            </div>
+
+            <div class="detail-block-list">
+              <div class="detail-block">
+                <div class="detail-block-label">Delivery To</div>
+                <div class="detail-block-value" id="deliveryFullName">Rayyan Rashid</div>
+                <div class="detail-block-sub" id="deliveryPhone">0300-1234567</div>
+                <div class="detail-block-sub" id="deliveryAddress">House 14, Street 7, Sector F-10/3, Islamabad</div>
+              </div>
+
+              <div class="detail-block">
+                <div class="detail-block-label">Payment Method</div>
+                <div class="detail-block-value" id="confirmedPaymentMethod">Cash on Delivery (COD)</div>
+              </div>
+
+              <div class="detail-block">
+                <div class="detail-block-label">Expected Delivery</div>
+                <div class="detail-block-value">Estimated arrival within</div>
+                <span class="delivery-badge" id="confirmedExpectedDelivery">3 to 5 days</span>
+              </div>
+            </div>
+
+            <div class="confirmed-actions">
+              <a href="explore.html" class="btn btn-primary btn-lg">
+                Continue Shopping
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="my-library.html" class="btn btn-outline">
+                View My Library
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="footer-logo-img" />
+            <span class="footer-brand-name">Multiverse Vault</span>
+          </div>
+          <span class="ai-disclaimer" style="text-align:left; margin-bottom:0.75rem;">This image has been generated by Google Gemini.</span>
+          <p class="footer-desc">
+            A fantasy-inspired comic, manga and illustrated bookstore. Discover stories that
+            deserve shelf space — and screen time.
+          </p>
+          <span class="footer-tagline">Read. Collect. Belong.</span>
+        </div>
+
+        <!-- Discover -->
+        <div>
+          <h4 class="footer-col-title">Discover</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html?collection=comics"   class="footer-link">Comics &amp; Graphic Novels</a></li>
+            <li><a href="explore.html?collection=manga"    class="footer-link">Manga</a></li>
+            <li><a href="explore.html?collection=webtoons" class="footer-link">Webtoons</a></li>
+            <li><a href="new-releases.html"                class="footer-link">New Releases</a></li>
+            <li><a href="deals.html"                       class="footer-link">Deals &amp; Bundles</a></li>
+          </ul>
+        </div>
+
+        <!-- Your Vault -->
+        <div>
+          <h4 class="footer-col-title">Your Vault</h4>
+          <ul class="footer-links">
+            <li><a href="login.html"              class="footer-link">My Account</a></li>
+            <li><a href="wishlist.html"           class="footer-link">Wishlist</a></li>
+            <li><a href="my-library.html"         class="footer-link">My Library</a></li>
+            <li><a href="cart.html"               class="footer-link">Cart</a></li>
+            <li><a href="order-confirmation.html" class="footer-link">Order History</a></li>
+          </ul>
+        </div>
+
+        <!-- Help -->
+        <div>
+          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"          class="footer-link">About Us</a></li>
+            <li><a href="contact.html"        class="footer-link">Contact</a></li>
+            <li><a href="about.html#faq"      class="footer-link">FAQ</a></li>
+            <li><a href="about.html#shipping" class="footer-link">Shipping Info</a></li>
+            <li><a href="about.html#returns"  class="footer-link">Returns</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2026 Multiverse Vault. All rights reserved. &nbsp;|&nbsp;
+          University IICT Group Project — Roll 26i-3292 (Rayyan Rashid).
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <!-- Scripts -->
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/confirmed.js"></script>
+
+</body>
+</html>
