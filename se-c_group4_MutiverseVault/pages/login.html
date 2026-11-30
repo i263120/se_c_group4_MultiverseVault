@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Login — Multiverse Vault</title>
+  <meta name="description" content="Sign in or create your Multiverse Vault account to access your library, wishlist, and digital editions." />
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <style>
+    .auth-section {
+      padding: 4.5rem 0 6rem;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(102, 51, 153, 0.18), transparent 50%),
+        var(--bg-dark);
+    }
+
+    .auth-wrapper {
+      max-width: 500px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.4rem 2.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .auth-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-title {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      color: var(--cream);
+      margin-bottom: 0.45rem;
+    }
+
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--cream-muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background: rgba(15, 11, 26, 0.65);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.75rem;
+    }
+
+    .auth-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--cream-muted);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.65rem 1rem;
+      border-radius: calc(var(--radius-md) - 2px);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .auth-tab-btn.active {
+      background: rgba(201, 168, 76, 0.16);
+      color: var(--gold-light);
+      border: 1px solid var(--border-color);
+    }
+
+    .auth-form {
+      display: none;
+    }
+
+    .auth-form.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.03em;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      background: rgba(15, 11, 26, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input::placeholder {
+      color: rgba(196, 183, 212, 0.45);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.18);
+    }
+
+    .auth-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.84rem;
+      color: var(--cream-muted);
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
+    .remember-label input {
+      accent-color: var(--gold);
+      width: 15px;
+      height: 15px;
+    }
+
+    .auth-feedback {
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .auth-feedback.is-error {
+      display: block;
+      background: rgba(220, 53, 69, 0.14);
+      border: 1px solid rgba(220, 53, 69, 0.45);
+      color: #f5b5bc;
+    }
+
+    .auth-feedback.is-success {
+      display: block;
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      color: #9be7bc;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    /* Signed-in Profile View */
+    .profile-card {
+      display: none;
+      text-align: center;
+    }
+
+    .profile-card.active {
+      display: block;
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: rgba(201, 168, 76, 0.16);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      color: var(--gold-light);
+    }
+
+    .profile-name {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-email {
+      font-size: 0.9rem;
+      color: var(--cream-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-links .btn {
+      justify-content: center;
+    }
+
+    @media (max-width: 520px) {
+      .auth-card { padding: 1.75rem 1.35rem; }
+      .profile-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="logo-link" aria-label="Multiverse Vault — Home">
+        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="logo-img" />
+        <span class="logo-text">
+          <span class="logo-name">Multiverse Vault</span>
+          <span class="logo-tagline">Read. Collect. Belong.</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html"     class="nav-link">Home</a></li>
+          <li><a href="explore.html"      class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="deals.html"        class="nav-link">Deals</a></li>
+          <li><a href="about.html"        class="nav-link">About</a></li>
+          <li><a href="contact.html"      class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-icons">
+        <a href="login.html" class="nav-icon-btn" aria-label="Account" aria-current="page" style="color: var(--gold);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </a>
+        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="cart.html" class="nav-icon-btn" aria-label="Cart" style="position:relative">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-section" aria-label="Vault Account">
+      <div class="container">
+        <div class="auth-wrapper">
+          <div class="auth-card">
+
+            <!-- Guest Sign-In / Sign-Up View -->
+            <div id="auth-guest-view">
+              <div class="auth-header">
+                <span class="auth-eyebrow">Vault Member Access</span>
+                <h1 class="auth-title">Enter the Vault</h1>
+                <p class="auth-subtitle">Sign in to sync your library, wishlist, and reading progress.</p>
+              </div>
+
+              <div class="auth-tabs" role="tablist" aria-label="Account mode">
+                <button type="button" class="auth-tab-btn active" id="tab-signin" role="tab" aria-selected="true" aria-controls="signin-form">Sign In</button>
+                <button type="button" class="auth-tab-btn" id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form">Create Account</button>
+              </div>
+
+              <div id="auth-feedback" class="auth-feedback" role="alert" aria-live="polite"></div>
+
+              <!-- Sign In Form -->
+              <form id="signin-form" class="auth-form active" novalidate>
+                <div class="form-group">
+                  <label for="signin-email" class="form-label">Email Address</label>
+                  <input type="email" id="signin-email" class="form-input" placeholder="reader@multiversevault.pk" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                  <label for="signin-password" class="form-label">Password</label>
+                  <input type="password" id="signin-password" class="form-input" placeholder="Enter your password" required autocomplete="current-password" />
+                </div>
+                <div class="auth-row-between">
+                  <label class="remember-label">
+                    <input type="checkbox" id="remember-me" checked />
+                    <span>Keep me signed in</span>
+                  </label>
+                  <a href="contact.html" style="color: var(--gold);">Need help?</a>
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn">Sign In to Vault</button>
+              </form>
+
+              <!-- Create Account Form -->
+              <form id="signup-form" class="auth-form" novalidate>
+                <div class="form-group">
+                  <label for="signup-name" class="form-label">Full Name</label>
+                  <input type="text" id="signup-name" class="form-input" placeholder="e.g. Ayesha Khan" required autocomplete="name" />
+                </div>
+                <div class="form-group">
+                  <label for="signup-email" class="form-label">Email Address</label>
+                  <input type="email" id="signup-email" class="form-input" placeholder="reader@multiversevault.pk" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                  <label for="signup-password" class="form-label">Password</label>
+                  <input type="password" id="signup-password" class="form-input" placeholder="Minimum 6 characters" required autocomplete="new-password" />
+                </div>
+                <div class="form-group">
+                  <label for="signup-confirm" class="form-label">Confirm Password</label>
+                  <input type="password" id="signup-confirm" class="form-input" placeholder="Re-enter your password" required autocomplete="new-password" />
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn">Create Vault Account</button>
+              </form>
+            </div>
+
+            <!-- Signed-In Profile View -->
+            <div id="auth-profile-view" class="profile-card" aria-live="polite">
+              <div class="profile-avatar" id="profile-avatar">MV</div>
+              <h1 class="profile-name" id="profile-name">Vault Reader</h1>
+              <p class="profile-email" id="profile-email">reader@multiversevault.pk</p>
+
+              <div class="profile-links">
+                <a href="my-library.html" class="btn btn-primary">My Library</a>
+                <a href="wishlist.html" class="btn btn-outline">My Wishlist</a>
+                <a href="explore.html" class="btn btn-outline">Explore Vault</a>
+                <a href="cart.html" class="btn btn-outline">View Cart</a>
+              </div>
+
+              <button type="button" id="signout-btn" class="btn btn-outline" style="width:100%; justify-content:center;">
+                Sign Out
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="footer-logo-img" />
+            <span class="footer-brand-name">Multiverse Vault</span>
+          </div>
+          <span class="ai-disclaimer" style="text-align:left; margin-bottom:0.75rem;">This image has been generated by Google Gemini.</span>
+          <p class="footer-desc">A fantasy-inspired comic, manga and illustrated bookstore. Discover stories that deserve shelf space — and screen time.</p>
+          <span class="footer-tagline">Read. Collect. Belong.</span>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Discover</h4>
+          <ul class="footer-links">
+            <li><a href="explore.html?collection=comics"   class="footer-link">Comics &amp; Graphic Novels</a></li>
+            <li><a href="explore.html?collection=manga"    class="footer-link">Manga</a></li>
+            <li><a href="explore.html?collection=webtoons" class="footer-link">Webtoons</a></li>
+            <li><a href="new-releases.html"                class="footer-link">New Releases</a></li>
+            <li><a href="deals.html"                       class="footer-link">Deals &amp; Bundles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Your Vault</h4>
+          <ul class="footer-links">
+            <li><a href="login.html"              class="footer-link">My Account</a></li>
+            <li><a href="wishlist.html"           class="footer-link">Wishlist</a></li>
+            <li><a href="my-library.html"         class="footer-link">My Library</a></li>
+            <li><a href="cart.html"               class="footer-link">Cart</a></li>
+            <li><a href="order-confirmation.html" class="footer-link">Order History</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="about.html"          class="footer-link">About Us</a></li>
+            <li><a href="contact.html"        class="footer-link">Contact</a></li>
+            <li><a href="about.html#faq"      class="footer-link">FAQ</a></li>
+            <li><a href="about.html#shipping" class="footer-link">Shipping Info</a></li>
+            <li><a href="about.html#returns"  class="footer-link">Returns</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Multiverse Vault. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+    </svg>
+  </button>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var USER_KEY = 'multiverseVaultUser';
+      var ACCOUNTS_KEY = 'multiverseVaultAccounts';
+
+      var guestView = document.getElementById('auth-guest-view');
+      var profileView = document.getElementById('auth-profile-view');
+      var tabSignin = document.getElementById('tab-signin');
+      var tabSignup = document.getElementById('tab-signup');
+      var signinForm = document.getElementById('signin-form');
+      var signupForm = document.getElementById('signup-form');
+      var feedbackEl = document.getElementById('auth-feedback');
+
+      function readJSON(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function showFeedback(msg, isError) {
+        feedbackEl.textContent = msg;
+        feedbackEl.className = 'auth-feedback ' + (isError ? 'is-error' : 'is-success');
+      }
+
+      function clearFeedback() {
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'auth-feedback';
+      }
+
+      function switchTab(mode) {
+        clearFeedback();
+        var isSignin = mode === 'signin';
+        tabSignin.classList.toggle('active', isSignin);
+        tabSignin.setAttribute('aria-selected', String(isSignin));
+        tabSignup.classList.toggle('active', !isSignin);
+        tabSignup.setAttribute('aria-selected', String(!isSignin));
+        signinForm.classList.toggle('active', isSignin);
+        signupForm.classList.toggle('active', !isSignin);
+      }
+
+      function renderAuthState() {
+        var user = readJSON(USER_KEY, null);
+        if (user && user.email) {
+          guestView.style.display = 'none';
+          profileView.classList.add('active');
+          var displayName = user.name || user.email.split('@')[0];
+          document.getElementById('profile-name').textContent = displayName;
+          document.getElementById('profile-email').textContent = user.email;
+          document.getElementById('profile-avatar').textContent = displayName.slice(0, 2).toUpperCase();
+        } else {
+          guestView.style.display = 'block';
+          profileView.classList.remove('active');
+        }
+      }
+
+      tabSignin.addEventListener('click', function () { switchTab('signin'); });
+      tabSignup.addEventListener('click', function () { switchTab('signup'); });
+
+      signinForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearFeedback();
+        var email = document.getElementById('signin-email').value.trim().toLowerCase();
+        var password = document.getElementById('signin-password').value;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showFeedback('Please enter a valid email address.', true);
+          return;
+        }
+        if (!password || password.length < 6) {
+          showFeedback('Password must be at least 6 characters.', true);
+          return;
+        }
+
+        var accounts = readJSON(ACCOUNTS_KEY, []);
+        var matched = accounts.find(function (acc) { return acc.email === email; });
+        if (matched && matched.password !== password) {
+          showFeedback('Incorrect password for this account.', true);
+          return;
+        }
+
+        var userObj = {
+          name: matched ? matched.name : email.split('@')[0],
+          email: email,
+          signedInAt: new Date().toISOString()
+        };
+        localStorage.setItem(USER_KEY, JSON.stringify(userObj));
+        if (typeof showToast === 'function') {
+          showToast('Welcome back to Multiverse Vault, ' + userObj.name + '!', 'success');
+        }
+        renderAuthState();
+      });
+
+      signupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearFeedback();
+        var name = document.getElementById('signup-name').value.trim();
+        var email = document.getElementById('signup-email').value.trim().toLowerCase();
+        var password = document.getElementById('signup-password').value;
+        var confirm = document.getElementById('signup-confirm').value;
+
+        if (!name) {
+          showFeedback('Please enter your full name.', true);
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showFeedback('Please enter a valid email address.', true);
+          return;
+        }
+        if (!password || password.length < 6) {
+          showFeedback('Password must be at least 6 characters.', true);
+          return;
+        }
+        if (password !== confirm) {
+          showFeedback('Passwords do not match.', true);
+          return;
+        }
+
+        var accounts = readJSON(ACCOUNTS_KEY, []);
+        if (accounts.some(function (acc) { return acc.email === email; })) {
+          showFeedback('An account with this email already exists. Please sign in.', true);
+          return;
+        }
+
+        accounts.push({ name: name, email: email, password: password });
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+        localStorage.setItem(USER_KEY, JSON.stringify({
+          name: name,
+          email: email,
+          signedInAt: new Date().toISOString()
+        }));
+
+        if (typeof showToast === 'function') {
+          showToast('Vault account created for ' + name + '!', 'success');
+        }
+        renderAuthState();
+      });
+
+      document.getElementById('signout-btn').addEventListener('click', function () {
+        localStorage.removeItem(USER_KEY);
+        if (typeof showToast === 'function') {
+          showToast('Signed out of Multiverse Vault.', 'info');
+        }
+        renderAuthState();
+      });
+
+      renderAuthState();
+    })();
+  </script>
+</body>
+</html>

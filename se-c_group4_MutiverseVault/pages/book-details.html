@@ -432,19 +432,17 @@
                     Digital Access
                   </div>
                   <div class="purchase-price">${formatPKR(product.digitalPrice)}</div>
-                  <button
+                  <a
+                    href="reader.html?book=${encodeURIComponent(product.slug)}"
                     class="btn btn-outline"
-                    data-add-to-cart
-                    data-product-id="${product.id}"
-                    data-type="digital"
-                    aria-label="Get digital access to ${product.title}"
+                    aria-label="Read ${product.title} online"
                     id="read-online-btn"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
                     </svg>
                     Read Online
-                  </button>
+                  </a>
                 </div>
 
               </div>
