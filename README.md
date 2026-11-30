@@ -4,8 +4,7 @@ Theme: Comic and manga bookstore (Theme #18)
 
 &#x20;
 
-Live Website: https://i263120.github.io/se\_c\_group4\_MultiverseVault/
-
+Live Website: [Multiverse Vault](https://i263120.github.io/se_c_group4_MultiverseVault/)
 
 
 Google Form: https://docs.google.com/forms/d/e/1FAIpQLSdAK77dd1OgiEjoHuhxfcuJMhKBffrf1R1F5BSo7j9mdUjO5A/viewform?usp=sharing\&ouid=112547806247367289906
