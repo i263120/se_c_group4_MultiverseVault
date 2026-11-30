@@ -387,16 +387,94 @@
       height: 100%;
     }
 
-    .faq-card-heading {
+    /* FAQ Section Heading */
+    .faq-section-heading {
       font-family: var(--font-heading);
       font-size: 1.05rem;
       font-weight: 700;
       color: var(--gold-light);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-gold);
+    }
+
+    /* FAQ Search Bar */
+    .faq-search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: #faf6ee;
+      border: 2.5px solid #140c22;
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.35);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .faq-search-wrapper:focus-within {
+      border-color: #25183c;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(212, 175, 55, 0.4);
+    }
+
+    .faq-search-icon {
+      color: #25183c;
+      margin-right: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .faq-search-input {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #120b1e;
+      padding: 0.35rem 0.2rem;
+    }
+
+    .faq-search-input::placeholder {
+      color: #554466;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    .faq-search-clear-btn {
+      background: transparent;
+      border: none;
+      color: #554466;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 0.3rem;
+      line-height: 1;
+      transition: color 0.2s ease;
+    }
+
+    .faq-search-clear-btn:hover {
+      color: var(--red-accent);
+    }
+
+    /* No search results fallback */
+    .faq-no-results {
+      padding: 1.25rem 1rem;
+      text-align: center;
+      background: rgba(37, 24, 60, 0.55);
+      border: 1px dashed var(--border-gold);
+      border-radius: 8px;
+      color: var(--text-cream);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .faq-no-results p {
+      margin: 0;
     }
 
     /* Accordion rows */
@@ -445,15 +523,14 @@
       background: var(--red-accent);
       border-radius: 50%;
       color: #fff;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1;
-      transition: background-color 0.2s ease, transform 0.25s ease;
+      transition: background-color 0.2s ease;
     }
 
     .faq-row.open .faq-toggle-icon {
       background: var(--red-hover);
-      transform: rotate(45deg);
     }
 
     .faq-answer {
@@ -736,49 +813,75 @@
              =================================================== -->
         <div class="col-12 col-md-6">
           <div class="faq-card">
-            <h2 class="faq-card-heading">FREQUENTLY ASKED QUESTIONS</h2>
+            <!-- 1. FAQ Section Heading -->
+            <h2 class="faq-section-heading">FREQUENTLY ASKED QUESTIONS</h2>
 
-            <!-- FAQ 1 -->
-            <div class="faq-row" role="region" aria-labelledby="faq-q1">
-              <div class="faq-question" id="faq-q1" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a1">
-                <p class="faq-question-text">How can I order a comic?</p>
-                <span class="faq-toggle-icon" aria-hidden="true">+</span>
-              </div>
-              <div class="faq-answer" id="faq-a1" role="region">
-                <p>Choose a book and select <strong>Get it delivered</strong>.</p>
-              </div>
+            <!-- 2. FAQ Search Bar -->
+            <div class="faq-search-wrapper" role="search" aria-label="Search FAQs">
+              <svg class="faq-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                id="faq-search-input"
+                class="faq-search-input"
+                placeholder="Search your question..."
+                aria-label="Search your question..."
+                autocomplete="off"
+              />
+              <button type="button" id="faq-search-clear" class="faq-search-clear-btn" aria-label="Clear search" style="display:none;">&times;</button>
             </div>
 
-            <!-- FAQ 2 -->
-            <div class="faq-row" role="region" aria-labelledby="faq-q2">
-              <div class="faq-question" id="faq-q2" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a2">
-                <p class="faq-question-text">Can I read comics online?</p>
-                <span class="faq-toggle-icon" aria-hidden="true">+</span>
-              </div>
-              <div class="faq-answer" id="faq-a2" role="region">
-                <p>Yes, choose the <strong>digital edition</strong>.</p>
-              </div>
+            <!-- Fallback message when no questions match search -->
+            <div id="faq-no-results" class="faq-no-results" style="display:none;" role="status">
+              <p>No matching questions found. Please try another search.</p>
             </div>
 
-            <!-- FAQ 3 -->
-            <div class="faq-row" role="region" aria-labelledby="faq-q3">
-              <div class="faq-question" id="faq-q3" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a3">
-                <p class="faq-question-text">How long does delivery take?</p>
-                <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            <!-- FAQ List Container -->
+            <div class="faq-list">
+              <!-- FAQ 1 -->
+              <div class="faq-row" role="region" aria-labelledby="faq-q1">
+                <div class="faq-question" id="faq-q1" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a1">
+                  <p class="faq-question-text">How can I order a comic?</p>
+                  <span class="faq-toggle-icon" aria-hidden="true">+</span>
+                </div>
+                <div class="faq-answer" id="faq-a1" role="region">
+                  <p>Choose a book and select <strong>Get it delivered</strong>.</p>
+                </div>
               </div>
-              <div class="faq-answer" id="faq-a3" role="region">
-                <p>Print orders take <strong>3 to 5 days</strong>.</p>
-              </div>
-            </div>
 
-            <!-- FAQ 4 -->
-            <div class="faq-row" role="region" aria-labelledby="faq-q4">
-              <div class="faq-question" id="faq-q4" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a4">
-                <p class="faq-question-text">How can I contact support?</p>
-                <span class="faq-toggle-icon" aria-hidden="true">+</span>
+              <!-- FAQ 2 -->
+              <div class="faq-row" role="region" aria-labelledby="faq-q2">
+                <div class="faq-question" id="faq-q2" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a2">
+                  <p class="faq-question-text">Can I read comics online?</p>
+                  <span class="faq-toggle-icon" aria-hidden="true">+</span>
+                </div>
+                <div class="faq-answer" id="faq-a2" role="region">
+                  <p>Yes, choose the <strong>digital edition</strong>.</p>
+                </div>
               </div>
-              <div class="faq-answer" id="faq-a4" role="region">
-                <p>Send us a message using the <strong>form</strong>.</p>
+
+              <!-- FAQ 3 -->
+              <div class="faq-row" role="region" aria-labelledby="faq-q3">
+                <div class="faq-question" id="faq-q3" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a3">
+                  <p class="faq-question-text">How long does delivery take?</p>
+                  <span class="faq-toggle-icon" aria-hidden="true">+</span>
+                </div>
+                <div class="faq-answer" id="faq-a3" role="region">
+                  <p>Print orders take <strong>3 to 5 days</strong>.</p>
+                </div>
+              </div>
+
+              <!-- FAQ 4 -->
+              <div class="faq-row" role="region" aria-labelledby="faq-q4">
+                <div class="faq-question" id="faq-q4" tabindex="0" role="button" aria-expanded="false" aria-controls="faq-a4">
+                  <p class="faq-question-text">How can I contact support?</p>
+                  <span class="faq-toggle-icon" aria-hidden="true">+</span>
+                </div>
+                <div class="faq-answer" id="faq-a4" role="region">
+                  <p>Send us a message using the <strong>form</strong>.</p>
+                </div>
               </div>
             </div>
 
@@ -916,39 +1019,103 @@
       });
 
       /* -------------------------------------------------------
-         FAQ ACCORDION — click & keyboard toggle
+         FAQ ACCORDION — click & keyboard toggle with + / −
          ------------------------------------------------------- */
       var faqRows = document.querySelectorAll('.faq-row');
 
+      function setFaqState(row, shouldOpen) {
+        var questionEl = row.querySelector('.faq-question');
+        var iconEl     = row.querySelector('.faq-toggle-icon');
+
+        if (shouldOpen) {
+          row.classList.add('open');
+          if (questionEl) questionEl.setAttribute('aria-expanded', 'true');
+          if (iconEl) iconEl.textContent = '−';
+        } else {
+          row.classList.remove('open');
+          if (questionEl) questionEl.setAttribute('aria-expanded', 'false');
+          if (iconEl) iconEl.textContent = '+';
+        }
+      }
+
+      function toggleFaqRow(targetRow) {
+        var wasOpen = targetRow.classList.contains('open');
+
+        /* Close all rows */
+        faqRows.forEach(function (r) {
+          setFaqState(r, false);
+        });
+
+        /* If clicked row was closed, open it */
+        if (!wasOpen) {
+          setFaqState(targetRow, true);
+        }
+      }
+
       faqRows.forEach(function (row) {
         var questionEl = row.querySelector('.faq-question');
+        if (!questionEl) return;
 
-        function toggleRow() {
-          var isOpen = row.classList.contains('open');
-
-          /* Close all rows first */
-          faqRows.forEach(function (r) {
-            r.classList.remove('open');
-            r.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-          });
-
-          /* Open clicked row if it was closed */
-          if (!isOpen) {
-            row.classList.add('open');
-            questionEl.setAttribute('aria-expanded', 'true');
-          }
-        }
-
-        questionEl.addEventListener('click', toggleRow);
+        questionEl.addEventListener('click', function () {
+          toggleFaqRow(row);
+        });
 
         /* Keyboard: Enter or Space activates toggle */
         questionEl.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            toggleRow();
+            toggleFaqRow(row);
           }
         });
       });
+
+      /* -------------------------------------------------------
+         FAQ LIVE SEARCH FUNCTIONALITY
+         ------------------------------------------------------- */
+      var searchInput   = document.getElementById('faq-search-input');
+      var clearBtn      = document.getElementById('faq-search-clear');
+      var noResultsMsg  = document.getElementById('faq-no-results');
+
+      function filterFaqs() {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        var matchCount = 0;
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? 'inline-block' : 'none';
+        }
+
+        faqRows.forEach(function (row) {
+          var qEl = row.querySelector('.faq-question-text');
+          var aEl = row.querySelector('.faq-answer');
+          var qText = qEl ? qEl.textContent.toLowerCase() : '';
+          var aText = aEl ? aEl.textContent.toLowerCase() : '';
+
+          if (!query || qText.indexOf(query) !== -1 || aText.indexOf(query) !== -1) {
+            row.style.display = '';
+            matchCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        if (noResultsMsg) {
+          noResultsMsg.style.display = (matchCount === 0) ? 'block' : 'none';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterFaqs);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          if (searchInput) {
+            searchInput.value = '';
+            filterFaqs();
+            searchInput.focus();
+          }
+        });
+      }
 
     })();
   </script>
