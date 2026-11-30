@@ -1,148 +1,632 @@
 /* ==========================================================================
-   Multiverse Vault — Page 4: New Releases (css/new-releases.css)
+   Multiverse Vault — New Releases Page Styles (Page 4)
+   Extends css/style.css and css/responsive.css using shared :root variables.
    ========================================================================== */
 
-.nr-toolbar {
+/* --------------------------------------------------------------------------
+   1. Page Hero ("Fresh Into the Vault")
+   -------------------------------------------------------------------------- */
+.nr-hero {
+  position: relative;
+  padding: var(--space-5) 0 var(--space-4);
+  border-bottom: 1px solid var(--border-gold);
+  background:
+    radial-gradient(circle at 15% 25%, rgba(212, 175, 55, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(92, 52, 150, 0.32), transparent 52%);
+}
+
+.nr-hero-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.nr-hero-title {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  line-height: 1.15;
+}
+
+.nr-hero-intro {
+  font-size: var(--fs-lg);
+  max-width: 60ch;
+  margin-bottom: var(--space-3);
+}
+
+.nr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.nr-hero-stats {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: linear-gradient(155deg, rgba(37, 24, 60, 0.9), rgba(18, 11, 30, 0.95));
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.nr-stat-item {
+  padding: 0.85rem var(--space-2);
+  background-color: rgba(18, 11, 30, 0.65);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+}
+
+.nr-stat-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.nr-stat-label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   2. AI Image Credit (Matches index.html convention)
+   -------------------------------------------------------------------------- */
+.ai-credit {
+  margin-top: 0.45rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.ai-credit--card {
+  padding: 0.5rem var(--space-3) 0;
+  margin-top: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Featured Release Spotlight
+   -------------------------------------------------------------------------- */
+.nr-spotlight {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated));
+  border: 1px solid var(--border-gold-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), var(--shadow-gold);
+}
+
+.nr-spotlight-figure {
+  margin: 0;
+}
+
+.nr-spotlight-image-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold);
+  background-color: var(--bg-vault);
+}
+
+.nr-spotlight-image-wrap img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.nr-spotlight-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.nr-spotlight-title {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  margin-bottom: 0.35rem;
+}
+
+.nr-spotlight-author {
+  font-size: var(--fs-base);
+  color: var(--gold-light);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.nr-spotlight-desc {
+  margin-bottom: var(--space-3);
+}
+
+.nr-spotlight-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  background-color: rgba(18, 11, 30, 0.55);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.nr-meta-label {
+  display: block;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.nr-meta-value {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--text-cream);
+}
+
+.nr-spotlight-purchase {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  padding: 1rem 1.15rem;
-  background: var(--bg-surface);
+  gap: var(--space-2);
+}
+
+.nr-price-tag {
+  font-family: var(--font-heading);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.nr-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Filter, Search & Sort Controls
+   -------------------------------------------------------------------------- */
+.nr-toolbar {
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.nr-toolbar-top {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: var(--space-2);
+  align-items: end;
+  margin-bottom: var(--space-3);
+}
+
+.nr-toolbar-top .mv-form-group {
+  margin-bottom: 0;
+}
+
+.nr-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-gold);
 }
 
 .nr-filter-pills {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.nr-pill {
+.nr-filter-btn {
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
-  background: var(--bg-vault-deep);
+  background-color: var(--bg-vault);
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition);
+  letter-spacing: 0.03em;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
-.nr-pill:hover {
+.nr-filter-btn:hover {
+  border-color: var(--gold-primary);
   color: var(--gold-light);
-  border-color: var(--border-gold-strong);
 }
 
-.nr-pill.is-active {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+.nr-filter-btn.is-active {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
   color: var(--text-dark);
-  border-color: transparent;
 }
 
-.nr-controls {
+.nr-results-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  flex: 1 1 260px;
-  min-width: 0;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
-.nr-search {
-  flex: 1 1 190px;
-  min-width: 0;
-  max-width: 280px;
+.nr-results-count {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
 }
 
-.nr-sort,
-.nr-category {
-  width: auto;
-  min-width: 160px;
-  max-width: 100%;
+.nr-results-count strong {
+  color: var(--gold-light);
 }
 
-.nr-badge-row {
-  position: absolute;
-  top: 1.15rem;
-  left: 1.15rem;
-  z-index: 2;
+.nr-demo-note {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   5. New Releases Catalog Cards
+   -------------------------------------------------------------------------- */
+.nr-card {
   display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.nr-card-figure {
+  margin: 0;
+}
+
+.nr-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-gold);
+  background-color: var(--bg-elevated);
+}
+
+.nr-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.nr-card:hover .nr-card-media img {
+  transform: scale(1.04);
+}
+
+.nr-card-badge-wrap {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.nr-badge-tag {
-  padding: 0.24rem 0.62rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: rgba(18, 11, 30, 0.88);
+.nr-badge-solid {
+  background-color: rgba(18, 11, 30, 0.88);
   color: var(--gold-light);
-  border: 1px solid var(--gold-primary);
+  border: 1px solid var(--border-gold-strong);
 }
 
-.nr-price {
-  font-family: var(--font-heading);
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--gold-light);
+.nr-badge-preorder {
+  background-color: rgba(224, 159, 62, 0.22);
+  color: #ffd089;
+  border: 1px solid rgba(224, 159, 62, 0.65);
 }
 
-.nr-release-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--gold-light);
+.nr-badge-firstprint {
+  background-color: rgba(63, 163, 112, 0.2);
+  color: #8ee0b5;
+  border: 1px solid rgba(63, 163, 112, 0.55);
 }
 
-.nr-coming-meta {
+.nr-card .mv-card-body {
   display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+}
+
+.nr-card-kicker {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--gold-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nr-card-author {
+  font-size: var(--fs-sm);
+  color: var(--text-cream);
+  font-weight: 500;
+}
+
+.nr-card-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.nr-card-footer {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nr-card-price-row {
+  display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
 }
 
-.btn.is-added,
-.btn.is-preordered {
-  background: rgba(63, 163, 112, 0.2);
-  color: #8ee5b6;
-  border-color: rgba(63, 163, 112, 0.75);
-  box-shadow: none;
+.nr-card-price {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.nr-card-format {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.nr-card-buttons {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.btn-wishlist.is-saved {
+  background-color: rgba(212, 175, 55, 0.18);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
 }
 
 .nr-empty-state {
-  padding: 2rem;
   text-align: center;
-  color: var(--text-muted);
-  background: var(--bg-surface);
-  border: 1px dashed var(--border-gold);
+  padding: var(--space-5) var(--space-3);
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-gold-strong);
   border-radius: var(--radius-md);
 }
 
-.nr-section-hidden {
+.nr-empty-state p {
+  margin: 0.65rem auto var(--space-3);
+  max-width: 48ch;
+}
+
+/* --------------------------------------------------------------------------
+   6. Upcoming Release Schedule
+   -------------------------------------------------------------------------- */
+.nr-schedule-section {
+  background-color: rgba(27, 17, 44, 0.45);
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.nr-schedule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.nr-schedule-date {
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
+.nr-schedule-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   7. Release Alert Signup Panel
+   -------------------------------------------------------------------------- */
+.nr-alert-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-4);
+  background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated));
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.nr-alert-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: var(--space-3);
+}
+
+.nr-alert-list li {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.nr-alert-list li::before {
+  content: '\2726';
+  position: absolute;
+  left: 0;
+  color: var(--gold-primary);
+}
+
+.nr-alert-form {
+  padding: var(--space-3);
+  background-color: rgba(18, 11, 30, 0.6);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.nr-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.nr-checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  accent-color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.nr-field-error {
+  font-size: var(--fs-xs);
+  color: #ff9a96;
+  min-height: 1rem;
+}
+
+.mv-input.is-invalid,
+.mv-select.is-invalid {
+  border-color: var(--danger);
+}
+
+.nr-status-banner {
+  margin-top: var(--space-2);
+  padding: 0.85rem var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
   display: none;
 }
 
-@media (max-width: 720px) {
-  .nr-controls {
-    flex-basis: 100%;
-    justify-content: stretch;
+.nr-status-banner.is-visible {
+  display: block;
+}
+
+.nr-status-banner.is-success {
+  background-color: rgba(63, 163, 112, 0.16);
+  border: 1px solid rgba(63, 163, 112, 0.6);
+  color: #a9f0cb;
+}
+
+.nr-status-banner.is-error {
+  background-color: rgba(217, 83, 79, 0.16);
+  border: 1px solid rgba(217, 83, 79, 0.6);
+  color: #ffb2af;
+}
+
+/* Live Feedback Toast */
+.nr-toast {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1200;
+  max-width: 340px;
+  padding: 0.85rem 1.15rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-gold-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card), var(--shadow-gold);
+  color: var(--text-cream);
+  font-size: var(--fs-sm);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.nr-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .nr-hero-layout,
+  .nr-spotlight,
+  .nr-alert-panel {
+    grid-template-columns: 1fr;
   }
 
-  .nr-search,
-  .nr-category,
-  .nr-sort {
-    flex: 1 1 100%;
-    min-width: 0;
+  .nr-toolbar-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nr-search-group {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .nr-hero {
+    padding: var(--space-4) 0;
+  }
+
+  .nr-spotlight,
+  .nr-alert-panel {
+    padding: var(--space-3);
+  }
+
+  .nr-spotlight-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .nr-toolbar-top {
+    grid-template-columns: 1fr;
+  }
+
+  .nr-card-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .nr-toast {
+    left: var(--space-2);
+    right: var(--space-2);
     max-width: none;
-    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Official Crest Logo & Single-Line Navbar Consistency (Matches Reference)
+   -------------------------------------------------------------------------- */
+.brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-gold);
+}
+
+@media (min-width: 769px) {
+  .nav-link,
+  .nav-action-link {
+    white-space: nowrap;
   }
 }

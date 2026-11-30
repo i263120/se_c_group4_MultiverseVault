@@ -1,162 +1,121 @@
-/* ============================================================
-   MULTIVERSE VAULT — RESPONSIVE STYLESHEET
-   Breakpoints: 1200px | 992px | 768px | 480px
-   ============================================================ */
+/* ==========================================================================
+   Multiverse Vault — Responsive Stylesheet
+   Breakpoints: Tablet (<= 1024px), Mobile (<= 768px), Small (<= 480px)
+   ========================================================================== */
 
-/* ---- Large screens ---- */
-@media (max-width: 1200px) {
-  .book-grid {
-    grid-template-columns: repeat(3, 1fr);
+/* --------------------------------------------------------------------------
+   1. Tablet (<= 1024px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --fs-3xl: 2.1rem;
+    --fs-2xl: 1.6rem;
+    --space-6: 3.5rem;
+  }
+
+  .mv-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mv-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav-links {
+    gap: var(--space-2);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---- Tablet landscape ---- */
-@media (max-width: 992px) {
-  /* Header */
-  .nav-toggle { display: flex; }
-
-  .main-nav {
-    position: fixed;
-    top: 70px;
-    left: 0; right: 0;
-    background: rgba(13,10,26,0.98);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-color);
-    padding: 1.5rem;
-    transform: translateY(-110%);
-    transition: transform 0.35s ease;
-    z-index: 999;
+/* --------------------------------------------------------------------------
+   2. Mobile Navigation & Single-Column Layout (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --fs-3xl: 1.75rem;
+    --fs-2xl: 1.4rem;
+    --space-6: 2.75rem;
   }
 
-  .main-nav.open { transform: translateY(0); }
+  .navbar {
+    position: relative;
+  }
 
-  .nav-list {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border-gold-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .nav-menu.is-open {
+    display: flex;
+  }
+
+  .nav-links {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.25rem;
+    gap: 0.75rem;
+    margin: 0;
     width: 100%;
   }
 
   .nav-link {
     width: 100%;
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
+    padding: 0.35rem 0;
   }
 
-  /* Hero */
-  .hero-inner {
+  .nav-actions {
+    flex-wrap: wrap;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-gold);
+  }
+
+  .mv-grid-2,
+  .mv-grid-3,
+  .mv-grid-4 {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
-    text-align: center;
   }
 
-  .hero-cta { justify-content: center; }
-  .hero-desc { margin: 0 auto 2rem; }
-
-  /* Hero image */
-  .hero-image-wrap img { height: 350px; }
-
-  /* Category */
-  .category-grid { grid-template-columns: 1fr 1fr; }
-
-  /* Read section */
-  .read-cards { grid-template-columns: 1fr; }
-
-  /* Book grid */
-  .book-grid { grid-template-columns: repeat(2, 1fr); }
-
-  /* Details */
-  .details-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .details-cover-wrap { position: static; }
-  .details-cover-img-wrap { max-width: 320px; margin: 0 auto; }
-
-  /* Footer */
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
-/* ---- Tablet portrait ---- */
-@media (max-width: 768px) {
-  /* Hero */
-  .hero-section { padding: 4rem 0 3rem; }
-  .hero-title { font-size: 2rem; }
-  .hero-image-wrap img { height: 280px; }
-
-  /* Section padding */
-  .section-padded { padding: 3.5rem 0; }
-  .category-section,
-  .join-vault-section,
-  .read-section { padding: 3.5rem 0; }
-
-  /* Category */
-  .category-grid { grid-template-columns: 1fr; }
-
-  /* Join vault */
-  .join-vault-img-wrap img { height: 300px; }
-
-  /* Book grid */
-  .book-grid { grid-template-columns: repeat(2, 1fr); }
-
-  /* Purchase options */
-  .purchase-options { grid-template-columns: 1fr; }
-
-  /* Tabs */
-  .tab-btn { padding: 0.75rem 1rem; font-size: 0.8rem; }
-
-  /* Footer */
-  .footer-grid { grid-template-columns: 1fr; }
-  .footer-bottom { flex-direction: column; text-align: center; }
-
-  /* Collection header */
-  .collection-header { flex-direction: column; align-items: flex-start; }
-
-  /* Breadcrumb */
-  .breadcrumb { font-size: 0.8rem; }
-}
-
-/* ---- Mobile ---- */
+/* --------------------------------------------------------------------------
+   3. Small Mobile (<= 480px)
+   -------------------------------------------------------------------------- */
 @media (max-width: 480px) {
-  .container { padding: 0 1rem; }
+  .mv-container {
+    padding: 0 var(--space-2);
+  }
 
-  /* Header */
-  .logo-name { font-size: 0.95rem; }
+  .brand-tagline {
+    display: none;
+  }
 
-  /* Hero */
-  .hero-title { font-size: 1.75rem; }
-  .hero-desc { font-size: 0.95rem; }
-  .hero-image-wrap img { height: 220px; }
-  .hero-cta { flex-direction: column; }
-  .hero-cta .btn { width: 100%; justify-content: center; }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
 
-  /* Book grid */
-  .book-grid { grid-template-columns: 1fr; }
-
-  /* Read cards */
-  .read-card { padding: 2rem 1.5rem; }
-  .read-card-btns { flex-direction: column; }
-  .read-card-btns .btn { width: 100%; justify-content: center; }
-
-  /* Collection tabs */
-  .collection-tabs { gap: 0.5rem; }
-  .collection-tab { padding: 0.5rem 1.2rem; font-size: 0.82rem; }
-
-  /* Details */
-  .details-title { font-size: 1.75rem; }
-  .purchase-options { grid-template-columns: 1fr; }
-
-  /* Tab nav */
-  .tab-nav { overflow-x: auto; }
-
-  /* Footer */
-  .footer-bottom-links { flex-wrap: wrap; justify-content: center; }
-
-  /* Toast */
-  .toast-container { left: 1rem; right: 1rem; bottom: 1rem; }
-  .toast { min-width: auto; width: 100%; }
-}
-
-/* ---- Very small screens ---- */
-@media (max-width: 360px) {
-  .hero-title { font-size: 1.5rem; }
-  .section-title { font-size: 1.4rem; }
-  .details-title { font-size: 1.5rem; }
+  .btn-block-mobile {
+    width: 100%;
+  }
 }

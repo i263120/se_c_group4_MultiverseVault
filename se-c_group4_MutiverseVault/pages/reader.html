@@ -1,1560 +1,766 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Reader — Multiverse Vault</title>
-  <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read comics, manga, and illustrated chapters online inside the Multiverse Vault Digital Reader.">
+  <title>Digital Reader | Multiverse Vault</title>
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg">
 
-  <!-- Google Fonts: Cinzel & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Google Fonts (Cinzel + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Shared Stylesheets (Subpage Relative Paths: ../) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 
-  <!-- Shared Project Stylesheets -->
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
-
+  <!-- Reader Page Layout Styles (Uses shared CSS variables from css/style.css) -->
   <style>
-    :root {
-      --bg-vault: #120b1e;
-      --bg-surface: #1b112c;
-      --bg-elevated: #25183c;
-      --bg-header: rgba(18, 11, 30, 0.95);
-      --bg-footer: #0c0714;
-      --gold-primary: #d4af37;
-      --gold-light: #ebd074;
-      --gold-dark: #9c7c21;
-      --border-gold: rgba(212, 175, 55, 0.28);
-      --border-gold-strong: rgba(212, 175, 55, 0.65);
-      --text-cream: #f5efe0;
-      --text-muted: #c4b7d4;
-      --text-dark: #120b1e;
-      --font-heading: 'Cinzel', Georgia, serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --shadow-gold: 0 0 22px rgba(212, 175, 55, 0.2);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-vault);
-      background-image: radial-gradient(circle at 85% 10%, rgba(102, 51, 153, 0.2), transparent 45%);
-      color: var(--text-cream);
-      font-family: var(--font-body);
-      line-height: 1.65;
-    }
-
-    h1, h2, h3, h4, .font-cinzel {
-      font-family: var(--font-heading);
-      color: var(--text-cream);
-      letter-spacing: 0.04em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Shared Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1030;
-      background: var(--bg-header);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid var(--border-gold-strong);
-      flex-shrink: 0;
-    }
-
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-name {
-      font-family: var(--font-heading);
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .brand-tagline {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-    }
-
-    .brand-ai-note {
-      font-size: 0.62rem;
-      color: var(--text-muted);
-      font-style: italic;
-      opacity: 0.85;
-      margin-top: 1px;
-    }
-
-    .navbar-toggler {
-      border: 1px solid var(--border-gold-strong);
-      padding: 0.35rem 0.55rem;
-    }
-
-    .navbar-toggler:focus {
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
-    }
-
-    .mv-nav-link {
-      color: var(--text-cream);
-      font-size: 0.92rem;
-      font-weight: 500;
-      padding: 0.45rem 0.75rem !important;
-      border-radius: 6px;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .mv-nav-link:hover,
-    .mv-nav-link:focus-visible,
-    .mv-nav-link.active {
-      color: var(--gold-light);
-      background-color: rgba(212, 175, 55, 0.1);
-    }
-
-    .mv-dropdown-menu {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      box-shadow: var(--shadow-card);
-      padding: 0.4rem;
-    }
-
-    .mv-dropdown-menu .dropdown-item {
-      color: var(--text-cream);
-      font-size: 0.9rem;
-      border-radius: 6px;
-      padding: 0.45rem 0.85rem;
-    }
-
-    .mv-dropdown-menu .dropdown-item:hover,
-    .mv-dropdown-menu .dropdown-item:focus-visible {
-      background-color: rgba(212, 175, 55, 0.16);
-      color: var(--gold-light);
-    }
-
-    .nav-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-      background: rgba(37, 24, 60, 0.65);
-      color: var(--text-cream);
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .nav-icon-btn:hover,
-    .nav-icon-btn:focus-visible {
-      border-color: var(--gold-primary);
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.14);
-      outline: none;
-    }
-
-    .btn-mv-outline {
-      border: 1px solid var(--border-gold-strong);
-      color: var(--gold-light);
-      background: transparent;
-      font-weight: 600;
-      font-size: 0.86rem;
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-mv-outline:hover,
-    .btn-mv-outline:focus-visible {
-      background-color: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold-light);
-      color: var(--gold-light);
-    }
-
-    .btn-mv-gold {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: var(--text-dark);
-      border: 1px solid var(--gold-light);
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 0.48rem 1rem;
-      border-radius: 8px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-
-    .btn-mv-gold:hover,
-    .btn-mv-gold:focus-visible {
-      color: var(--text-dark);
-      filter: brightness(1.08);
-      box-shadow: var(--shadow-gold);
-      transform: translateY(-1px);
-    }
-
-    .btn-mv-gold.is-current-page {
-      box-shadow: 0 0 0 2px rgba(235, 208, 116, 0.45);
-    }
-
-    /* Main Reader Layout (strictly matching paper prototype) */
-    .reader-main {
-      flex: 1 0 auto;
-      padding: 2.5rem 0 3.5rem;
+    .reader-section {
+      padding: var(--space-5) 0 var(--space-6);
     }
 
     .reader-shell {
-      max-width: 920px;
+      max-width: 880px;
       margin: 0 auto;
-      background: var(--bg-surface);
+      padding: var(--space-3);
+      background: linear-gradient(160deg, var(--bg-surface), rgba(18, 11, 30, 0.96));
       border: 1px solid var(--border-gold-strong);
-      border-radius: 14px;
-      padding: 1.5rem;
-      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    /* A. Comic Image Area */
+    .reader-figure {
+      margin: 0;
     }
 
     .reader-image-frame {
-      width: 100%;
-      background: #0d0817;
+      background-color: var(--bg-vault);
       border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      padding: var(--space-2);
+      min-height: 240px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 360px;
       overflow: hidden;
     }
 
     .reader-image {
-      display: block;
-      max-width: 100%;
       width: auto;
-      max-height: 540px;
+      max-width: 100%;
+      max-height: 520px;
       height: auto;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
+      margin: 0 auto;
+      opacity: 1;
+      transform: translateY(0);
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .reader-image.is-transitioning {
-      opacity: 0.15;
-      transform: scale(0.99);
+    .reader-image[hidden] {
+      display: none;
+    }
+
+    .reader-image.is-transitioning,
+    .reader-info-box.is-transitioning {
+      opacity: 0;
+      transform: translateY(4px);
     }
 
     .reader-image-fallback {
-      display: none;
+      width: 100%;
+      padding: var(--space-4) var(--space-3);
       text-align: center;
-      padding: 2.5rem 1.25rem;
       color: var(--text-muted);
-      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
     }
 
-    .reader-image-fallback.is-visible {
-      display: block;
+    .reader-image-fallback[hidden] {
+      display: none;
+    }
+
+    .reader-image-fallback strong {
+      font-family: var(--font-heading);
+      color: var(--gold-light);
+      font-size: var(--fs-base);
+    }
+
+    .reader-image-fallback span {
+      font-size: var(--fs-sm);
+      max-width: 48ch;
     }
 
     .ai-credit {
-      margin: 0.65rem 0 0;
-      font-size: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: var(--fs-xs);
       color: var(--text-muted);
       font-style: italic;
-      text-align: center;
+      text-align: right;
     }
 
-    /* Separate Comic Information Box directly below image */
+    .ai-credit[hidden] {
+      display: none;
+    }
+
+    /* B. Comic Information Box */
     .reader-info-box {
-      margin-top: 1.25rem;
-      background: var(--bg-elevated);
+      background-color: var(--bg-elevated);
       border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      padding: 1.25rem 1.4rem;
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .reader-comic-title {
+    .reader-title {
+      font-size: var(--fs-2xl);
+      color: var(--text-cream);
+    }
+
+    .reader-chapter {
       font-family: var(--font-heading);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin: 0 0 0.35rem;
-    }
-
-    .reader-chapter-label {
-      font-size: 0.92rem;
+      font-size: var(--fs-base);
       font-weight: 600;
-      color: var(--gold-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin: 0 0 0.65rem;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
     }
 
     .reader-description {
-      margin: 0;
-      color: var(--text-cream);
-      font-size: 0.98rem;
+      font-size: var(--fs-base);
+      color: var(--text-muted);
       line-height: 1.7;
     }
 
-    /* Bottom Previous / Next Controls */
+    /* C. Previous & Next Controls */
     .reader-controls {
-      margin-top: 1.35rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .reader-nav-btn {
-      min-width: 132px;
-      padding: 0.62rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .reader-nav-btn--prev {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1px solid var(--border-gold-strong);
-    }
-
-    .reader-nav-btn--prev:hover:not(:disabled),
-    .reader-nav-btn--prev:focus-visible:not(:disabled) {
-      background: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold-light);
-      outline: none;
-    }
-
-    .reader-nav-btn--next {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: var(--text-dark);
-      border: 1px solid var(--gold-light);
-    }
-
-    .reader-nav-btn--next:hover:not(:disabled),
-    .reader-nav-btn--next:focus-visible:not(:disabled) {
-      filter: brightness(1.08);
-      box-shadow: var(--shadow-gold);
-      outline: none;
-    }
-
-    .reader-nav-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      filter: grayscale(0.4);
-      box-shadow: none;
-      transform: none;
+      gap: var(--space-2);
+      padding-top: var(--space-1);
     }
 
     .reader-page-indicator {
-      font-size: 0.9rem;
+      font-family: var(--font-heading);
+      font-size: var(--fs-sm);
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--gold-light);
       letter-spacing: 0.04em;
       text-align: center;
     }
 
-    /* Search Modal */
-    .mv-modal-content {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-gold-strong);
-      color: var(--text-cream);
-      border-radius: 12px;
-    }
-
-    .mv-modal-header {
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    .mv-search-input {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      color: var(--text-cream);
-      border-radius: 8px;
-      padding: 0.65rem 0.95rem;
-    }
-
-    .mv-search-input:focus {
-      background: var(--bg-elevated);
-      color: var(--text-cream);
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
-    }
-
-    .mv-search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .search-result-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.75rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-      background: var(--bg-elevated);
-      margin-bottom: 0.6rem;
-    }
-
-    .search-result-item:hover {
-      border-color: var(--gold-primary);
-    }
-
-    /* Shared Footer (4 Prototype Sections) */
-    .site-footer {
-      background: var(--bg-footer);
-      border-top: 1px solid var(--border-gold);
-      padding: 2.75rem 0 1.5rem;
-      margin-top: auto;
-    }
-
-    .footer-heading {
-      font-family: var(--font-heading);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.85rem;
-    }
-
-    .footer-links {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .footer-links li + li {
-      margin-top: 0.45rem;
-    }
-
-    .footer-links a {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover,
-    .footer-links a:focus-visible {
-      color: var(--gold-light);
-    }
-
-    .footer-input-group {
-      display: flex;
-      align-items: stretch;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-gold);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .footer-input-group:focus-within {
-      border-color: var(--gold-primary);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-    }
-
-    .footer-email-icon {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 0.75rem;
-      color: var(--gold-primary);
-    }
-
-    .footer-email-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: 0;
-      color: var(--text-cream);
-      padding: 0.58rem 0.5rem 0.58rem 0;
-      font-size: 0.9rem;
-    }
-
-    .footer-email-input:focus {
-      outline: none;
-    }
-
-    .footer-email-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .footer-subscribe-btn {
-      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
-      color: var(--text-dark);
-      border: 0;
-      padding: 0 1rem;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .footer-subscribe-btn:hover {
-      filter: brightness(1.08);
-    }
-
-    .footer-feedback {
-      margin-top: 0.55rem;
-      font-size: 0.82rem;
-      min-height: 1.2em;
-    }
-
-    .footer-bottom {
-      margin-top: 2rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .reader-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .reader-format-badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .reader-book-select {
-      background: var(--bg-elevated);
-      color: var(--text-cream);
-      border: 1px solid var(--border-gold);
-      border-radius: 8px;
-      padding: 0.42rem 0.75rem;
-      font-size: 0.86rem;
-      max-width: 100%;
-    }
-
-    .reader-book-select:focus {
-      outline: none;
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-    }
-
-    .reader-novel-view {
-      display: none;
-      padding: 1.75rem;
-      background: linear-gradient(180deg, rgba(18, 11, 30, 0.92), rgba(27, 17, 44, 0.96));
-      border: 1px solid var(--border-gold);
-      border-radius: 10px;
-      margin-bottom: 1rem;
-    }
-
-    .reader-novel-view.is-visible {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .reader-novel-cover {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border-gold);
-      object-fit: cover;
-      aspect-ratio: 2 / 3;
-    }
-
-    .reader-novel-prose {
-      font-size: 1.02rem;
-      line-height: 1.85;
-      color: var(--text-cream);
-    }
-
-    .reader-novel-prose p {
-      margin-bottom: 1rem;
-    }
-
-    .reader-novel-prose p:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 680px) {
-      .reader-novel-view.is-visible {
-        grid-template-columns: 1fr;
-      }
-
-      .reader-novel-cover {
-        max-width: 160px;
-      }
-    }
-
-    @media (max-width: 575.98px) {
-      .reader-main {
-        padding: 1.4rem 0 2.25rem;
-      }
-
-      .reader-shell {
-        padding: 1rem;
-      }
-
-      .reader-image-frame {
-        min-height: 240px;
-      }
-
-      .reader-controls {
-        flex-wrap: wrap;
-      }
-
-      .reader-nav-btn {
-        min-width: 112px;
-        flex: 1 1 auto;
-      }
-
-      .reader-page-indicator {
-        order: -1;
-        width: 100%;
-      }
+    .reader-controls .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+      pointer-events: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .reader-image,
-      .btn-mv-gold,
-      .reader-nav-btn {
+      .reader-info-box {
         transition: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .reader-section {
+        padding: var(--space-4) 0 var(--space-5);
+      }
+
+      .reader-shell {
+        padding: var(--space-2);
+        gap: var(--space-2);
+      }
+
+      .reader-info-box {
+        padding: var(--space-2);
+      }
+
+      .reader-title {
+        font-size: var(--fs-xl);
+      }
+
+      .reader-image {
+        max-height: 360px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .reader-controls {
+        gap: var(--space-1);
+      }
+
+      .reader-controls .btn {
+        min-width: 96px;
+        padding: 0.65rem 0.9rem;
+      }
+
+      .reader-page-indicator {
+        font-size: var(--fs-xs);
       }
     }
   </style>
 </head>
 <body>
-  <!-- Shared Header / Navigation -->
+  <!-- ==================== SHARED HEADER (SUBPAGE) ==================== -->
   <header class="site-header">
-    <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Primary Navigation">
-      <div class="container">
-        <a class="navbar-brand brand-lockup me-3" href="../index.html">
-          <img
-            src="../images/logo.jpg"
-            alt="Multiverse Vault logo"
-            class="brand-logo"
-            title="This image has been generated by Google Gemini."
-          />
-          <span class="brand-text-wrap">
-            <span class="brand-name">Multiverse Vault</span>
-            <span class="brand-tagline">Read. Collect. Belong.</span>
-            <span class="brand-ai-note">This image has been generated by Google Gemini.</span>
-          </span>
-        </a>
+    <div class="mv-container navbar">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo" title="This image has been generated by Google Gemini.">
+        <span class="brand-text">
+          <span class="brand-name">Multiverse Vault</span>
+          <span class="brand-tagline">Read. Collect. Belong.</span>
+        </span>
+      </a>
 
-        <button
-          id="nav-toggle"
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#nav-menu"
-          aria-controls="nav-menu"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
 
-        <div class="collapse navbar-collapse" id="nav-menu">
-          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
-            <li class="nav-item">
-              <a class="nav-link mv-nav-link" href="../index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link mv-nav-link" href="explore.html">Explore</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link mv-nav-link" href="explore.html?category=comics">Comics</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link mv-nav-link" href="explore.html?category=manga">Manga</a>
-            </li>
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link mv-nav-link dropdown-toggle"
-                href="#"
-                id="webtoonsNovelsDropdown"
-                role="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="deals.html" class="nav-link">Deals</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="my-library.html" class="nav-action-link">My Library</a>
+          <a href="wishlist.html" class="nav-action-link">Wishlist</a>
+          <a href="cart.html" class="nav-action-link">
+            Cart <span id="nav-cart-count" class="cart-count">0</span>
+          </a>
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== READER PAGE CONTENT ==================== -->
+  <main>
+    <section class="reader-section" aria-label="Digital Comic Reader">
+      <div class="mv-container">
+        <div class="reader-shell">
+          <!-- A. Comic Image -->
+          <figure class="reader-figure">
+            <div class="reader-image-frame">
+              <img
+                id="reader-image"
+                src="../images/reader-panel-1.jpg"
+                alt="Cloaked young archivist holding an open glowing golden tome inside an arcane midnight-purple stone observatory with floating star maps"
+                class="reader-image"
               >
-                Webtoons &amp; Novels
-              </a>
-              <ul class="dropdown-menu mv-dropdown-menu" aria-labelledby="webtoonsNovelsDropdown">
-                <li><a class="dropdown-item" href="explore.html?category=webtoons">Webtoons</a></li>
-                <li><a class="dropdown-item" href="explore.html?category=novels">Illustrated Novels</a></li>
-                <li><a class="dropdown-item" href="new-releases.html">New Releases</a></li>
-                <li><a class="dropdown-item" href="deals.html">Vault Deals</a></li>
-              </ul>
-            </li>
-          </ul>
+              <div id="reader-image-fallback" class="reader-image-fallback" role="alert" hidden>
+                <strong>Comic Page Unavailable</strong>
+                <span id="reader-fallback-text">
+                  This comic panel image could not be loaded right now. Use Previous or Next to view another page.
+                </span>
+              </div>
+            </div>
+            <figcaption id="reader-credit" class="ai-credit">
+              This image has been generated by Google Gemini.
+            </figcaption>
+          </figure>
 
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist" title="Wishlist">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </a>
+          <!-- B. Comic Information Box -->
+          <div id="reader-info-box" class="reader-info-box" aria-live="polite">
+            <h1 id="reader-title" class="reader-title">Chronicles of the Astral Vault</h1>
+            <p id="reader-chapter" class="reader-chapter">Chapter 01: The Observatory Seal &mdash; Page 1 of 3</p>
+            <p id="reader-description" class="reader-description">
+              High within the Astral Observatory, the young archivist breaks the seal of the gilded
+              tome. Golden constellations awaken above the brass astrolabes, pointing toward the lost vault.
+            </p>
+          </div>
 
-            <button
-              type="button"
-              class="nav-icon-btn"
-              data-bs-toggle="modal"
-              data-bs-target="#vaultSearchModal"
-              aria-label="Search Multiverse Vault"
-              title="Search"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
+          <!-- C. Previous & Next Controls -->
+          <div class="reader-controls">
+            <button type="button" id="prev-page-btn" class="btn btn-outline" disabled aria-disabled="true">
+              Previous
             </button>
-
-            <a href="login.html" class="btn btn-mv-outline">Account</a>
-            <a href="reader.html" class="btn btn-mv-gold is-current-page" aria-current="page">Read Online</a>
+            <span id="reader-page-indicator" class="reader-page-indicator" aria-live="polite">
+              Page 1 of 3
+            </span>
+            <button type="button" id="next-page-btn" class="btn btn-gold" aria-disabled="false">
+              Next &rarr;
+            </button>
           </div>
         </div>
       </div>
-    </nav>
-  </header>
+    </section>
+  </main>
 
-  <!-- Main Reader Section -->
-  <main class="reader-main">
-    <div class="container">
-      <section class="reader-shell" aria-label="Digital Reader">
-        <div class="reader-topbar">
-          <span id="reader-format-badge" class="reader-format-badge">Comics</span>
-          <label class="d-flex align-items-center gap-2 small text-muted" for="reader-book-select">
-            <span>Switch Title:</span>
-            <select id="reader-book-select" class="reader-book-select" aria-label="Select a book to read"></select>
-          </label>
-        </div>
-
-        <!-- A. Large Comic / Manga Image Reading Area -->
-        <div id="reader-image-frame" class="reader-image-frame">
-          <img
-            id="reader-image"
-            class="reader-image"
-            src="../images/reader-panel-1.jpg"
-            alt="Chronicles of the Multiverse Vault - Chapter 01, Page 1"
-          />
-          <div id="reader-image-fallback" class="reader-image-fallback" role="alert">
-            <p class="mb-1 fw-semibold text-warning">Panel artwork could not be loaded.</p>
-            <p class="mb-0 small">Please verify your image path or use Previous / Next to view another page.</p>
-          </div>
-          <p class="ai-credit">This image has been generated by Google Gemini.</p>
-        </div>
-
-        <!-- A2. Novel / Illustrated Book Prose Reading Area -->
-        <div id="reader-novel-view" class="reader-novel-view" aria-live="polite">
-          <img id="reader-novel-cover" class="reader-novel-cover" src="../images/covers/nr-iron-orchard.jpg" alt="Book cover" />
-          <div id="reader-novel-prose" class="reader-novel-prose"></div>
-        </div>
-
-        <!-- B. Separate Comic Information Box -->
-        <div class="reader-info-box" aria-live="polite">
-          <h1 id="reader-title" class="reader-comic-title">Chronicles of the Multiverse Vault</h1>
-          <p id="reader-chapter" class="reader-chapter-label">Chapter 01 — The Observatory Seal</p>
-          <p id="reader-description" class="reader-description">
-            High above the violet spires of the Obsidian Archive, apprentice chronicler Lyra opens the gilded astrolabe tome. Golden constellations drift upward into the vaulted hall, awakening the dormant map between worlds.
+  <!-- ==================== SHARED FOOTER (SUBPAGE) ==================== -->
+  <footer class="site-footer">
+    <div class="mv-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">
+            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo">
+            <span class="brand-text">
+              <span class="brand-name">Multiverse Vault</span>
+              <span class="brand-tagline">Read. Collect. Belong.</span>
+            </span>
+          </a>
+          <p class="brand-ai-credit">This logo image has been generated by Google Gemini.</p>
+          <p>
+            A fantasy-inspired haven for comic books, manga volumes, and collector's illustrated editions.
           </p>
         </div>
 
-        <!-- C. Previous and Next Buttons -->
-        <div class="reader-controls">
-          <button
-            id="reader-prev-btn"
-            type="button"
-            class="reader-nav-btn reader-nav-btn--prev"
-            disabled
-          >
-            &larr; Previous
-          </button>
-
-          <span id="reader-page-indicator" class="reader-page-indicator">Page 1 of 3</span>
-
-          <button
-            id="reader-next-btn"
-            type="button"
-            class="reader-nav-btn reader-nav-btn--next"
-          >
-            Next &rarr;
-          </button>
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <!-- Shared Footer (4 Prototype Sections) -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4">
-        <!-- Section 1: JOIN THE VAULT! -->
-        <div class="col-12 col-md-6 col-lg-4">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <img
-              src="../images/logo.jpg"
-              alt="Multiverse Vault crest logo"
-              class="brand-logo"
-              title="This image has been generated by Google Gemini."
-            />
-            <div>
-              <h2 class="footer-heading mb-0">JOIN THE VAULT!</h2>
-              <p class="brand-ai-note mb-0">This image has been generated by Google Gemini.</p>
-            </div>
-          </div>
-
-          <form id="footer-newsletter-form" novalidate>
-            <label for="footer-email" class="form-label small text-muted mb-1">Email Address</label>
-            <div class="footer-input-group">
-              <span class="footer-email-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-              </span>
-              <input
-                id="footer-email"
-                type="email"
-                class="footer-email-input"
-                placeholder="reader@multiversevault.pk"
-                required
-              />
-              <button type="submit" class="footer-subscribe-btn">Subscribe</button>
-            </div>
-            <div id="footer-newsletter-feedback" class="footer-feedback" aria-live="polite"></div>
-          </form>
-        </div>
-
-        <!-- Section 2: SHOP -->
-        <div class="col-6 col-md-6 col-lg-2 offset-lg-1">
-          <h2 class="footer-heading">SHOP</h2>
+        <div>
+          <h3 class="footer-heading">Discover</h3>
           <ul class="footer-links">
-            <li><a href="explore.html">Catalogue</a></li>
-            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="explore.html">Explore Catalog</a></li>
+            <li><a href="new-releases.html">New Releases</a></li>
+            <li><a href="deals.html">Vault Deals</a></li>
+            <li><a href="reviews.html">Reader Reviews</a></li>
           </ul>
         </div>
 
-        <!-- Section 3: ACCOUNT -->
-        <div class="col-6 col-md-6 col-lg-3">
-          <h2 class="footer-heading">ACCOUNT</h2>
+        <div>
+          <h3 class="footer-heading">Your Vault</h3>
           <ul class="footer-links">
-            <li><a href="login.html">Login</a></li>
             <li><a href="my-library.html">My Library</a></li>
-            <li><a href="cart.html">Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="reader.html">Digital Reader</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="login.html">Sign In</a></li>
           </ul>
         </div>
 
-        <!-- Section 4: HELP -->
-        <div class="col-12 col-md-6 col-lg-2">
-          <h2 class="footer-heading">HELP</h2>
+        <div>
+          <h3 class="footer-heading">Guild &amp; Support</h3>
           <ul class="footer-links">
             <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="contact.html#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
-        <span>Read. Collect. Belong. &bull; Currency: PKR</span>
+        <span>Read. Collect. Belong.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Search Modal -->
-  <div class="modal fade" id="vaultSearchModal" tabindex="-1" aria-labelledby="vaultSearchModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content mv-modal-content">
-        <div class="modal-header mv-modal-header">
-          <h2 class="modal-title fs-5 font-cinzel text-warning" id="vaultSearchModalLabel">Search Multiverse Vault</h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <label for="vault-search-input" class="form-label small text-muted">
-            Search comics, manga, or open a title in the Digital Reader
-          </label>
-          <input
-            id="vault-search-input"
-            type="search"
-            class="form-control mv-search-input mb-3"
-            placeholder="Try Shadow King, Crimson Quest, Moonlight, Crystal Hearts..."
-          />
-          <div id="vault-search-results"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bootstrap 5 JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Shared Project JS -->
-  <script src="../js/products.js"></script>
+  <!-- Shared Script (Subpage Relative Path: ../) -->
   <script src="../js/main.js"></script>
 
+  <!-- Reader Page Script -->
   <script>
     (function () {
-      'use strict';
-
-      // Distinct reading content per comic/manga so every title displays its own pages
-      var COMIC_SERIES = {
-        'chronicles-of-the-vault': {
-          title: 'Chronicles of the Multiverse Vault',
-          category: 'Comics',
-          pricePkr: 1450,
-          pages: [
-            {
-              image: '../images/reader-panel-1.jpg',
-              alt: 'Chronicles of the Multiverse Vault - Chapter 01, Page 1: The Observatory Seal',
-              chapter: 'Chapter 01 — The Observatory Seal',
-              description:
-                'High above the violet spires of the Obsidian Archive, apprentice chronicler Lyra opens the gilded astrolabe tome. Golden constellations drift upward into the vaulted hall, awakening the dormant map between worlds.'
-            },
-            {
-              image: '../images/reader-panel-2.jpg',
-              alt: 'Chronicles of the Multiverse Vault - Chapter 01, Page 2: Bridge of the Rift',
-              chapter: 'Chapter 01 — Bridge of the Rift',
-              description:
-                'Guided by a star-forged lantern, the Vault Warden crosses the shattered obsidian causeway spanning the cosmic abyss. Overhead, rings of golden lightning crack open above the swirling astral tempest.'
-            },
-            {
-              image: '../images/reader-panel-3.jpg',
-              alt: 'Chronicles of the Multiverse Vault - Chapter 02, Page 3: Gates of the Twin Moons',
-              chapter: 'Chapter 02 — Gates of the Twin Moons',
-              description:
-                'Beneath twin crescent moons, two travelers climb the mist-shrouded stone steps toward the Great Constellation Doors. Ancient runes flare along the pillars as the sanctuary prepares to reveal its hidden volumes.'
-            }
-          ]
+      const DEFAULT_PAGES = [
+        {
+          image: '../images/reader-panel-1.jpg',
+          alt: 'Cloaked young archivist holding an open glowing golden tome inside an arcane midnight-purple stone observatory with floating star maps',
+          title: 'Chronicles of the Astral Vault',
+          chapter: 'Chapter 01: The Observatory Seal — Page 1 of 3',
+          description:
+            'High within the Astral Observatory, the young archivist breaks the seal of the gilded tome. Golden constellations awaken above the brass astrolabes, pointing toward the lost vault.',
+          aiGenerated: true
         },
-        'shadow-king': {
-          title: 'Shadow King',
-          category: 'Comics',
-          pricePkr: 1650,
-          pages: [
-            {
-              image: '../images/comics/comic-01.jpg',
-              alt: 'Shadow King - Issue 01 Cover: Crown of the Violet Moon',
-              chapter: 'Issue 01 — Crown of the Violet Moon',
-              description:
-                'High atop the shattered basalt ridge, the armored monarch known as the Shadow King surveys the fallen citadel beneath a violet supermoon. Every oath broken in the lower wards echoes through his obsidian gauntlets.'
-            },
-            {
-              image: '../images/category-comics.jpg',
-              alt: 'Shadow King - Issue 01, Page 2: Surge of the Rift',
-              chapter: 'Issue 01 — Surge of the Rift',
-              description:
-                'Golden storm-arcs erupt around the cliffside as the Sovereign channels the Vault lightning to seal the northern breach. Stone fragments hover mid-air while the skyline fractures behind him.'
-            },
-            {
-              image: '../images/reader-panel-2.jpg',
-              alt: 'Shadow King - Issue 01, Page 3: March Across the Abyss',
-              chapter: 'Issue 01 — March Across the Abyss',
-              description:
-                'With his cloak whipping through the astral gale, the Warden of Shadows steps onto the floating causeway. Beyond the crackling halos lies the throne room where the stolen crown awaits.'
-            }
-          ]
+        {
+          image: '../images/reader-panel-2.jpg',
+          alt: 'Hooded traveler with a glowing golden lantern-staff crossing a fractured obsidian bridge beneath crackling violet and gold sky portals',
+          title: 'Chronicles of the Astral Vault',
+          chapter: 'Chapter 01: Bridge of the Rift — Page 2 of 3',
+          description:
+            'Crossing the shattered obsidian span suspended above the violet nebula, the traveler raises a rune-etched lantern-staff as golden portals crackle open across the night sky.',
+          aiGenerated: true
         },
-        'crimson-quest': {
-          title: 'Crimson Quest',
-          category: 'Comics',
-          pricePkr: 1550,
-          pages: [
-            {
-              image: '../images/comics/comic-02.jpg',
-              alt: 'Crimson Quest - Chapter 01: Blade of the Ember Spire',
-              chapter: 'Chapter 01 — Blade of the Ember Spire',
-              description:
-                'Surrounded by rising embers and the silhouette of the burning citadel, Commander Kaelen draws the sun-forged greatsword. Her crimson cloak catches the ash wind before the final charge.'
-            },
-            {
-              image: '../images/hero-vault.jpg',
-              alt: 'Crimson Quest - Chapter 01, Page 2: Sanctuary Beneath the Ash',
-              chapter: 'Chapter 01 — Sanctuary Beneath the Ash',
-              description:
-                'Descending into the quiet sanctum beneath the fortress, Kaelen discovers untouched shelves of ancient war chronicles glowing softly in amber light.'
-            },
-            {
-              image: '../images/reader-panel-3.jpg',
-              alt: 'Crimson Quest - Chapter 02, Page 3: Oath at the Twin Moon Gate',
-              chapter: 'Chapter 02 — Oath at the Twin Moon Gate',
-              description:
-                'As night cools the valley, two allies reach the carved bronze gates under twin golden crescents to deliver the recovered scroll before dawn.'
-            }
-          ]
-        },
-        'guardians-of-eldoria': {
-          title: 'Guardians of Eldoria',
-          category: 'Comics',
-          pricePkr: 1750,
-          pages: [
-            {
-              image: '../images/comics/comic-03.jpg',
-              alt: 'Guardians of Eldoria - Chapter 01: The High Spire Fellowship',
-              chapter: 'Chapter 01 — The High Spire Fellowship',
-              description:
-                'As winged drakes circle the sunlit towers of Eldoria, the swordsman Roland stands shoulder to shoulder with elf ranger Sylvi and ironclad dwarf Thrain. Together they guard the pass into the sky kingdom.'
-            },
-            {
-              image: '../images/explore-hero.jpg',
-              alt: 'Guardians of Eldoria - Chapter 01, Page 2: Crossing Into the Codex',
-              chapter: 'Chapter 01 — Crossing Into the Codex',
-              description:
-                'An unexpected portal opens inside the royal archive, pulling the fellowship toward an uncharted chapter of Eldorian history.'
-            },
-            {
-              image: '../images/reader-panel-1.jpg',
-              alt: 'Guardians of Eldoria - Chapter 02, Page 3: Chamber of Star Maps',
-              chapter: 'Chapter 02 — Chamber of Star Maps',
-              description:
-                'Inside the vaulted observatory, Roland’s archivist consults the floating celestial rings to locate the third dragon relic.'
-            }
-          ]
-        },
-        'the-last-realm': {
-          title: 'The Last Realm',
-          category: 'Comics',
-          pricePkr: 1500,
-          pages: [
-            {
-              image: '../images/comics/comic-04.jpg',
-              alt: 'The Last Realm - Chapter 01: Citadel Above the Rift',
-              chapter: 'Chapter 01 — Citadel Above the Rift',
-              description:
-                'Standing at the edge of the frozen plateau, the lone wanderer gazes at the floating cobalt spires spiraling into a glowing celestial vortex. Every step forward crosses into the final unmapped realm.'
-            },
-            {
-              image: '../images/reader-panel-2.jpg',
-              alt: 'The Last Realm - Chapter 01, Page 2: Lantern of the Broken Path',
-              chapter: 'Chapter 01 — Lantern of the Broken Path',
-              description:
-                'Only the golden flame of the guide’s staff keeps the fractured stone steps suspended above the void as lightning rings widen overhead.'
-            },
-            {
-              image: '../images/reader-panel-3.jpg',
-              alt: 'The Last Realm - Chapter 02, Page 3: Threshold of Return',
-              chapter: 'Chapter 02 — Threshold of Return',
-              description:
-                'At the summit beyond the mist, the carved constellation doors unseal, offering safe passage back to the Multiverse Vault.'
-            }
-          ]
-        },
-        'moonlight': {
-          title: 'Moonlight',
-          category: 'Manga',
-          pricePkr: 1250,
-          pages: [
-            {
-              image: '../images/manga/manga-01.jpg',
-              alt: 'Moonlight - Volume 01, Chapter 1: Beneath the Sakura Crescent',
-              chapter: 'Volume 01 — Beneath the Sakura Crescent',
-              description:
-                'Under a luminous crescent moon and drifting cherry blossoms, Aoi looks skyward along the quiet shrine road. Tonight marks the first night the forgotten bell can be heard across the valley.'
-            },
-            {
-              image: '../images/category-manga.jpg',
-              alt: 'Moonlight - Volume 01, Chapter 2: Path to the Moon Pagoda',
-              chapter: 'Volume 01 — Path to the Moon Pagoda',
-              description:
-                'Following the stone lantern steps above the mist, Aoi approaches the ancient torii gate and four-tiered pagoda silhouetted against the golden moonrise.'
-            },
-            {
-              image: '../images/reader-panel-3.jpg',
-              alt: 'Moonlight - Volume 01, Chapter 3: The Starlight Shrine',
-              chapter: 'Volume 01 — The Starlight Shrine',
-              description:
-                'Before the twin crescent sky, the shrine doors glow with star-charts that preserve every whispered promise from centuries past.'
-            }
-          ]
-        },
-        'crystal-hearts': {
-          title: 'Crystal Hearts',
-          category: 'Manga',
-          pricePkr: 1350,
-          pages: [
-            {
-              image: '../images/manga/manga-02.jpg',
-              alt: 'Crystal Hearts - Chapter 01: Awakening the Prism Core',
-              chapter: 'Chapter 01 — Awakening the Prism Core',
-              description:
-                'Violet light radiates from the hovering amethyst crystal in Elena’s hands as shards of forgotten memory swirl around her. Each pulse reveals another realm locked inside the prism.'
-            },
-            {
-              image: '../images/category-webtoons.jpg',
-              alt: 'Crystal Hearts - Chapter 01, Page 2: Scroll of Living Flora',
-              chapter: 'Chapter 01 — Scroll of Living Flora',
-              description:
-                'Beside a hovering crystal scroll, an illuminated botanical grimoire opens by itself, scattering golden petals and star-dust across the velvet table.'
-            },
-            {
-              image: '../images/reader-panel-1.jpg',
-              alt: 'Crystal Hearts - Chapter 02, Page 3: Keeper of the Prism Archive',
-              chapter: 'Chapter 02 — Keeper of the Prism Archive',
-              description:
-                'In the upper observatory, the guardian transcribes the newly awakened crystal runes before the celestial alignment fades.'
-            }
-          ]
-        },
-        'whispering-sky': {
-          title: 'Whispering Sky',
-          category: 'Manga',
-          pricePkr: 1300,
-          pages: [
-            {
-              image: '../images/manga/manga-03.jpg',
-              alt: 'Whispering Sky - Chapter 01: Swordsman of the Cloud Pagoda',
-              chapter: 'Chapter 01 — Swordsman of the Cloud Pagoda',
-              description:
-                'With a long katana slung across his indigo cloak, young wind-blade apprentice Ren pauses on the terrace overlooking the pagoda towers. The morning clouds carry warnings of an approaching duel.'
-            },
-            {
-              image: '../images/category-manga.jpg',
-              alt: 'Whispering Sky - Chapter 01, Page 2: Twilight Over the Torii',
-              chapter: 'Chapter 01 — Twilight Over the Torii',
-              description:
-                'As evening settles over the mountain ridge, a lone traveler ascends the winding stone road toward the silent sanctuary.'
-            },
-            {
-              image: '../images/reader-panel-2.jpg',
-              alt: 'Whispering Sky - Chapter 02, Page 3: Storm Over the Sky Bridge',
-              chapter: 'Chapter 02 — Storm Over the Sky Bridge',
-              description:
-                'Golden lightning fractures the night clouds as Ren crosses the broken ridge to confront the keeper of the sealed blade.'
-            }
-          ]
-        },
-        'crimson-moon': {
-          title: 'Crimson Moon',
-          category: 'Manga',
-          pricePkr: 1400,
-          pages: [
-            {
-              image: '../images/manga/manga-04.jpg',
-              alt: 'Crimson Moon - Chapter 01: Night of the Scarlet Eclipse',
-              chapter: 'Chapter 01 — Night of the Scarlet Eclipse',
-              description:
-                'Beneath a blood-crimson moon rising behind timbered temple roofs, ronin Kuroda grips his lacquered scabbard. Only once every century does the scarlet tide unlock the sealed sword dojo.'
-            },
-            {
-              image: '../images/category-manga.jpg',
-              alt: 'Crimson Moon - Chapter 01, Page 2: Pilgrimage to the Silent Ridge',
-              chapter: 'Chapter 01 — Pilgrimage to the Silent Ridge',
-              description:
-                'Leaving the lower town behind, Kuroda climbs through drifting petals toward the mountain torii where his master left the final scroll.'
-            },
-            {
-              image: '../images/reader-panel-3.jpg',
-              alt: 'Crimson Moon - Chapter 02, Page 3: Gates of the Lunar Seal',
-              chapter: 'Chapter 02 — Gates of the Lunar Seal',
-              description:
-                'Standing before the gilded constellation doors, two rivals must choose whether to break the lunar seal together or cross blades one last time.'
-            }
-          ]
-        },
-        'iron-orchard': {
-          title: 'Iron Orchard',
-          category: 'Illustrated Novel',
-          type: 'novel',
-          cover: '../images/covers/nr-iron-orchard.jpg',
-          pricePkr: 2450,
-          pages: [
-            {
-              chapter: 'Chapter 01 — Roots of Brass',
-              description: 'Illustrated Novel by Hana Takahashi — Part I',
-              prose: [
-                'At the edge of the glasshouse district, where steam pipes hummed beneath cobblestone alleys, the Iron Orchard bloomed only after midnight. Its branches were forged from blackened copper, yet every bud held a drop of living luminescence.',
-                'Mina knelt beside the oldest trunk with her brass tuning fork. When she struck the bark, the orchard answered in a low, resonant chord that rattled the lanterns along the conservatory wall.'
-              ]
-            },
-            {
-              chapter: 'Chapter 02 — The Clockwork Gardener',
-              description: 'Illustrated Novel by Hana Takahashi — Part II',
-              prose: [
-                'Footsteps echoed along the upper catwalk. The Archivist had warned Mina that the orchard remembered every promise spoken beneath its canopy, and tonight the branches were leaning toward the eastern gate.',
-                'She opened her leather ledger, sketching the new constellations forming in the leaves before the dawn bell could silence them.'
-              ]
-            }
-          ]
-        },
-        'neon-ronin': {
-          title: 'Neon Ronin',
-          category: 'Comics',
-          pricePkr: 1650,
-          pages: [
-            {
-              image: '../images/covers/nr-neon-ronin.jpg',
-              alt: 'Neon Ronin - Issue 01 Cover',
-              chapter: 'Issue 01 — Rain Over Sector Nine',
-              description: 'A cyber-samurai patrols the rain-slicked rooftops of Neo-Kyoto, hunting the syndicate that erased his clan archive.'
-            },
-            {
-              image: '../images/reader-panel-2.jpg',
-              alt: 'Neon Ronin - Issue 01, Page 2',
-              chapter: 'Issue 01 — Crossing the Skybridge',
-              description: 'With holographic wards flaring overhead, the Ronin leaps across the chasm toward the Vault relay tower.'
-            }
-          ]
-        },
-        'moon-courier': {
-          title: 'Moon Courier',
-          category: 'Manga',
-          pricePkr: 1450,
-          pages: [
-            {
-              image: '../images/covers/nr-moon-courier.jpg',
-              alt: 'Moon Courier - Chapter 01',
-              chapter: 'Chapter 01 — The Lunar Dispatch',
-              description: 'Every night at moonrise, courier Ren delivers sealed letters between floating sky-islands before the ink fades.'
-            },
-            {
-              image: '../images/reader-panel-3.jpg',
-              alt: 'Moon Courier - Chapter 02',
-              chapter: 'Chapter 02 — Twin Crescent Delivery',
-              description: 'A mysterious parcel addressed to the Obsidian Sanctuary leads Ren to the ancient constellation gates.'
-            }
-          ]
-        },
-        'ember-and-ash': {
-          title: 'Ember & Ash',
-          category: 'Webtoons',
-          pricePkr: 1350,
-          pages: [
-            {
-              image: '../images/covers/nr-ember-and-ash.jpg',
-              alt: 'Ember & Ash - Episode 01',
-              chapter: 'Episode 01 — Sparks in the Ruins',
-              description: 'Two rival fire-mages uncover an unburnt scroll beneath the volcanic citadel that could reignite their fallen city.'
-            },
-            {
-              image: '../images/reader-panel-1.jpg',
-              alt: 'Ember & Ash - Episode 02',
-              chapter: 'Episode 02 — The Ember Archive',
-              description: 'Inside the observatory vault, golden embers reveal a hidden map of the fractured realms.'
-            }
-          ]
+        {
+          image: '../images/reader-panel-3.jpg',
+          alt: 'Two silhouetted travelers standing on a misty mountain sanctuary terrace beneath twin crescent moons before towering gilded constellation vault gates',
+          title: 'Chronicles of the Astral Vault',
+          chapter: 'Chapter 02: Gates of the Twin Moons — Page 3 of 3',
+          description:
+            'Beneath twin crescent moons at the mountain summit, the companions reach the towering gilded vault gates. Engraved star charts and amber runes glow warmly as the final threshold awaits.',
+          aiGenerated: true
         }
-      };
+      ];
 
-      var SEARCH_CATALOG = Object.keys(COMIC_SERIES).map(function (slug) {
-        return {
-          slug: slug,
-          title: COMIC_SERIES[slug].title,
-          category: COMIC_SERIES[slug].category,
-          pricePkr: COMIC_SERIES[slug].pricePkr
-        };
-      });
-
-      var params = new URLSearchParams(window.location.search);
-      var requestedSlug = (params.get('book') || params.get('comic') || params.get('id') || 'chronicles-of-the-vault')
-        .toLowerCase()
-        .trim();
-
-      // Normalize common IDs (comic-01..04, manga-01..04, and products.js IDs)
-      var SLUG_ALIASES = {
-        'comic-01': 'shadow-king',
-        'comic-02': 'crimson-quest',
-        'comic-03': 'guardians-of-eldoria',
-        'comic-04': 'the-last-realm',
-        'manga-01': 'moonlight',
-        'manga-02': 'crystal-hearts',
-        'manga-03': 'whispering-sky',
-        'manga-04': 'crimson-moon',
-        'comic-shadow-king': 'shadow-king',
-        'comic-crimson-quest': 'crimson-quest',
-        'comic-guardians-eldoria': 'guardians-of-eldoria',
-        'comic-last-realm': 'the-last-realm',
-        'manga-moonlight': 'moonlight',
-        'manga-crystal-hearts': 'crystal-hearts',
-        'manga-whispering-sky': 'whispering-sky',
-        'manga-crimson-moon': 'crimson-moon'
-      };
-
-      var activeSlug = SLUG_ALIASES[requestedSlug] || requestedSlug;
-
-      // Dynamic fallback: if a product from products.js is requested by slug or id, build a reader entry for it
-      if (!COMIC_SERIES[activeSlug]) {
-        var matchedProduct = null;
-        if (typeof window.getProductBySlug === 'function') {
-          matchedProduct = window.getProductBySlug(activeSlug);
-        }
-        if (!matchedProduct && typeof window.getProductById === 'function') {
-          matchedProduct = window.getProductById(activeSlug);
-        }
-        if (matchedProduct) {
-          var isNovel = /novel/i.test(matchedProduct.category || '') && !/graphic novel/i.test(matchedProduct.category || '');
-          COMIC_SERIES[matchedProduct.slug] = isNovel
-            ? {
-                title: matchedProduct.title,
-                category: matchedProduct.category,
-                type: 'novel',
-                cover: matchedProduct.cover,
-                pricePkr: matchedProduct.digitalPrice || matchedProduct.physicalPrice || 650,
-                pages: [
-                  {
-                    chapter: 'Chapter 01 — Opening',
-                    description: matchedProduct.description,
-                    prose: [matchedProduct.synopsis || matchedProduct.description]
-                  }
-                ]
-              }
-            : {
-                title: matchedProduct.title,
-                category: matchedProduct.category,
-                pricePkr: matchedProduct.digitalPrice || matchedProduct.physicalPrice || 650,
-                pages: [
-                  {
-                    image: matchedProduct.cover,
-                    alt: matchedProduct.title + ' — Cover & Opening',
-                    chapter: 'Chapter 01 — Opening',
-                    description: matchedProduct.description
-                  },
-                  {
-                    image: '../images/reader-panel-1.jpg',
-                    alt: matchedProduct.title + ' — Chapter 01, Page 2',
-                    chapter: 'Chapter 01 — Into the Vault',
-                    description: matchedProduct.synopsis || matchedProduct.description
-                  }
-                ]
-              };
-          activeSlug = matchedProduct.slug;
-        } else {
-          activeSlug = 'chronicles-of-the-vault';
-        }
-      }
-
-      var currentSeries = COMIC_SERIES[activeSlug];
-      var pages = currentSeries.pages;
-      var totalPages = pages.length;
-
-      var parsedPage = parseInt(params.get('page'), 10);
-      var currentIndex = !isNaN(parsedPage) && parsedPage >= 1 && parsedPage <= totalPages ? parsedPage - 1 : 0;
-
-      var imageFrameEl = document.getElementById('reader-image-frame');
-      var novelViewEl = document.getElementById('reader-novel-view');
-      var novelCoverEl = document.getElementById('reader-novel-cover');
-      var novelProseEl = document.getElementById('reader-novel-prose');
-      var formatBadgeEl = document.getElementById('reader-format-badge');
-      var bookSelectEl = document.getElementById('reader-book-select');
-      var imgEl = document.getElementById('reader-image');
-      var fallbackEl = document.getElementById('reader-image-fallback');
-      var titleEl = document.getElementById('reader-title');
-      var chapterEl = document.getElementById('reader-chapter');
-      var descEl = document.getElementById('reader-description');
-      var prevBtn = document.getElementById('reader-prev-btn');
-      var nextBtn = document.getElementById('reader-next-btn');
-      var indicatorEl = document.getElementById('reader-page-indicator');
-
-      if (bookSelectEl) {
-        bookSelectEl.innerHTML = Object.keys(COMIC_SERIES)
-          .map(function (slug) {
-            var item = COMIC_SERIES[slug];
-            return (
-              '<option value="' + slug + '"' + (slug === activeSlug ? ' selected' : '') + '>' +
-              item.title + ' (' + item.category + ')' +
-              '</option>'
-            );
-          })
-          .join('');
-        bookSelectEl.addEventListener('change', function () {
-          window.location.href = 'reader.html?book=' + encodeURIComponent(this.value);
+      function buildBookPreviewPages(title, meta, cover, pagesText, aiGenerated) {
+        return pagesText.map(function (text, idx) {
+          return {
+            image: cover,
+            alt: title + ' cover illustration',
+            title: title,
+            chapter: meta + ' — Preview Page ' + (idx + 1) + ' of ' + pagesText.length,
+            description: text,
+            aiGenerated: Boolean(aiGenerated)
+          };
         });
       }
 
-      imgEl.addEventListener('error', function () {
-        imgEl.style.display = 'none';
-        fallbackEl.classList.add('is-visible');
-      });
+      const READER_BOOKS = {
+        'astral-vault': DEFAULT_PAGES,
+        /* Books from book-details.html / explore.html */
+        'shadow-king': buildBookPreviewPages(
+          'Shadow King',
+          'Comics · Story & Art by Vault Studios',
+          '../images/comics/comic-01.jpg',
+          [
+            'A dark fantasy epic set in a crumbling empire where a fallen king must reclaim his throne from the shadows.',
+            'When the Shadow King falls, the world falls with him. Stripped of his throne and his memories, King Aldric must journey through the cursed Veillands to uncover the truth behind his betrayal — before the darkness consumes everything he once protected.',
+            'Edition Info: Vault Press · Dark Fantasy · 256 pages (2024). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'crimson-quest': buildBookPreviewPages(
+          'Crimson Quest',
+          'Comics · Story & Art by Arc Collective',
+          '../images/comics/comic-02.jpg',
+          [
+            'A band of unlikely heroes embarks on a blood-soaked quest across a dying world.',
+            'Five strangers. One impossible quest. The Crimson Relic has the power to restore a shattered world — or destroy what little remains. Can this unlikely fellowship survive long enough to find out?',
+            'Edition Info: Arc Press · Epic Fantasy · 220 pages (2024). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'guardians-of-eldoria': buildBookPreviewPages(
+          'Guardians of Eldoria',
+          'Comics · Story by E. Noor · Art by S. Tariq',
+          '../images/comics/comic-03.jpg',
+          [
+            'Ancient guardians awaken to defend a magical realm from an encroaching void.',
+            'Eldoria has stood for a thousand years — but the Void grows stronger with every passing moon. The Guardians, bound by an ancient oath, must rise again even at the cost of their own existence.',
+            'Edition Info: Eldoria Press · Fantasy · 288 pages (2025). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'the-last-realm': buildBookPreviewPages(
+          'The Last Realm',
+          'Comics · Story by R. Malik · Art by T. Hussain',
+          '../images/comics/comic-04.jpg',
+          [
+            'The final kingdom stands alone against an unstoppable tide of darkness.',
+            'Every realm has fallen. Only one remains. When the last king refuses to surrender, he sparks a resistance that will either save humanity — or doom it forever.',
+            'Edition Info: Vault Press · Dark Fantasy · 240 pages (2025). Full illustrated panels are not included in this preview.'
+          ],
+          true
+        ),
+        'moonlight': buildBookPreviewPages(
+          'Moonlight',
+          'Manga · Story & Art by Hana Mori',
+          '../images/manga/manga-01.jpg',
+          [
+            'A poignant slice-of-life fantasy manga about a spirit-seer who finds solace under the silver moon.',
+            'Every night when the moon rises over Kyoto, Aoi can see the forgotten spirits that linger between worlds. Only one quiet lantern-bearer knows her secret — and together they guide lost souls home.',
+            'Edition Info: Moonlit Press · Fantasy / Slice of Life · 192 pages (2024). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        'crystal-hearts': buildBookPreviewPages(
+          'Crystal Hearts',
+          'Manga · Story & Art by Yuki Sato',
+          '../images/manga/manga-02.jpg',
+          [
+            'Two rival alchemists must bind their fractured crystal hearts to save a floating sky-city.',
+            'When the core crystal of Aeris fractures, rivals Ren and Sora are forced into an impossible partnership. Each spell they cast draws them closer — and closer to sacrificing everything they hold dear.',
+            'Edition Info: Starlight Manga · Romance / Fantasy · 208 pages (2024). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        'whispering-sky': buildBookPreviewPages(
+          'Whispering Sky',
+          'Manga · Story & Art by Rei Tanaka',
+          '../images/manga/manga-03.jpg',
+          [
+            'Above a sea of endless clouds, a young courier discovers a message written in starlight.',
+            'As a skyship courier, Kaito delivers letters across the cloud-archipelago. One stormy evening, a sealed envelope falls from the upper stratosphere — addressed to someone who vanished a hundred years ago.',
+            'Edition Info: Cloudline Press · Adventure / Mystery · 216 pages (2025). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        'crimson-moon': buildBookPreviewPages(
+          'Crimson Moon',
+          'Manga · Story & Art by Akira Ozu',
+          '../images/manga/manga-04.jpg',
+          [
+            'Under a blood-red eclipse, an exiled shrine maiden confronts the demon clan that stole her name.',
+            'For ten years, Kaede wandered the ashlands in silence. Now the Crimson Moon rises once more, awakening the ancient seal on her blade and summoning the clan she swore to destroy.',
+            'Edition Info: Obsidian Manga · Action / Supernatural · 232 pages (2025). Full manga chapters are not included in this preview.'
+          ],
+          true
+        ),
+        /* Books from My Library / Wishlist (js/vault-pages.js CATALOG) */
+        'aetheria-vol4': buildBookPreviewPages(
+          'Chronicles of Aetheria, Vol. 4',
+          'Manga · Sora Takahashi · Volume 4 · Celestial Arc',
+          '../images/covers/aetheria-vol4.svg',
+          [
+            'Above the floating spires of Aetheria, the brass astrolabe hummed with a resonance Lyra had not heard since the Fall of the Seventh Moon.',
+            '"If the star-gates reopen tonight," Master Veylin murmured, resting a gloved hand on the gilt railing, "no archive in the multiverse will remain hidden."',
+            'Lyra turned the illuminated vellum page. Beneath the ink, golden constellations shifted in real time—charting a doorway straight into the sunken library.'
+          ],
+          false
+        ),
+        'obsidian-blade': buildBookPreviewPages(
+          'The Obsidian Blade: Sovereign Arc',
+          'Manga · Kenjiro Mori · Deluxe Omnibus',
+          '../images/covers/obsidian-blade.svg',
+          [
+            'Rain hissed against the temple flagstones as Ren unsheathed the blackened steel. Its edge drank the lantern light until only a hairline of gold remained.',
+            '"Three vows forged this blade," his rival called across the courtyard. "Which one are you willing to break tonight?"'
+          ],
+          false
+        ),
+        'starlight-archivist': buildBookPreviewPages(
+          'Starlight Archivist: Astral Tome',
+          'Collector Editions · Elena Vance · Foil Collector\'s Edition',
+          '../images/covers/starlight-archivist.svg',
+          [
+            'Every book in the Astral Vault remembered the voice of whoever first read it aloud. When Elena opened Tome IX, the margin notes whispered back in silver script.',
+            '"Do not catalog the final chapter," the margin warned. "Once named, the realm inside becomes permanent."'
+          ],
+          false
+        ),
+        'neon-valkyrie': buildBookPreviewPages(
+          'Neon Valkyrie #14: Eclipse Protocol',
+          'Comics · Marcus Chen · Issue #14 · Variant Cover',
+          '../images/covers/neon-valkyrie.svg',
+          [
+            'Sixty stories above Sector Nine, Kira\'s hard-light wings flared gold against the violet storm front.',
+            '"Command, the orbital relay isn\'t malfunctioning," she transmitted over encrypted channels. "Someone is rewriting the city\'s skyline from orbit."'
+          ],
+          false
+        ),
+        'crimson-covenant': buildBookPreviewPages(
+          'Crimson Covenant: Blood & Parchment',
+          'Webtoons · Ha-eun Park · Season 1 Complete',
+          '../images/covers/crimson-covenant.svg',
+          [
+            'The wax seal bore two intertwined crescents—the signature of a covenant no noble house dared acknowledge in daylight.',
+            '"Sign before midnight," Lady Seorin said softly, sliding the obsidian quill across the velvet table, "or let the winter court claim your name."'
+          ],
+          false
+        ),
+        'eldritch-sanctum': buildBookPreviewPages(
+          'Eldritch Sanctum: Gilded Grimoire',
+          'Collector Editions · Arjun Mehta · First Printing · Slipcase',
+          '../images/covers/eldritch-sanctum.svg',
+          [
+            'Beyond the brass doors of the Sanctum, staircases folded into impossible geometries while gilded lanterns drifted like patient fireflies.',
+            '"Rules of the third floor," the caretaker recited without looking up from his ledger: "Never read a footnote twice, and never leave a bookmark behind."'
+          ],
+          false
+        ),
+        'echoes-of-hollow': buildBookPreviewPages(
+          'Echoes of the Hollow Realm',
+          'Webtoons · Min-jun Kang · Season 2 · Weekly',
+          '../images/covers/echoes-of-hollow.svg',
+          [
+            'Cyan ripples spread across the cavern lake the moment Ji-ho\'s lantern touched the water\'s surface.',
+            'Below the reflection of the stalactites, an entire sunken cathedral blinked awake.'
+          ],
+          false
+        ),
+        'shadow-cartographer': buildBookPreviewPages(
+          'Shadow Cartographer #01',
+          'Comics · Lyra Solis · Premiere Issue',
+          '../images/covers/shadow-cartographer.svg',
+          [
+            'On ordinary maps, the Meridian Sea ended in polite blank parchment. On Nadia\'s compass, the needle spun downward toward a kingdom beneath the tide.',
+            '"Pack extra ink," her navigator grinned. "We\'re charting territory that hasn\'t existed for four centuries."'
+          ],
+          false
+        )
+      };
 
-      imgEl.addEventListener('load', function () {
-        imgEl.style.display = 'block';
-        fallbackEl.classList.remove('is-visible');
-      });
+      const params = new URLSearchParams(window.location.search);
+      const requestedBookId = params.get('book');
+      const comicPages = (requestedBookId && READER_BOOKS[requestedBookId])
+        ? READER_BOOKS[requestedBookId]
+        : (requestedBookId
+          ? [{
+              image: '../images/logo.jpg',
+              alt: 'Multiverse Vault crest',
+              title: 'Book Preview Unavailable',
+              chapter: 'Requested ID: ' + requestedBookId,
+              description: 'No digital reading content is available for "' + requestedBookId + '" yet. Return to Explore or My Library to select another title.',
+              aiGenerated: true
+            }]
+          : DEFAULT_PAGES);
+
+      if (comicPages.length > 0 && comicPages[0].title) {
+        document.title = comicPages[0].title + ' | Digital Reader | Multiverse Vault';
+      }
+
+      const imageEl = document.getElementById('reader-image');
+      const fallbackEl = document.getElementById('reader-image-fallback');
+      const fallbackTextEl = document.getElementById('reader-fallback-text');
+      const creditEl = document.getElementById('reader-credit');
+      const infoBoxEl = document.getElementById('reader-info-box');
+      const titleEl = document.getElementById('reader-title');
+      const chapterEl = document.getElementById('reader-chapter');
+      const descEl = document.getElementById('reader-description');
+      const pageIndicatorEl = document.getElementById('reader-page-indicator');
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+
+      if (!imageEl || !titleEl || !chapterEl || !descEl || !prevBtn || !nextBtn) return;
+
+      let currentIndex = 0;
+      let transitionTimer = null;
+
+      // Support optional ?page=1..N query parameter
+      const requestedPage = parseInt(params.get('page'), 10);
+      if (!Number.isNaN(requestedPage) && requestedPage >= 1 && requestedPage <= comicPages.length) {
+        currentIndex = requestedPage - 1;
+      }
+
+      function updateControls() {
+        const isFirst = currentIndex === 0;
+        const isLast = currentIndex === comicPages.length - 1;
+
+        prevBtn.disabled = isFirst;
+        prevBtn.setAttribute('aria-disabled', String(isFirst));
+
+        nextBtn.disabled = isLast;
+        nextBtn.setAttribute('aria-disabled', String(isLast));
+
+        if (pageIndicatorEl) {
+          pageIndicatorEl.textContent = 'Page ' + (currentIndex + 1) + ' of ' + comicPages.length;
+        }
+      }
+
+      function showImageSuccess(page) {
+        imageEl.hidden = false;
+        if (fallbackEl) fallbackEl.hidden = true;
+        if (creditEl) creditEl.hidden = !page.aiGenerated;
+        imageEl.classList.remove('is-transitioning');
+        if (infoBoxEl) infoBoxEl.classList.remove('is-transitioning');
+      }
+
+      function showImageFallback(page) {
+        imageEl.hidden = true;
+        if (creditEl) creditEl.hidden = true;
+        if (fallbackEl) fallbackEl.hidden = false;
+        if (fallbackTextEl) {
+          fallbackTextEl.textContent =
+            'Unable to load the illustration for "' + page.chapter + '". Please check that the image file exists or try another page.';
+        }
+        imageEl.classList.remove('is-transitioning');
+        if (infoBoxEl) infoBoxEl.classList.remove('is-transitioning');
+      }
+
+      function applyPageContent(page) {
+        titleEl.textContent = page.title;
+        chapterEl.textContent = page.chapter;
+        descEl.textContent = page.description;
+        updateControls();
+
+        // Reset fallback before loading the next panel
+        if (fallbackEl) fallbackEl.hidden = true;
+        imageEl.hidden = false;
+
+        imageEl.onload = function () {
+          showImageSuccess(page);
+        };
+        imageEl.onerror = function () {
+          showImageFallback(page);
+        };
+
+        imageEl.alt = page.alt;
+        imageEl.src = page.image;
+
+        // Handle already-cached or immediately failed images synchronously
+        if (imageEl.complete) {
+          if (imageEl.naturalWidth > 0) {
+            showImageSuccess(page);
+          } else {
+            showImageFallback(page);
+          }
+        }
+      }
 
       function renderPage(animate) {
-        var pageData = pages[currentIndex];
-        var isNovelMode = currentSeries.type === 'novel';
-
-        function applyContent() {
-          if (formatBadgeEl) {
-            formatBadgeEl.textContent = currentSeries.category || 'Comics';
-          }
-
-          if (isNovelMode && novelViewEl && imageFrameEl) {
-            imageFrameEl.style.display = 'none';
-            novelViewEl.classList.add('is-visible');
-            novelCoverEl.src = currentSeries.cover || '../images/covers/nr-iron-orchard.jpg';
-            novelCoverEl.alt = currentSeries.title + ' cover';
-            var paragraphs = Array.isArray(pageData.prose) ? pageData.prose : [pageData.description || ''];
-            novelProseEl.innerHTML = paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join('');
-          } else {
-            if (novelViewEl) novelViewEl.classList.remove('is-visible');
-            if (imageFrameEl) imageFrameEl.style.display = '';
-            imgEl.style.display = 'block';
-            fallbackEl.classList.remove('is-visible');
-            imgEl.src = pageData.image;
-            imgEl.alt = pageData.alt;
-          }
-
-          titleEl.textContent = currentSeries.title;
-          chapterEl.textContent = pageData.chapter;
-          descEl.textContent = pageData.description;
-          indicatorEl.textContent = 'Page ' + (currentIndex + 1) + ' of ' + totalPages;
-          prevBtn.disabled = currentIndex === 0;
-          nextBtn.disabled = currentIndex === totalPages - 1;
-          document.title = currentSeries.title + ' — Digital Reader — Multiverse Vault';
+        const page = comicPages[currentIndex];
+        if (transitionTimer) {
+          clearTimeout(transitionTimer);
+          transitionTimer = null;
         }
 
-        if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          imgEl.classList.add('is-transitioning');
-          window.setTimeout(function () {
-            applyContent();
-            imgEl.classList.remove('is-transitioning');
-          }, 150);
-        } else {
-          applyContent();
+        const prefersReducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!animate || prefersReducedMotion) {
+          applyPageContent(page);
+          return;
         }
+
+        imageEl.classList.add('is-transitioning');
+        if (infoBoxEl) infoBoxEl.classList.add('is-transitioning');
+
+        transitionTimer = setTimeout(function () {
+          applyPageContent(page);
+        }, 160);
+      }
+
+      function goToPage(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= comicPages.length || targetIndex === currentIndex) {
+          return;
+        }
+        currentIndex = targetIndex;
+        renderPage(true);
       }
 
       prevBtn.addEventListener('click', function () {
-        if (currentIndex > 0) {
-          currentIndex -= 1;
-          renderPage(true);
-        }
+        goToPage(currentIndex - 1);
       });
 
       nextBtn.addEventListener('click', function () {
-        if (currentIndex < totalPages - 1) {
-          currentIndex += 1;
-          renderPage(true);
-        }
+        goToPage(currentIndex + 1);
       });
 
       document.addEventListener('keydown', function (event) {
-        var tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-        if (tag === 'input' || tag === 'textarea' || tag === 'select') {
-          return;
-        }
-        if (event.key === 'ArrowLeft' && currentIndex > 0) {
-          currentIndex -= 1;
-          renderPage(true);
-        } else if (event.key === 'ArrowRight' && currentIndex < totalPages - 1) {
-          currentIndex += 1;
-          renderPage(true);
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+        if (event.key === 'ArrowLeft') {
+          if (currentIndex > 0) {
+            event.preventDefault();
+            goToPage(currentIndex - 1);
+          }
+        } else if (event.key === 'ArrowRight') {
+          if (currentIndex < comicPages.length - 1) {
+            event.preventDefault();
+            goToPage(currentIndex + 1);
+          }
         }
       });
-
-      // Search modal handler
-      var searchInput = document.getElementById('vault-search-input');
-      var searchResults = document.getElementById('vault-search-results');
-
-      function renderSearchResults(query) {
-        var term = (query || '').trim().toLowerCase();
-        var matches = SEARCH_CATALOG.filter(function (item) {
-          return !term || item.title.toLowerCase().indexOf(term) !== -1 || item.category.toLowerCase().indexOf(term) !== -1;
-        });
-
-        if (matches.length === 0) {
-          searchResults.innerHTML =
-            '<p class="text-muted mb-0">No titles matched your search. Try another comic or manga name.</p>';
-          return;
-        }
-
-        searchResults.innerHTML = matches
-          .map(function (item) {
-            return (
-              '<div class="search-result-item">' +
-              '<div>' +
-              '<div class="fw-semibold text-cream">' + item.title + '</div>' +
-              '<div class="small text-muted">' + item.category + ' &bull; PKR ' + item.pricePkr.toLocaleString('en-PK') + '</div>' +
-              '</div>' +
-              '<a href="reader.html?book=' + encodeURIComponent(item.slug) + '" class="btn btn-mv-gold btn-sm">Read Online</a>' +
-              '</div>'
-            );
-          })
-          .join('');
-      }
-
-      if (searchInput && searchResults) {
-        renderSearchResults('');
-        searchInput.addEventListener('input', function () {
-          renderSearchResults(searchInput.value);
-        });
-      }
-
-      // Footer newsletter handler
-      var newsletterForm = document.getElementById('footer-newsletter-form');
-      var newsletterEmail = document.getElementById('footer-email');
-      var newsletterFeedback = document.getElementById('footer-newsletter-feedback');
-
-      if (newsletterForm) {
-        newsletterForm.addEventListener('submit', function (event) {
-          event.preventDefault();
-          var emailVal = newsletterEmail.value.trim();
-          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-          if (!emailPattern.test(emailVal)) {
-            newsletterFeedback.textContent = 'Please enter a valid email address.';
-            newsletterFeedback.style.color = '#f0a8a8';
-            newsletterEmail.focus();
-            return;
-          }
-
-          newsletterFeedback.textContent =
-            'Subscribed ' + emailVal + ' (frontend demo — no external email server is connected).';
-          newsletterFeedback.style.color = '#8ce0b3';
-          newsletterForm.reset();
-        });
-      }
-
-      var yearEl = document.getElementById('footer-year');
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
 
       renderPage(false);
     })();

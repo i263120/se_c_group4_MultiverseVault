@@ -1,476 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Wishlist — Multiverse Vault</title>
-  <meta name="description" content="View and manage your saved comics, manga, and illustrated novels in your Multiverse Vault Wishlist." />
-  <link rel="icon" type="image/jpeg" href="../images/logo.jpg" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
-  <style>
-    .wishlist-hero {
-      padding: 3.5rem 0 2.25rem;
-      border-bottom: 1px solid var(--border-subtle);
-      background:
-        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.1), transparent 45%),
-        var(--bg-dark);
-    }
-
-    .wishlist-hero-row {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .wishlist-eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .wishlist-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.9rem, 3.2vw, 2.7rem);
-      color: var(--cream);
-      margin-bottom: 0.45rem;
-    }
-
-    .wishlist-subtitle {
-      color: var(--cream-muted);
-      font-size: 0.95rem;
-      max-width: 58ch;
-    }
-
-    .wishlist-section {
-      padding: 2.75rem 0 5.5rem;
-      background: var(--bg-dark);
-      min-height: 55vh;
-    }
-
-    .wishlist-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 2rem;
-    }
-
-    .wishlist-count-label {
-      font-size: 0.92rem;
-      color: var(--cream-muted);
-    }
-
-    .wishlist-count-label strong {
-      color: var(--gold-light);
-    }
-
-    .wishlist-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .wishlist-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .wishlist-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-color);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .wishlist-cover-wrap {
-      position: relative;
-      aspect-ratio: 2 / 3;
-      overflow: hidden;
-      background: #0c0714;
-    }
-
-    .wishlist-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .wishlist-remove-icon {
-      position: absolute;
-      top: 0.75rem;
-      right: 0.75rem;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(18, 11, 30, 0.88);
-      color: #f5b5bc;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .wishlist-remove-icon:hover {
-      background: rgba(220, 53, 69, 0.88);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .wishlist-card-body {
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .wishlist-card-cat {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.3rem;
-    }
-
-    .wishlist-card-title {
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
-      color: var(--cream);
-      margin-bottom: 0.25rem;
-    }
-
-    .wishlist-card-author {
-      font-size: 0.82rem;
-      color: var(--cream-muted);
-      margin-bottom: 0.85rem;
-    }
-
-    .wishlist-price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 0.75rem;
-      margin-top: auto;
-      margin-bottom: 1rem;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.85rem;
-      color: var(--cream-muted);
-    }
-
-    .wishlist-price {
-      font-family: var(--font-heading);
-      font-size: 1.05rem;
-      color: var(--gold-light);
-    }
-
-    .wishlist-card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .wishlist-card-actions-row {
-      display: flex;
-      gap: 0.55rem;
-    }
-
-    .wishlist-card-actions .btn {
-      justify-content: center;
-      padding: 0.58rem 0.85rem;
-      font-size: 0.84rem;
-    }
-
-    .wishlist-card-actions-row .btn {
-      flex: 1;
-    }
-
-    .wishlist-empty {
-      text-align: center;
-      padding: 4.5rem 1.5rem;
-      border: 1px dashed var(--border-color);
-      border-radius: var(--radius-lg);
-      background: rgba(27, 17, 44, 0.45);
-    }
-
-    .wishlist-empty h2 {
-      font-family: var(--font-heading);
-      color: var(--gold-light);
-      font-size: 1.6rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .wishlist-empty p {
-      color: var(--cream-muted);
-      max-width: 48ch;
-      margin: 0 auto 1.5rem;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist | Multiverse Vault</title>
+  <meta name="description" content="Manage your saved fantasy comics, manga volumes, webtoons, and collector's editions in your Multiverse Vault Wishlist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/vault-pages.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/products.js" defer></script>
+  <script src="../js/vault-pages.js" defer></script>
 </head>
-<body>
-
-  <!-- ============================================================
-       HEADER
-  ============================================================ -->
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-      <a href="../index.html" class="logo-link" aria-label="Multiverse Vault — Home">
-        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="logo-img" />
-        <span class="logo-text">
-          <span class="logo-name">Multiverse Vault</span>
-          <span class="logo-tagline">Read. Collect. Belong.</span>
+<body class="mv-body">
+  <header class="mv-header">
+    <div class="mv-container mv-nav-bar">
+      <a class="mv-brand" href="../index.html" aria-label="Multiverse Vault Home">
+        <img class="mv-brand-logo" src="../images/multiverse-vault-logo.svg" alt="Multiverse Vault logo" width="42" height="42">
+        <span class="mv-brand-text">
+          <span class="mv-brand-name">MULTIVERSE VAULT</span>
+          <span class="mv-brand-tagline">READ. COLLECT. BELONG.</span>
         </span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <nav class="mv-nav-desktop" aria-label="Primary navigation">
+        <ul class="mv-nav-group">
+          <li><a class="mv-nav-link" href="../index.html">Home</a></li>
+          <li><a class="mv-nav-link" href="explore.html">Explore</a></li>
+          <li><a class="mv-nav-link" href="new-releases.html">New Releases</a></li>
+          <li><a class="mv-nav-link" href="deals.html">Deals</a></li>
+          <li><a class="mv-nav-link" href="reviews.html">Reviews</a></li>
+          <li><a class="mv-nav-link" href="about.html">About Us</a></li>
+        </ul>
 
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="../index.html"     class="nav-link">Home</a></li>
-          <li><a href="explore.html"      class="nav-link">Explore</a></li>
-          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
-          <li><a href="deals.html"        class="nav-link">Deals</a></li>
-          <li><a href="about.html"        class="nav-link">About</a></li>
-          <li><a href="contact.html"      class="nav-link">Contact</a></li>
+        <span class="mv-nav-divider" aria-hidden="true"></span>
+
+        <ul class="mv-nav-group">
+          <li><a class="mv-nav-link" href="my-library.html">My Library</a></li>
+          <li>
+            <a class="mv-nav-link is-active" href="wishlist.html" aria-current="page">
+              Wishlist
+              <span class="mv-nav-badge mv-nav-badge--subtle" data-wishlist-count>4</span>
+            </a>
+          </li>
+          <li>
+            <a class="mv-nav-link" href="cart.html">
+              Cart
+              <span class="mv-nav-badge" data-cart-count>0</span>
+            </a>
+          </li>
+          <li><a class="mv-login-btn" href="login.html">Login</a></li>
         </ul>
       </nav>
 
-      <div class="nav-icons">
-        <a href="login.html" class="nav-icon-btn" aria-label="Account">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        </a>
-        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist" aria-current="page" style="color: var(--gold);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </a>
-        <a href="cart.html" class="nav-icon-btn" aria-label="Cart" style="position:relative">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
-        </a>
-      </div>
+      <button type="button" class="mv-menu-toggle" id="mvMenuToggle" aria-expanded="false" aria-controls="mvMobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mv-mobile-drawer" id="mvMobileDrawer">
+      <ul class="mv-mobile-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="new-releases.html">New Releases</a></li>
+        <li><a href="deals.html">Deals</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="mv-mobile-divider" aria-hidden="true"></li>
+        <li><a href="my-library.html">My Library</a></li>
+        <li><a class="is-active" href="wishlist.html" aria-current="page">Wishlist <span class="mv-nav-badge mv-nav-badge--subtle" data-wishlist-count>4</span></a></li>
+        <li><a href="cart.html">Cart <span class="mv-nav-badge" data-cart-count>0</span></a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
     </div>
   </header>
 
-  <main>
-    <section class="wishlist-hero" aria-label="Wishlist Header">
-      <div class="container">
-        <div class="wishlist-hero-row">
-          <div>
-            <span class="wishlist-eyebrow">Saved For Later</span>
-            <h1 class="wishlist-title">Your Vault Wishlist</h1>
-            <p class="wishlist-subtitle">
-              Keep track of the comics, manga, and illustrated editions you want to collect or read next.
-            </p>
+  <main class="mv-main">
+    <section class="mv-hero">
+      <div class="mv-container mv-hero-grid">
+        <div>
+          <span class="mv-pill-badge">READ. COLLECT. BELONG. · WISHLIST</span>
+          <h1 class="mv-hero-title">Curate Your Future Shelf &amp; Collector Picks.</h1>
+          <p class="mv-hero-subtitle">
+            Bookmark rare illustrated hardcovers, upcoming manga volumes, and discounted series until you are ready
+            to claim them for your library.
+          </p>
+
+          <div class="mv-stats-row" aria-label="Wishlist overview">
+            <div class="mv-stat-card">
+              <span class="mv-stat-value" id="wishStatCount">4</span>
+              <span class="mv-stat-label">Saved Items</span>
+            </div>
+            <div class="mv-stat-card">
+              <span class="mv-stat-value" id="wishStatTotal">$0.00</span>
+              <span class="mv-stat-label">Estimated Total</span>
+            </div>
+            <div class="mv-stat-card">
+              <span class="mv-stat-value" id="wishStatDeals">3</span>
+              <span class="mv-stat-label">Active Deals</span>
+            </div>
           </div>
-          <a href="explore.html" class="btn btn-outline">Explore More Titles</a>
+        </div>
+
+        <div class="mv-hero-frame-outer">
+          <div class="mv-hero-frame-inner" id="wishlistSummary">
+            <!-- Populated dynamically by vault-pages.js -->
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="wishlist-section" aria-label="Saved Books">
-      <div class="container">
-        <div class="wishlist-toolbar" id="wishlist-toolbar" style="display:none;">
-          <p class="wishlist-count-label">
-            <strong id="wishlist-count">0</strong> saved item(s) in your wishlist
-          </p>
-          <button type="button" id="clear-wishlist-btn" class="btn btn-outline btn-sm">Clear Wishlist</button>
+    <section class="mv-container" aria-label="Saved wishlist items">
+      <div class="mv-toolbar">
+        <div class="mv-filter-tabs" role="tablist" aria-label="Filter wishlist by category">
+          <button type="button" class="mv-filter-tab is-active" data-wish-category="All">All</button>
+          <button type="button" class="mv-filter-tab" data-wish-category="Comics">Comics</button>
+          <button type="button" class="mv-filter-tab" data-wish-category="Manga">Manga</button>
+          <button type="button" class="mv-filter-tab" data-wish-category="Webtoons">Webtoons</button>
+          <button type="button" class="mv-filter-tab" data-wish-category="Collector Editions">Collector Editions</button>
         </div>
 
-        <div id="wishlist-root"></div>
+        <div class="mv-toolbar-controls">
+          <div class="mv-search-wrap">
+            <svg class="mv-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label class="mv-sr-only" for="wishlistSearch">Search your wishlist</label>
+            <input type="search" id="wishlistSearch" class="mv-input" placeholder="Search saved titles...">
+          </div>
+
+          <label class="mv-sr-only" for="wishlistSort">Sort wishlist</label>
+          <select id="wishlistSort" class="mv-select">
+            <option value="added">Sort: Recently Added</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="title">Sort: Title A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mv-section-head">
+        <h2 class="mv-section-title">Your Saved Collection</h2>
+        <span class="mv-section-count" id="wishlistResultCount">Showing 4 of 4 saved items</span>
+      </div>
+
+      <div class="mv-grid" id="wishlistGrid">
+        <!-- Populated dynamically by vault-pages.js -->
+      </div>
+    </section>
+
+    <section class="mv-container mv-recommended-section" aria-label="Recommended titles">
+      <div class="mv-section-head">
+        <h2 class="mv-section-title">Recommended for Your Vault</h2>
+        <a class="mv-nav-link" href="explore.html" style="color: var(--mv-gold);">Browse All Releases →</a>
+      </div>
+
+      <div class="mv-grid" id="recommendedGrid">
+        <!-- Populated dynamically by vault-pages.js -->
       </div>
     </section>
   </main>
 
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-brand-logo">
-            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="footer-logo-img" />
-            <span class="footer-brand-name">Multiverse Vault</span>
-          </div>
-          <span class="ai-disclaimer" style="text-align:left; margin-bottom:0.75rem;">This image has been generated by Google Gemini.</span>
-          <p class="footer-desc">A fantasy-inspired comic, manga and illustrated bookstore. Discover stories that deserve shelf space — and screen time.</p>
-          <span class="footer-tagline">Read. Collect. Belong.</span>
+  <div class="mv-toast" id="mvToast" role="status" aria-live="polite"></div>
+
+  <footer class="mv-footer">
+    <div class="mv-container">
+      <div class="mv-footer-grid">
+        <div class="mv-footer-brand-col">
+          <a class="mv-brand" href="../index.html">
+            <img class="mv-brand-logo" src="../images/multiverse-vault-logo.svg" alt="Multiverse Vault logo" width="38" height="38">
+            <span class="mv-brand-text">
+              <span class="mv-brand-name">MULTIVERSE VAULT</span>
+              <span class="mv-brand-tagline">READ. COLLECT. BELONG.</span>
+            </span>
+          </a>
+          <p class="mv-footer-desc">
+            Join our vault for early collector drops, digital chapter dispatches, and member-only discounts across fantasy comics and manga.
+          </p>
+          <form class="mv-newsletter-form" id="mvNewsletterForm" novalidate>
+            <label class="mv-sr-only" for="mvNewsletterEmail">Email address</label>
+            <input type="email" id="mvNewsletterEmail" class="mv-input" placeholder="you@gmail.com" required>
+            <button type="submit" class="mv-btn mv-btn-primary mv-btn-sm">Join Our Vault</button>
+          </form>
+          <p class="mv-newsletter-msg" id="mvNewsletterMsg" aria-live="polite"></p>
         </div>
+
         <div>
-          <h4 class="footer-col-title">Discover</h4>
-          <ul class="footer-links">
-            <li><a href="explore.html?collection=comics"   class="footer-link">Comics &amp; Graphic Novels</a></li>
-            <li><a href="explore.html?collection=manga"    class="footer-link">Manga</a></li>
-            <li><a href="explore.html?collection=webtoons" class="footer-link">Webtoons</a></li>
-            <li><a href="new-releases.html"                class="footer-link">New Releases</a></li>
-            <li><a href="deals.html"                       class="footer-link">Deals &amp; Bundles</a></li>
+          <h3 class="mv-footer-heading">Shop</h3>
+          <ul class="mv-footer-links">
+            <li><a href="explore.html">Explore Catalogue</a></li>
+            <li><a href="new-releases.html">New Releases</a></li>
+            <li><a href="deals.html">Vault Deals</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="about.html">About Us</a></li>
           </ul>
         </div>
+
         <div>
-          <h4 class="footer-col-title">Your Vault</h4>
-          <ul class="footer-links">
-            <li><a href="login.html"              class="footer-link">My Account</a></li>
-            <li><a href="wishlist.html"           class="footer-link">Wishlist</a></li>
-            <li><a href="my-library.html"         class="footer-link">My Library</a></li>
-            <li><a href="cart.html"               class="footer-link">Cart</a></li>
-            <li><a href="order-confirmation.html" class="footer-link">Order History</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-col-title">Help &amp; Support</h4>
-          <ul class="footer-links">
-            <li><a href="about.html"          class="footer-link">About Us</a></li>
-            <li><a href="contact.html"        class="footer-link">Contact</a></li>
-            <li><a href="about.html#faq"      class="footer-link">FAQ</a></li>
-            <li><a href="about.html#shipping" class="footer-link">Shipping Info</a></li>
-            <li><a href="about.html#returns"  class="footer-link">Returns</a></li>
+          <h3 class="mv-footer-heading">Account</h3>
+          <ul class="mv-footer-links">
+            <li><a href="login.html">Log In / Sign Up</a></li>
+            <li><a href="my-library.html">My Library</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="reader.html">Digital Reader</a></li>
+            <li><a href="contact.html">Help &amp; Support</a></li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p class="footer-copy">&copy; 2026 Multiverse Vault. All rights reserved.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-        </div>
+
+      <div class="mv-footer-bottom">
+        <span>&copy; 2026 Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong.</span>
       </div>
     </div>
   </footer>
-
-  <button id="scroll-top" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
-    </svg>
-  </button>
-
-  <script src="../js/products.js"></script>
-  <script src="../js/cart.js"></script>
-  <script src="../js/main.js"></script>
-  <script>
-    (function () {
-      'use strict';
-
-      var rootEl = document.getElementById('wishlist-root');
-      var toolbarEl = document.getElementById('wishlist-toolbar');
-      var countEl = document.getElementById('wishlist-count');
-      var clearBtn = document.getElementById('clear-wishlist-btn');
-
-      function resolveProduct(idOrSlug) {
-        if (typeof getProductById === 'function') {
-          var byId = getProductById(idOrSlug);
-          if (byId) return byId;
-        }
-        if (typeof getProductBySlug === 'function') {
-          var bySlug = getProductBySlug(idOrSlug);
-          if (bySlug) return bySlug;
-        }
-        return null;
-      }
-
-      function renderWishlist() {
-        var rawIds = typeof getWishlist === 'function' ? getWishlist() : [];
-        var products = rawIds
-          .map(function (id) { return resolveProduct(id); })
-          .filter(Boolean);
-
-        if (products.length === 0) {
-          toolbarEl.style.display = 'none';
-          rootEl.innerHTML =
-            '<div class="wishlist-empty">' +
-              '<h2>Your Wishlist is Empty</h2>' +
-              '<p>Tap the heart icon on any comic or manga in Book Details to save it here for later.</p>' +
-              '<a href="explore.html" class="btn btn-primary btn-lg">Explore the Vault</a>' +
-            '</div>';
-          return;
-        }
-
-        toolbarEl.style.display = 'flex';
-        countEl.textContent = String(products.length);
-
-        var cardsHtml = products.map(function (product) {
-          var priceText = typeof formatPKR === 'function'
-            ? formatPKR(product.physicalPrice)
-            : ('PKR ' + product.physicalPrice);
-
-          return (
-            '<article class="wishlist-card" data-product-id="' + product.id + '">' +
-              '<div class="wishlist-cover-wrap">' +
-                '<a href="book-details.html?book=' + encodeURIComponent(product.slug) + '">' +
-                  '<img src="' + product.cover + '" alt="' + product.title + ' cover" class="wishlist-cover" loading="lazy" />' +
-                '</a>' +
-                '<button type="button" class="wishlist-remove-icon" data-remove-id="' + product.id + '" aria-label="Remove ' + product.title + ' from wishlist" title="Remove from wishlist">' +
-                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-                '</button>' +
-              '</div>' +
-              '<div class="wishlist-card-body">' +
-                '<span class="wishlist-card-cat">' + product.category + '</span>' +
-                '<h2 class="wishlist-card-title">' + product.title + '</h2>' +
-                '<p class="wishlist-card-author">Story by ' + product.storyBy + '</p>' +
-                '<div class="wishlist-price-row">' +
-                  '<span>Print Edition</span>' +
-                  '<span class="wishlist-price">' + priceText + '</span>' +
-                '</div>' +
-                '<div class="wishlist-card-actions">' +
-                  '<button type="button" class="btn btn-primary" data-move-cart="' + product.id + '">Add to Cart</button>' +
-                  '<div class="wishlist-card-actions-row">' +
-                    '<a href="reader.html?book=' + encodeURIComponent(product.slug) + '" class="btn btn-outline">Read Online</a>' +
-                    '<a href="book-details.html?book=' + encodeURIComponent(product.slug) + '" class="btn btn-outline">Details</a>' +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
-            '</article>'
-          );
-        }).join('');
-
-        rootEl.innerHTML = '<div class="wishlist-grid">' + cardsHtml + '</div>';
-
-        rootEl.querySelectorAll('[data-remove-id]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var pid = this.getAttribute('data-remove-id');
-            if (typeof toggleWishlist === 'function') {
-              toggleWishlist(pid);
-              renderWishlist();
-            }
-          });
-        });
-
-        rootEl.querySelectorAll('[data-move-cart]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var pid = this.getAttribute('data-move-cart');
-            if (typeof addToCart === 'function') {
-              addToCart(pid, 'physical');
-            }
-          });
-        });
-      }
-
-      if (clearBtn) {
-        clearBtn.addEventListener('click', function () {
-          localStorage.setItem('multiverseVaultWishlist', JSON.stringify([]));
-          if (typeof showToast === 'function') {
-            showToast('Wishlist cleared.', 'info');
-          }
-          renderWishlist();
-        });
-      }
-
-      renderWishlist();
-    })();
-  </script>
 </body>
 </html>

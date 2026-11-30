@@ -1,285 +1,650 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shopping Cart — Multiverse Vault</title>
-  <meta name="description" content="Review your selected comics, manga, webtoons, and collector print editions in your Multiverse Vault shopping cart." />
-  <link rel="stylesheet" href="../css/style.css" />
-  <link rel="stylesheet" href="../css/responsive.css" />
-  <link rel="stylesheet" href="../css/cart-checkout.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your selected comics, manga, and illustrated editions in your Multiverse Vault shopping cart.">
+  <title>Shopping Cart | Multiverse Vault</title>
+
+  <!-- Google Fonts (Cinzel + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Stylesheets (Subpage Relative Paths: ../) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- Cart Page Layout Styles (Uses shared CSS variables from css/style.css) -->
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .cart-hero {
+      padding: var(--space-5) 0 var(--space-4);
+      border-bottom: 1px solid var(--border-gold);
+      background:
+        radial-gradient(circle at 15% 25%, rgba(212, 175, 55, 0.1), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(92, 52, 150, 0.25), transparent 55%);
+    }
+
+    .mv-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .mv-breadcrumb a:hover {
+      color: var(--gold-light);
+    }
+
+    .cart-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .cart-header-row p {
+      margin-top: 0.45rem;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .cart-items-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .cart-item-card:hover {
+      transform: none;
+    }
+
+    .cart-item-row {
+      display: flex;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      align-items: stretch;
+    }
+
+    .cart-item-cover {
+      width: 92px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-elevated);
+      aspect-ratio: 18 / 25;
+    }
+
+    .cart-item-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-2);
+    }
+
+    .cart-item-title {
+      margin-top: 0.45rem;
+      color: var(--text-cream);
+    }
+
+    .cart-item-pricing {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cart-line-total {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .cart-unit-price {
+      display: block;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-top: var(--space-1);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-vault);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: var(--fs-base);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .qty-btn:hover {
+      background-color: rgba(212, 175, 55, 0.16);
+      color: var(--text-cream);
+    }
+
+    .qty-value {
+      min-width: 38px;
+      text-align: center;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-cream);
+      border-left: 1px solid var(--border-gold);
+      border-right: 1px solid var(--border-gold);
+      padding: 0.35rem 0.5rem;
+    }
+
+    .cart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .cart-toolbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    /* Order Summary Card */
+    .cart-summary-card {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+
+    .cart-summary-card:hover {
+      transform: none;
+    }
+
+    .promo-box {
+      margin: var(--space-3) 0;
+      padding: var(--space-2);
+      background-color: var(--bg-vault);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+    }
+
+    .promo-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+    }
+
+    .promo-input-row .mv-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .promo-hints {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .promo-chip {
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-elevated);
+      color: var(--gold-light);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .promo-chip:hover {
+      border-color: var(--gold-primary);
+      background-color: rgba(212, 175, 55, 0.14);
+    }
+
+    .mv-feedback {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+    }
+
+    .mv-feedback.is-success {
+      background-color: rgba(63, 163, 112, 0.16);
+      border: 1px solid rgba(63, 163, 112, 0.5);
+      color: #a8e6c5;
+    }
+
+    .mv-feedback.is-error {
+      background-color: rgba(217, 83, 79, 0.16);
+      border: 1px solid rgba(217, 83, 79, 0.55);
+      color: #ffb3b0;
+    }
+
+    .active-promo-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold-strong);
+      font-size: var(--fs-xs);
+      color: var(--gold-light);
+    }
+
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: var(--space-3);
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .summary-row strong {
+      color: var(--text-cream);
+      font-weight: 600;
+    }
+
+    .summary-row.is-discount strong {
+      color: #8ee0b5;
+    }
+
+    .summary-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-gold-strong);
+      margin-bottom: var(--space-2);
+    }
+
+    .summary-total-label {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      color: var(--text-cream);
+    }
+
+    .summary-total-value {
+      font-family: var(--font-heading);
+      font-size: var(--fs-2xl);
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .shipping-note {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-bottom: var(--space-3);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* Empty Cart State */
+    .empty-state-card {
+      text-align: center;
+      padding: var(--space-5) var(--space-3);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .empty-state-card:hover {
+      transform: none;
+    }
+
+    .empty-state-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin-bottom: var(--space-2);
+      border-radius: var(--radius-pill);
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold-strong);
+      font-family: var(--font-heading);
+      font-size: var(--fs-xl);
+      color: var(--gold-light);
+    }
+
+    .empty-state-card p {
+      max-width: 46ch;
+      margin: var(--space-1) auto var(--space-3);
+    }
+
+    .empty-state-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    @media (max-width: 1024px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cart-item-row {
+        flex-direction: column;
+      }
+
+      .cart-item-cover {
+        width: 110px;
+      }
+
+      .cart-item-top {
+        flex-direction: column;
+      }
+
+      .cart-item-pricing {
+        text-align: left;
+      }
+
+      .promo-input-row {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- ==================== SHARED HEADER (SUBPAGE) ==================== -->
+  <header class="site-header">
+    <div class="mv-container navbar">
+     <a href="../index.html" class="brand">
+  <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo" title="This image has been generated by Google Gemini.">
+  <span class="brand-text">
+    <span class="brand-name">Multiverse Vault</span>
+    <span class="brand-tagline">Read. Collect. Belong.</span>
+  </span>
+</a>
 
-  <!-- ============================================================
-       HEADER
-  ============================================================ -->
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-
-      <!-- Logo -->
-      <a href="../index.html" class="logo-link" aria-label="Multiverse Vault — Home">
-        <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="logo-img" />
-        <span class="logo-text">
-          <span class="logo-name">Multiverse Vault</span>
-          <span class="logo-tagline">Read. Collect. Belong.</span>
-        </span>
-      </a>
-
-      <!-- Mobile toggle -->
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
       </button>
 
-      <!-- Navigation -->
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="../index.html"             class="nav-link">Home</a></li>
-          <li><a href="explore.html"              class="nav-link">Explore</a></li>
-          <li><a href="new-releases.html"         class="nav-link">New Releases</a></li>
-          <li><a href="deals.html"                class="nav-link">Deals</a></li>
-          <li><a href="about.html"                class="nav-link">About</a></li>
-          <li><a href="contact.html"              class="nav-link">Contact</a></li>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="deals.html" class="nav-link">Deals</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
         </ul>
+
+        <div class="nav-actions">
+          <a href="my-library.html" class="nav-action-link">My Library</a>
+          <a href="wishlist.html" class="nav-action-link">Wishlist</a>
+          <a href="cart.html" class="nav-action-link">
+            Cart <span id="nav-cart-count" class="cart-count">0</span>
+          </a>
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
       </nav>
-
-      <!-- Icons -->
-      <div class="nav-icons">
-        <a href="login.html" class="nav-icon-btn" aria-label="Account">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        </a>
-        <a href="wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </a>
-        <a href="cart.html" class="nav-icon-btn" aria-label="Cart" aria-current="page" style="position:relative; color: var(--gold);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
-        </a>
-      </div>
-
     </div>
   </header>
 
-  <main>
+  <!-- ==================== CART PAGE CONTENT ==================== -->
+  <main id="cart-page">
+    <section class="cart-hero">
+      <div class="mv-container">
+        <nav class="mv-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-cream">Shopping Cart</span>
+        </nav>
 
-    <!-- ============================================================
-         PAGE HERO
-    ============================================================ -->
-    <section class="mv-page-hero" aria-label="Shopping Cart">
-      <div class="container">
-        <span class="mv-hero-eyebrow">Your Collector Bag</span>
-        <h1 class="page-hero-title">Shopping <span class="gold-text">Cart</span></h1>
-        <p class="page-hero-desc">
-          Review your editions, adjust quantities, or apply a Vault promo code before heading to checkout.
-        </p>
-
-        <div class="checkout-steps" aria-label="Order progress">
-          <span class="step-pill active">1. Cart</span>
-          <span class="step-divider" aria-hidden="true"></span>
-          <span class="step-pill">2. Checkout</span>
-          <span class="step-divider" aria-hidden="true"></span>
-          <span class="step-pill">3. Confirmed</span>
+        <div class="cart-header-row">
+          <div>
+            <span class="mv-badge mv-badge-gold">Your Vault Satchel</span>
+            <h1 style="margin-top: 0.6rem;">Shopping Cart</h1>
+            <p id="cart-item-count-text">0 items in your satchel</p>
+          </div>
+          <a href="explore.html" class="btn btn-outline btn-sm">Continue Shopping</a>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         CART CONTENT
-    ============================================================ -->
-    <section class="mv-cart-main">
-      <div class="container">
-        <a href="explore.html" class="back-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          Continue Browsing Catalogue
-        </a>
+    <section class="mv-section">
+      <div class="mv-container">
+        <!-- Empty Cart State -->
+        <div id="cart-empty-state" class="mv-card empty-state-card" hidden>
+          <div class="empty-state-icon" aria-hidden="true">MV</div>
+          <h2>No items in your vault.</h2>
+          <p>
+            Looks like you haven&rsquo;t added any comics, manga volumes, or collector&rsquo;s editions yet.
+            Explore our shelves and start building your collection.
+          </p>
+          <div class="empty-state-actions">
+            <a href="explore.html" class="btn btn-gold">Explore Catalog</a>
+            <a href="deals.html" class="btn btn-outline">Browse Vault Deals</a>
+          </div>
+        </div>
 
+        <!-- Cart Layout: Items + Order Summary -->
         <div class="cart-layout">
+          <div id="cart-items-wrapper">
+            <div id="cart-items-list" class="cart-items-stack" aria-live="polite"></div>
 
-          <!-- Left: Cart Items -->
-          <section class="vault-panel" aria-labelledby="cartHeading">
-            <div class="vault-panel-header">
-              <div>
-                <h2 class="vault-panel-title" id="cartHeading">Selected Editions</h2>
-                <span class="vault-panel-meta" id="cartItemCountLabel">[0] items</span>
+            <div class="cart-toolbar">
+              <div class="cart-toolbar-links">
+                <a href="explore.html" class="btn btn-outline btn-sm">Add More Titles</a>
+                <a href="new-releases.html" class="btn btn-ghost btn-sm">View New Releases</a>
               </div>
-              <div class="cart-toolbar-actions">
-                <button type="button" class="btn-danger-outline" id="clearCartBtn">Clear Cart</button>
-              </div>
+              <button type="button" id="clear-cart-btn" class="btn btn-ghost btn-sm">Clear Cart</button>
             </div>
+          </div>
 
-            <div class="clear-confirm-bar" id="clearConfirmBar" role="alert">
-              <span>Clear all books from your cart?</span>
-              <div class="confirm-actions">
-                <button type="button" class="btn-confirm-yes" id="clearConfirmYes">Yes, Clear</button>
-                <button type="button" class="btn-confirm-cancel" id="clearConfirmCancel">Cancel</button>
-              </div>
-            </div>
+          <!-- Order Summary & Discount Box -->
+          <aside id="cart-summary-card" class="mv-card cart-summary-card" aria-label="Order Summary">
+            <div class="mv-card-body">
+              <h2 class="mv-card-title">Order Summary</h2>
+              <p class="mv-card-meta">Review your quantities, apply a guild discount code, and proceed to delivery details.</p>
 
-            <div class="cart-items-list" id="cartItemsList" aria-live="polite"></div>
+              <!-- Discount Code Box -->
+              <form id="discount-form" class="promo-box" novalidate>
+                <label for="discount-code-input" class="mv-label">Discount Code</label>
+                <div class="promo-input-row">
+                  <input
+                    type="text"
+                    id="discount-code-input"
+                    class="mv-input"
+                    placeholder="Enter code (e.g. VAULT10)"
+                    autocomplete="off"
+                  >
+                  <button type="submit" id="apply-discount-btn" class="btn btn-outline">Apply</button>
+                </div>
 
-            <!-- Empty Cart State [0] -->
-            <div class="empty-cart-box" id="emptyCartBox" aria-live="polite">
-              <div class="empty-cart-badge" aria-hidden="true">[0]</div>
-              <h2>Your Vault Cart is Empty</h2>
-              <p>
-                Looks like you have [0] items in your bag right now. Explore our comics, manga,
-                and illustrated novels to start collecting.
-              </p>
-              <div class="empty-cart-actions">
-                <a href="explore.html" class="btn btn-primary">Browse the Catalogue</a>
-                <button type="button" class="btn btn-ghost" id="restoreSampleCartBtn">Load Sample Books</button>
-              </div>
-            </div>
-          </section>
+                <div class="promo-hints">
+                  <span>Try:</span>
+                  <button type="button" class="promo-chip" data-promo-chip="VAULT10">VAULT10</button>
+                  <button type="button" class="promo-chip" data-promo-chip="ARCHIVE20">ARCHIVE20</button>
+                  <button type="button" class="promo-chip" data-promo-chip="FREESHIP">FREESHIP</button>
+                </div>
 
-          <!-- Right: Order Summary -->
-          <aside class="vault-panel summary-panel" id="cartSummaryPanel" aria-labelledby="summaryHeading">
-            <div class="vault-panel-header">
-              <h2 class="vault-panel-title" id="summaryHeading">Order Summary</h2>
-            </div>
+                <p id="discount-feedback" class="mv-feedback" role="status" hidden></p>
 
-            <!-- Discount Code Box -->
-            <div class="promo-box">
-              <label for="promoCodeInput" class="promo-label">Have a Discount Code?</label>
-              <form class="promo-form" id="promoForm" novalidate>
-                <input
-                  type="text"
-                  id="promoCodeInput"
-                  class="promo-input"
-                  placeholder="e.g. MANGA10"
-                  aria-label="Discount code"
-                />
-                <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+                <div id="active-promo-banner" class="active-promo-pill" hidden>
+                  <span id="active-promo-name"></span>
+                  <button type="button" id="remove-promo-btn" class="btn btn-ghost btn-sm">Remove</button>
+                </div>
               </form>
-              <div class="promo-feedback" id="promoFeedback" role="status" aria-live="polite"></div>
-              <p class="promo-hints">Valid codes: <strong>MANGA10</strong> (10% off), <strong>NOVEL15</strong> (15% off), <strong>VAULT10</strong>, <strong>FREESHIP</strong>.</p>
+
+              <!-- Cost Breakdown -->
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="summary-subtotal">$0.00</strong>
+                </div>
+                <div id="summary-discount-row" class="summary-row is-discount" hidden>
+                  <span>Discount (<span id="summary-discount-code"></span>)</span>
+                  <strong id="summary-discount">−$0.00</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Estimated Shipping</span>
+                  <strong id="summary-shipping">$0.00</strong>
+                </div>
+              </div>
+
+              <div class="summary-total-row">
+                <span class="summary-total-label">Total</span>
+                <span id="summary-total" class="summary-total-value">$0.00</span>
+              </div>
+
+              <p id="shipping-threshold-note" class="shipping-note"></p>
+
+              <div class="summary-actions">
+                <a href="checkout.html" id="proceed-checkout-btn" class="btn btn-gold btn-lg btn-block-mobile">
+                  Proceed to Checkout &rarr;
+                </a>
+                <a href="explore.html" class="btn btn-outline btn-block-mobile">Continue Shopping</a>
+              </div>
             </div>
-
-            <!-- Summary Totals -->
-            <div class="summary-rows">
-              <div class="summary-row">
-                <span>Subtotal</span>
-                <strong id="summarySubtotal">Rs 0</strong>
-              </div>
-              <div class="summary-row discount-row" id="summaryDiscountRow" hidden>
-                <span id="summaryDiscountLabel">Discount</span>
-                <strong id="summaryDiscount">- Rs 0</strong>
-              </div>
-              <div class="summary-row">
-                <span>Shipping</span>
-                <strong id="summaryShipping">Free</strong>
-              </div>
-              <div class="summary-row">
-                <span>Tax</span>
-                <strong id="summaryTax">Rs 0</strong>
-              </div>
-              <div class="summary-row total-row">
-                <span>Total</span>
-                <strong id="summaryTotal">Rs 0</strong>
-              </div>
-            </div>
-
-            <div class="checkout-inline-alert" id="cartCheckoutAlert" role="alert"></div>
-
-            <button type="button" class="btn btn-primary btn-lg summary-cta" id="proceedCheckoutBtn">
-              Proceed to Checkout
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-
-            <p class="summary-note">All prices are in Pakistani Rupees (Rs). Nationwide delivery in 3 to 5 business days.</p>
           </aside>
-
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
+  <!-- ==================== SHARED FOOTER (SUBPAGE) ==================== -->
+  <footer class="site-footer">
+    <div class="mv-container">
       <div class="footer-grid">
-
-        <!-- Brand -->
         <div class="footer-brand">
-          <div class="footer-brand-logo">
-            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="footer-logo-img" />
-            <span class="footer-brand-name">Multiverse Vault</span>
-          </div>
-          <span class="ai-disclaimer" style="text-align:left; margin-bottom:0.75rem;">This image has been generated by Google Gemini.</span>
-          <p class="footer-desc">
-            A fantasy-inspired comic, manga and illustrated bookstore. Discover stories that
-            deserve shelf space — and screen time.
+          <a href="../index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">MV</span>
+            <span class="brand-text">
+              <span class="brand-name">Multiverse Vault</span>
+              <span class="brand-tagline">Read. Collect. Belong.</span>
+            </span>
+          </a>
+          <p>
+            A fantasy-inspired haven for comic books, manga volumes, and collector's illustrated editions.
           </p>
-          <span class="footer-tagline">Read. Collect. Belong.</span>
         </div>
 
-        <!-- Discover -->
         <div>
-          <h4 class="footer-col-title">Discover</h4>
+          <h3 class="footer-heading">Discover</h3>
           <ul class="footer-links">
-            <li><a href="explore.html?collection=comics"   class="footer-link">Comics &amp; Graphic Novels</a></li>
-            <li><a href="explore.html?collection=manga"    class="footer-link">Manga</a></li>
-            <li><a href="explore.html?collection=webtoons" class="footer-link">Webtoons</a></li>
-            <li><a href="new-releases.html"                class="footer-link">New Releases</a></li>
-            <li><a href="deals.html"                       class="footer-link">Deals &amp; Bundles</a></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="explore.html">Explore Catalog</a></li>
+            <li><a href="new-releases.html">New Releases</a></li>
+            <li><a href="deals.html">Vault Deals</a></li>
+            <li><a href="reviews.html">Reader Reviews</a></li>
           </ul>
         </div>
 
-        <!-- Your Vault -->
         <div>
-          <h4 class="footer-col-title">Your Vault</h4>
+          <h3 class="footer-heading">Your Vault</h3>
           <ul class="footer-links">
-            <li><a href="login.html"              class="footer-link">My Account</a></li>
-            <li><a href="wishlist.html"           class="footer-link">Wishlist</a></li>
-            <li><a href="my-library.html"         class="footer-link">My Library</a></li>
-            <li><a href="cart.html"               class="footer-link">Cart</a></li>
-            <li><a href="order-confirmation.html" class="footer-link">Order History</a></li>
+            <li><a href="my-library.html">My Library</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="reader.html">Digital Reader</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="login.html">Sign In</a></li>
           </ul>
         </div>
 
-        <!-- Help -->
         <div>
-          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <h3 class="footer-heading">Guild &amp; Support</h3>
           <ul class="footer-links">
-            <li><a href="about.html"          class="footer-link">About Us</a></li>
-            <li><a href="contact.html"        class="footer-link">Contact</a></li>
-            <li><a href="about.html#faq"      class="footer-link">FAQ</a></li>
-            <li><a href="about.html#shipping" class="footer-link">Shipping Info</a></li>
-            <li><a href="about.html#returns"  class="footer-link">Returns</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
           </ul>
         </div>
-
       </div>
 
-      <!-- Footer bottom -->
       <div class="footer-bottom">
-        <p class="footer-copy">
-          &copy; 2026 Multiverse Vault. All rights reserved. &nbsp;|&nbsp;
-          University IICT Group Project — Roll 26i-3292 (Rayyan Rashid).
-        </p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Cookie Policy</a>
-        </div>
+        <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Scroll to top -->
-  <button id="scroll-top" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
-    </svg>
-  </button>
-
-  <!-- Scripts -->
-  <script src="../js/cart.js"></script>
+  <!-- Shared & Cart Scripts (Subpage Relative Paths: ../) -->
   <script src="../js/main.js"></script>
-  <script src="../js/cart-checkout.js"></script>
-
+  <script src="../js/products.js"></script>
+  <script src="../js/cart.js"></script>
 </body>
 </html>

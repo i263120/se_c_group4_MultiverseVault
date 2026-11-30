@@ -1,268 +1,552 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Multiverse Vault — A fantasy-inspired comic, manga, and illustrated bookstore. Read. Collect. Belong.">
   <title>Multiverse Vault — Read. Collect. Belong.</title>
-  <meta name="description" content="Discover comics, manga, webtoons and illustrated novels at Multiverse Vault — the fantasy-inspired bookstore for every kind of reader." />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+
+  <!-- Google Fonts (Cinzel + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Stylesheets (Root Relative Paths) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Home Page Layout Styles (Uses shared CSS variables from css/style.css) -->
+  <style>
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      padding: var(--space-6) 0;
+      border-bottom: 1px solid var(--border-gold);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(212, 175, 55, 0.12), transparent 45%),
+        radial-gradient(circle at 82% 35%, rgba(92, 52, 150, 0.35), transparent 55%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .hero-tagline {
+      margin-bottom: var(--space-2);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-3);
+      color: var(--text-cream);
+    }
+
+    .hero-intro {
+      font-size: var(--fs-lg);
+      max-width: 58ch;
+      margin-bottom: var(--space-4);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .hero-pillar {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .hero-pillar strong {
+      display: block;
+      font-family: var(--font-heading);
+      color: var(--gold-light);
+      font-size: var(--fs-base);
+    }
+
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(155deg, rgba(37, 24, 60, 0.95), rgba(18, 11, 30, 0.98));
+      border: 1px solid var(--border-gold-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3);
+      box-shadow: var(--shadow-card), var(--shadow-gold);
+      text-align: center;
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--border-gold);
+      border-radius: calc(var(--radius-lg) - 6px);
+      pointer-events: none;
+    }
+
+    .hero-figure {
+      margin-bottom: var(--space-2);
+    }
+
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+    }
+
+    .hero-visual-caption {
+      font-family: var(--font-heading);
+      color: var(--gold-light);
+      font-size: var(--fs-lg);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-visual-sub {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .ai-credit {
+      margin-top: 0.45rem;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Category Cards */
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .category-figure {
+      margin: 0;
+    }
+
+    .category-visual {
+      height: 195px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-gold);
+      background-color: var(--bg-elevated);
+    }
+
+    .category-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+
+    .category-card:hover .category-visual img {
+      transform: scale(1.04);
+    }
+
+    .ai-credit--card {
+      padding: 0.5rem var(--space-3) 0;
+      margin-top: 0;
+    }
+
+    .category-card .mv-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+    }
+
+    .category-cta {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--gold-primary);
+    }
+
+    .category-card:hover .category-cta {
+      color: var(--gold-light);
+    }
+
+    /* Browse by Mood Section */
+    .mood-section {
+      background-color: rgba(27, 17, 44, 0.45);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-2);
+    }
+
+    .mood-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: var(--space-3);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition), border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .mood-card:hover {
+      transform: translateY(-3px);
+      background-color: var(--bg-elevated);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .mood-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .mood-title {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      color: var(--text-cream);
+    }
+
+    .mood-desc {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    /* About Multiverse Vault Section */
+    .about-panel {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: var(--space-4);
+      align-items: center;
+      padding: var(--space-4);
+      background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .about-copy p {
+      margin-top: var(--space-2);
+    }
+
+    .about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .about-highlight-item {
+      padding: var(--space-2);
+      background-color: rgba(18, 11, 30, 0.65);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+    }
+
+    .about-highlight-item h3 {
+      font-size: var(--fs-base);
+      color: var(--gold-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .about-highlight-item p {
+      font-size: var(--fs-sm);
+    }
+
+    /* Homepage Responsive Adjustments */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        max-width: 460px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: var(--space-5) 0;
+      }
+
+      .about-panel {
+        padding: var(--space-3);
+      }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- ============================================================
-       HEADER
-  ============================================================ -->
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-
-      <!-- Logo -->
-      <a href="index.html" class="logo-link" aria-label="Multiverse Vault — Home">
-        <img src="images/logo.jpg" alt="Multiverse Vault Logo" class="logo-img" />
-        <span class="logo-text">
-          <span class="logo-name">Multiverse Vault</span>
-          <span class="logo-tagline">Read. Collect. Belong.</span>
+  <!-- ==================== SHARED HEADER (ROOT) ==================== -->
+  <header class="site-header">
+    <div class="mv-container navbar">
+      <a href="index.html" class="brand">
+        <img src="images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo" title="This image has been generated by Google Gemini.">
+        <span class="brand-text">
+          <span class="brand-name">Multiverse Vault</span>
+          <span class="brand-tagline">Read. Collect. Belong.</span>
         </span>
       </a>
 
-      <!-- Mobile toggle -->
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
       </button>
 
-      <!-- Navigation -->
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a href="index.html"               class="nav-link active">Home</a></li>
-          <li><a href="pages/explore.html"        class="nav-link">Explore</a></li>
-          <li><a href="pages/new-releases.html"   class="nav-link">New Releases</a></li>
-          <li><a href="pages/deals.html"          class="nav-link">Deals</a></li>
-          <li><a href="pages/about.html"          class="nav-link">About</a></li>
-          <li><a href="pages/contact.html"        class="nav-link">Contact</a></li>
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="pages/explore.html" class="nav-link">Explore</a></li>
+          <li><a href="pages/new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="pages/deals.html" class="nav-link">Deals</a></li>
+          <li><a href="pages/reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="pages/about.html" class="nav-link">About Us</a></li>
         </ul>
+
+        <div class="nav-actions">
+          <a href="pages/my-library.html" class="nav-action-link">My Library</a>
+          <a href="pages/wishlist.html" class="nav-action-link">Wishlist</a>
+          <a href="pages/cart.html" class="nav-action-link">
+            Cart <span id="nav-cart-count" class="cart-count">0</span>
+          </a>
+          <a href="pages/login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
       </nav>
-
-      <!-- Icons -->
-      <div class="nav-icons">
-        <a href="pages/login.html" class="nav-icon-btn" aria-label="Account">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        </a>
-        <a href="pages/wishlist.html" class="nav-icon-btn" aria-label="Wishlist">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        </a>
-        <a href="pages/cart.html" class="nav-icon-btn" aria-label="Cart" style="position:relative">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="cart-badge" id="cart-badge" style="display:none">0</span>
-        </a>
-      </div>
-
     </div>
   </header>
 
+  <!-- ==================== HOME PAGE CONTENT ==================== -->
   <main>
+    <!-- 1. Hero Section -->
+    <section class="hero-section">
+      <div class="mv-container hero-grid">
+        <div class="hero-content">
+          <span class="mv-badge mv-badge-gold hero-tagline">Read. Collect. Belong.</span>
+          <h1 class="hero-title">Stories Worth Shelf Space &ndash; And Screen Time.</h1>
+          <p class="hero-intro">
+            Step inside Multiverse Vault, a curated fantasy sanctuary for comic books, manga volumes,
+            webtoons, and collector&rsquo;s illustrated editions. Build your physical library, unlock
+            digital chapters, and discover worlds crafted for every kind of reader.
+          </p>
 
-    <!-- ============================================================
-         SECTION 1: HERO
-    ============================================================ -->
-    <section class="hero-section" aria-label="Hero">
-      <div class="container">
-        <div class="hero-inner">
+          <div class="hero-actions">
+            <a href="pages/explore.html" class="btn btn-gold btn-lg btn-block-mobile">Explore the Vault</a>
+          </div>
 
-          <!-- Left: Text -->
-          <div class="hero-content">
-            <span class="hero-label">Read. Collect. Belong.</span>
-            <h1 class="hero-title">
-              Stories Worth <span class="accent">Shelf Space</span> — &amp; Screen Time.
-            </h1>
-            <p class="hero-desc">
-              Welcome to Multiverse Vault — your gateway to the finest comics, manga, webtoons and
-              illustrated novels. Whether you collect physical editions or dive into digital worlds,
-              every story here is worth your time.
-            </p>
-            <div class="hero-cta">
-              <a href="pages/explore.html" class="btn btn-primary btn-lg">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                Explore the Vault
-              </a>
-              <a href="pages/new-releases.html" class="btn btn-outline btn-lg">New Releases</a>
+          <div class="hero-pillars">
+            <div class="hero-pillar">
+              <strong>Curated Realms</strong>
+              Comics, Manga &amp; Illustrated Editions
+            </div>
+            <div class="hero-pillar">
+              <strong>Shelf &amp; Screen</strong>
+              Print Collectibles + Digital Reader
+            </div>
+            <div class="hero-pillar">
+              <strong>Reader Guild</strong>
+              Reviews, Wishlists &amp; Shared Lore
             </div>
           </div>
-
-          <!-- Right: Image -->
-          <div class="hero-image-wrap">
-            <img src="images/hero-vault.jpg" alt="A grand fantasy library with towering bookshelves and a glowing open book" loading="eager" />
-            <div class="hero-caption">The Archivist's Collection</div>
-          </div>
-
         </div>
-        <span class="ai-disclaimer" style="text-align:right; margin-top:0.5rem;">This image has been generated by Google Gemini.</span>
+
+        <aside class="hero-visual" aria-label="Multiverse Vault showcase artwork">
+          <figure class="hero-figure">
+            <img
+              src="images/hero-vault.jpg"
+              alt="Ornate midnight-purple and antique-gold arcane vault library lined with comics, manga, and illustrated tomes"
+              class="hero-image"
+            >
+            <figcaption class="ai-credit">This image has been generated by Google Gemini.</figcaption>
+          </figure>
+          <p class="hero-visual-caption">The Archivist&rsquo;s Collection</p>
+          <p class="hero-visual-sub">Curated print volumes &amp; instant digital access across every universe.</p>
+        </aside>
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION 2: BROWSE BY CATEGORY
-    ============================================================ -->
-    <section class="category-section" id="categories" aria-label="Browse by Category">
-      <div class="container">
-        <div class="text-center">
-          <h2 class="section-title">Browse by Category</h2>
-          <div class="gold-divider"></div>
-          <p class="section-subtitle">
-            From dark fantasy epics to slice-of-life manga — explore every corner of the Vault
-            and find your next obsession.
+    <!-- 2. Browse by Category -->
+    <section class="mv-section" aria-labelledby="category-heading">
+      <div class="mv-container">
+        <div class="mv-section-header">
+          <span class="mv-badge mv-badge-gold">Three Formats, Endless Worlds</span>
+          <h2 id="category-heading" style="margin-top: 0.75rem;">Browse by Category</h2>
+          <p>
+            Choose your preferred medium&mdash;from full-color comic runs and inked manga sagas to
+            lushly illustrated novels.
           </p>
         </div>
 
-        <div class="category-grid">
-
-          <!-- Comics & Graphic Novels -->
-          <article class="category-card">
-            <div style="overflow:hidden;">
-              <img src="images/category-comics.jpg" alt="Comics and graphic novels" class="category-card-img" loading="lazy" />
-            </div>
-            <span class="ai-disclaimer">This image has been generated by Google Gemini.</span>
-            <div class="category-card-body">
-              <h3 class="category-card-title">Comics &amp; Graphic Novels</h3>
-              <p class="category-card-desc">
-                Epic adventures, stunning artwork and unforgettable heroes. Dive into full-colour
-                Western-style comics and prestige graphic novels.
+        <div class="mv-grid-3">
+          <a href="pages/explore.html?category=comics" class="mv-card category-card">
+            <figure class="category-figure">
+              <div class="category-visual">
+                <img
+                  src="images/category-comics.jpg"
+                  alt="Fantasy comic book artwork featuring a cloaked hero silhouette and glowing gold energy arcs"
+                >
+              </div>
+              <figcaption class="ai-credit ai-credit--card">
+                This image has been generated by Google Gemini.
+              </figcaption>
+            </figure>
+            <div class="mv-card-body">
+              <h3 class="mv-card-title">Comics &amp; Graphic Novels</h3>
+              <p class="mv-card-meta">
+                Multiverse crossovers, dark fantasy arcs, indie standalones, and deluxe hardcover omnibuses.
               </p>
-              <a href="pages/explore.html?collection=comics#collections" class="category-link">
-                Explore Comics
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
+              <span class="category-cta">Explore Comics &rarr;</span>
             </div>
-          </article>
+          </a>
 
-          <!-- Manga -->
-          <article class="category-card">
-            <div style="overflow:hidden;">
-              <img src="images/category-manga.jpg" alt="Manga volumes" class="category-card-img" loading="lazy" />
-            </div>
-            <span class="ai-disclaimer">This image has been generated by Google Gemini.</span>
-            <div class="category-card-body">
-              <h3 class="category-card-title">Manga</h3>
-              <p class="category-card-desc">
-                From action-packed shonen to delicate slice-of-life — explore manga across every
-                genre, in English-translated editions.
+          <a href="pages/explore.html?category=manga" class="mv-card category-card">
+            <figure class="category-figure">
+              <div class="category-visual">
+                <img
+                  src="images/category-manga.jpg"
+                  alt="Fantasy manga artwork with a misty torii gate, pagoda, and golden crescent moon"
+                >
+              </div>
+              <figcaption class="ai-credit ai-credit--card">
+                This image has been generated by Google Gemini.
+              </figcaption>
+            </figure>
+            <div class="mv-card-body">
+              <h3 class="mv-card-title">Manga</h3>
+              <p class="mv-card-meta">
+                Inked shonen adventures, atmospheric seinen epics, and complete collector&rsquo;s box sets.
               </p>
-              <a href="pages/explore.html?collection=manga#collections" class="category-link">
-                Explore Manga
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
+              <span class="category-cta">Explore Manga &rarr;</span>
             </div>
-          </article>
+          </a>
 
-          <!-- Webtoons -->
-          <article class="category-card">
-            <div style="overflow:hidden;">
-              <img src="images/category-webtoons.jpg" alt="Webtoons and illustrated novels" class="category-card-img" loading="lazy" />
-            </div>
-            <span class="ai-disclaimer">This image has been generated by Google Gemini.</span>
-            <div class="category-card-body">
-              <h3 class="category-card-title">Webtoons &amp; Illustrated Novels</h3>
-              <p class="category-card-desc">
-                Vertically scrolled and digitally native stories that blend illustration with
-                immersive narrative. Perfect for screen-first readers.
+          <a href="pages/explore.html?category=webtoons" class="mv-card category-card">
+            <figure class="category-figure">
+              <div class="category-visual">
+                <img
+                  src="images/category-webtoons.jpg"
+                  alt="Fantasy illustrated storybook and glowing crystalline scroll surrounded by golden stardust"
+                >
+              </div>
+              <figcaption class="ai-credit ai-credit--card">
+                This image has been generated by Google Gemini.
+              </figcaption>
+            </figure>
+            <div class="mv-card-body">
+              <h3 class="mv-card-title">Webtoons &amp; Illustrated Novels</h3>
+              <p class="mv-card-meta">
+                Vibrant vertical-scroll series, serialized light novels, and richly painted hardcover editions.
               </p>
-              <a href="pages/explore.html?collection=webtoons" class="category-link">
-                Explore Webtoons
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </a>
+              <span class="category-cta">Explore Webtoons &amp; Novels &rarr;</span>
             </div>
-          </article>
-
+          </a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
+  <!-- ==================== SHARED FOOTER (ROOT) ==================== -->
+  <footer class="site-footer">
+    <div class="mv-container">
       <div class="footer-grid">
-
-        <!-- Brand -->
         <div class="footer-brand">
-          <div class="footer-brand-logo">
-            <img src="images/logo.jpg" alt="Multiverse Vault Logo" class="footer-logo-img" />
-            <span class="footer-brand-name">Multiverse Vault</span>
-          </div>
-          <span class="ai-disclaimer" style="text-align:left; margin-bottom:0.75rem;">This image has been generated by Google Gemini.</span>
-          <p class="footer-desc">
-            A fantasy-inspired comic, manga and illustrated bookstore. Discover stories that
-            deserve shelf space — and screen time.
+          <a href="index.html" class="brand">
+            <img src="images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo">
+            <span class="brand-text">
+              <span class="brand-name">Multiverse Vault</span>
+              <span class="brand-tagline">Read. Collect. Belong.</span>
+            </span>
+          </a>
+          <p class="brand-ai-credit">This logo image has been generated by Google Gemini.</p>
+          <p>
+            A fantasy-inspired haven for comic books, manga volumes, and collector's illustrated editions.
           </p>
-          <span class="footer-tagline">Read. Collect. Belong.</span>
         </div>
 
-        <!-- Discover -->
         <div>
-          <h4 class="footer-col-title">Discover</h4>
+          <h3 class="footer-heading">Discover</h3>
           <ul class="footer-links">
-            <li><a href="pages/explore.html?collection=comics" class="footer-link">Comics &amp; Graphic Novels</a></li>
-            <li><a href="pages/explore.html?collection=manga" class="footer-link">Manga</a></li>
-            <li><a href="pages/explore.html?collection=webtoons" class="footer-link">Webtoons</a></li>
-            <li><a href="pages/new-releases.html" class="footer-link">New Releases</a></li>
-            <li><a href="pages/deals.html" class="footer-link">Deals &amp; Bundles</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/explore.html">Explore Catalog</a></li>
+            <li><a href="pages/new-releases.html">New Releases</a></li>
+            <li><a href="pages/deals.html">Vault Deals</a></li>
+            <li><a href="pages/reviews.html">Reader Reviews</a></li>
           </ul>
         </div>
 
-        <!-- Your Vault -->
         <div>
-          <h4 class="footer-col-title">Your Vault</h4>
+          <h3 class="footer-heading">Your Vault</h3>
           <ul class="footer-links">
-            <li><a href="pages/login.html" class="footer-link">My Account</a></li>
-            <li><a href="pages/wishlist.html" class="footer-link">Wishlist</a></li>
-            <li><a href="pages/my-library.html" class="footer-link">My Library</a></li>
-            <li><a href="pages/cart.html" class="footer-link">Cart</a></li>
-            <li><a href="pages/order-confirmation.html" class="footer-link">Order History</a></li>
+            <li><a href="pages/my-library.html">My Library</a></li>
+            <li><a href="pages/wishlist.html">Wishlist</a></li>
+            <li><a href="pages/reader.html">Digital Reader</a></li>
+            <li><a href="pages/cart.html">Shopping Cart</a></li>
+            <li><a href="pages/login.html">Sign In</a></li>
           </ul>
         </div>
 
-        <!-- Help -->
         <div>
-          <h4 class="footer-col-title">Help &amp; Support</h4>
+          <h3 class="footer-heading">Guild &amp; Support</h3>
           <ul class="footer-links">
-            <li><a href="pages/about.html" class="footer-link">About Us</a></li>
-            <li><a href="pages/contact.html" class="footer-link">Contact</a></li>
-            <li><a href="pages/about.html#faq" class="footer-link">FAQ</a></li>
-            <li><a href="pages/about.html#shipping" class="footer-link">Shipping Info</a></li>
-            <li><a href="pages/about.html#returns" class="footer-link">Returns</a></li>
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/contact.html">Contact &amp; FAQ</a></li>
           </ul>
         </div>
-
       </div>
 
-      <!-- Footer bottom -->
       <div class="footer-bottom">
-        <p class="footer-copy">
-          &copy; 2026 Multiverse Vault. All rights reserved. &nbsp;|&nbsp;
-          University IICT Group Project — Roll 26i-3120.
-        </p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="#">Cookie Policy</a>
-        </div>
+        <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong.</span>
       </div>
     </div>
   </footer>
 
-  <!-- Scroll to top -->
-  <button id="scroll-top" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
-    </svg>
-  </button>
-
-  <!-- Scripts -->
-  <script src="js/products.js"></script>
-  <script src="js/cart.js"></script>
+  <!-- Shared Script (Root Relative Path) -->
   <script src="js/main.js"></script>
-
 </body>
 </html>

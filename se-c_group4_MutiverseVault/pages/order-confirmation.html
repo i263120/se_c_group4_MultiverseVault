@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order confirmation and summary for your Multiverse Vault purchase.">
+  <title>Order Confirmed | Multiverse Vault</title>
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpg">
+
+  <!-- Google Fonts (Cinzel + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Stylesheets (Subpage Relative Paths: ../) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <!-- Confirmed Page Styles (Uses shared CSS variables from css/style.css) -->
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    .confirmed-hero {
+      padding: var(--space-5) 0 var(--space-4);
+      border-bottom: 1px solid var(--border-gold);
+      background:
+        radial-gradient(circle at 18% 25%, rgba(212, 175, 55, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 30%, rgba(92, 52, 150, 0.3), transparent 55%);
+    }
+
+    .mv-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .mv-breadcrumb a:hover {
+      color: var(--gold-light);
+    }
+
+    .confirmed-header-box {
+      margin-top: var(--space-2);
+    }
+
+    .confirmed-header-box p {
+      max-width: 62ch;
+      margin-top: 0.6rem;
+    }
+
+    .order-number-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: var(--space-3);
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold-strong);
+      box-shadow: var(--shadow-gold);
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .order-number-pill strong {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+
+    .confirmed-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .confirmed-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .confirmed-card:hover,
+    .confirmed-summary-card:hover,
+    .confirmed-empty-card:hover {
+      transform: none;
+    }
+
+    .confirmed-summary-card {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+
+    .order-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-top: var(--space-2);
+    }
+
+    .order-meta-box {
+      padding: var(--space-2);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-vault);
+      border: 1px solid var(--border-gold);
+    }
+
+    .order-meta-label {
+      display: block;
+      font-size: var(--fs-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .order-meta-value {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-cream);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .order-items-list {
+      list-style: none;
+      margin: var(--space-2) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .order-item-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .order-item-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .order-item-thumb {
+      width: 54px;
+      height: 75px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-elevated);
+    }
+
+    .order-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .order-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .order-item-title {
+      font-weight: 600;
+      color: var(--text-cream);
+      font-size: var(--fs-sm);
+    }
+
+    .order-item-price {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: var(--fs-base);
+      flex-shrink: 0;
+    }
+
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: var(--space-3) 0;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    .summary-row strong {
+      color: var(--text-cream);
+      font-weight: 600;
+    }
+
+    .summary-row.is-discount strong {
+      color: #8ee0b5;
+    }
+
+    .summary-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-gold-strong);
+      margin-bottom: var(--space-3);
+    }
+
+    .summary-total-label {
+      font-family: var(--font-heading);
+      font-size: var(--fs-lg);
+      color: var(--text-cream);
+    }
+
+    .summary-total-value {
+      font-family: var(--font-heading);
+      font-size: var(--fs-2xl);
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .confirmed-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .confirmed-empty-card {
+      text-align: center;
+      padding: var(--space-5) var(--space-3);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .confirmed-empty-card p {
+      max-width: 46ch;
+      margin: var(--space-1) auto var(--space-3);
+    }
+
+    .confirmed-empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    @media (max-width: 1024px) {
+      .confirmed-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .confirmed-summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .order-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== SHARED HEADER (SUBPAGE) ==================== -->
+  <header class="site-header">
+    <div class="mv-container navbar">
+      <a href="../index.html" class="brand">
+  <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo" title="This image has been generated by Google Gemini.">
+  <span class="brand-text">
+    <span class="brand-name">Multiverse Vault</span>
+    <span class="brand-tagline">Read. Collect. Belong.</span>
+  </span>
+</a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="explore.html" class="nav-link">Explore</a></li>
+          <li><a href="new-releases.html" class="nav-link">New Releases</a></li>
+          <li><a href="deals.html" class="nav-link">Deals</a></li>
+          <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="my-library.html" class="nav-action-link">My Library</a>
+          <a href="wishlist.html" class="nav-action-link">Wishlist</a>
+          <a href="cart.html" class="nav-action-link">
+            Cart <span id="nav-cart-count" class="cart-count">0</span>
+          </a>
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== CONFIRMED PAGE CONTENT ==================== -->
+  <main id="confirmed-page">
+    <section class="confirmed-hero">
+      <div class="mv-container">
+        <nav class="mv-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="cart.html">Shopping Cart</a>
+          <span aria-hidden="true">/</span>
+          <a href="checkout.html">Checkout</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-cream">Confirmed</span>
+        </nav>
+
+        <div class="confirmed-header-box">
+          <span class="mv-badge mv-badge-gold">Order Sealed in the Vault</span>
+          <h1 style="margin-top: 0.6rem;">Order Confirmed</h1>
+          <p id="confirmed-subtitle">
+            Your order has been recorded. Review your order number, delivery details, and volume summary below.
+          </p>
+          <div id="confirmed-order-pill" class="order-number-pill" hidden>
+            <span>Order Number:</span>
+            <strong id="confirmed-order-number">MV-2026-00000</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mv-section">
+      <div class="mv-container">
+        <!-- Fallback when no order exists in storage -->
+        <div id="confirmed-empty-state" class="mv-card confirmed-empty-card" hidden>
+          <h2>No recent order found.</h2>
+          <p>
+            No confirmed order summary is stored on this device yet. Add volumes to your cart and complete checkout to generate an order summary.
+          </p>
+          <div class="confirmed-empty-actions">
+            <a href="cart.html" class="btn btn-gold">Go to Cart</a>
+            <a href="explore.html" class="btn btn-outline">Explore Catalog</a>
+          </div>
+        </div>
+
+        <!-- Order Details + Totals -->
+        <div id="confirmed-content-grid" class="confirmed-layout" hidden>
+          <div class="confirmed-stack">
+            <!-- Delivery & Payment Details -->
+            <article class="mv-card confirmed-card">
+              <div class="mv-card-body">
+                <h2 class="mv-card-title">Delivery &amp; Payment Details</h2>
+                <div class="order-meta-grid">
+                  <div class="order-meta-box">
+                    <span class="order-meta-label">Recipient</span>
+                    <div id="confirmed-customer-name" class="order-meta-value">&mdash;</div>
+                    <div id="confirmed-customer-contact" class="mv-card-meta" style="margin-top: 0.2rem;">&mdash;</div>
+                  </div>
+                  <div class="order-meta-box">
+                    <span class="order-meta-label">Order Placed</span>
+                    <div id="confirmed-order-date" class="order-meta-value">&mdash;</div>
+                    <div id="confirmed-delivery-method" class="mv-card-meta" style="margin-top: 0.2rem;">&mdash;</div>
+                  </div>
+                  <div class="order-meta-box">
+                    <span class="order-meta-label">Shipping Address</span>
+                    <div id="confirmed-shipping-address" class="order-meta-value">&mdash;</div>
+                  </div>
+                  <div class="order-meta-box">
+                    <span class="order-meta-label">Payment Method</span>
+                    <div id="confirmed-payment-summary" class="order-meta-value">&mdash;</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ordered Items -->
+            <article class="mv-card confirmed-card">
+              <div class="mv-card-body">
+                <h2 class="mv-card-title">Ordered Items (<span id="confirmed-item-count">0</span>)</h2>
+                <ul id="confirmed-items-list" class="order-items-list"></ul>
+              </div>
+            </article>
+          </div>
+
+          <!-- Cost Breakdown -->
+          <aside class="mv-card confirmed-summary-card" aria-label="Order Summary">
+            <div class="mv-card-body">
+              <h2 class="mv-card-title">Order Summary</h2>
+              <p class="mv-card-meta">Final charges recorded for your Multiverse Vault order.</p>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="confirmed-subtotal">$0.00</strong>
+                </div>
+                <div id="confirmed-discount-row" class="summary-row is-discount" hidden>
+                  <span>Discount (<span id="confirmed-promo-code">PROMO</span>)</span>
+                  <strong id="confirmed-discount">-$0.00</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Shipping</span>
+                  <strong id="confirmed-shipping">Free</strong>
+                </div>
+              </div>
+
+              <div class="summary-total-row">
+                <span class="summary-total-label">Total Paid</span>
+                <span id="confirmed-total" class="summary-total-value">$0.00</span>
+              </div>
+
+              <div class="confirmed-actions">
+                <a href="explore.html" class="btn btn-gold btn-block">Continue Exploring</a>
+                <a href="../index.html" class="btn btn-outline btn-block">Back to Home</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SHARED FOOTER (SUBPAGE) ==================== -->
+  <footer class="site-footer">
+    <div class="mv-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">
+            <img src="../images/logo.jpg" alt="Multiverse Vault Logo" class="brand-logo">
+            <span class="brand-text">
+              <span class="brand-name">Multiverse Vault</span>
+              <span class="brand-tagline">Read. Collect. Belong.</span>
+            </span>
+          </a>
+          <p class="brand-ai-credit">This logo image has been generated by Google Gemini.</p>
+          <p>
+            A fantasy-inspired haven for comic books, manga volumes, and collector's illustrated editions.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Discover</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="explore.html">Explore Catalog</a></li>
+            <li><a href="new-releases.html">New Releases</a></li>
+            <li><a href="deals.html">Vault Deals</a></li>
+            <li><a href="reviews.html">Reader Reviews</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Your Vault</h3>
+          <ul class="footer-links">
+            <li><a href="my-library.html">My Library</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="reader.html">Digital Reader</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="login.html">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Guild &amp; Support</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact &amp; FAQ</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year">2026</span> Multiverse Vault. All rights reserved.</span>
+        <span>Read. Collect. Belong.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Script (Subpage Relative Path: ../) -->
+  <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
+
+  <!-- Confirmed Order Summary Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      function escapeHtml(text) {
+        return String(text == null ? '' : text)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function parsePrice(rawPrice) {
+        if (window.MultiverseProducts && typeof window.MultiverseProducts.parsePrice === 'function') {
+          return window.MultiverseProducts.parsePrice(rawPrice) || 0;
+        }
+        if (typeof rawPrice === 'number') {
+          return isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+        }
+        var cleaned = String(rawPrice == null ? '' : rawPrice).replace(/[^0-9.]/g, '');
+        var num = Number(cleaned);
+        return isFinite(num) && num >= 0 ? num : 0;
+      }
+
+      function formatPrice(amount) {
+        if (window.MultiverseProducts && typeof window.MultiverseProducts.formatPrice === 'function') {
+          return window.MultiverseProducts.formatPrice(amount, true);
+        }
+        var num = parsePrice(amount);
+        return '$' + num.toFixed(2);
+      }
+
+      function resolveItemUnitPrice(item) {
+        if (window.MultiverseProducts && typeof window.MultiverseProducts.resolveItemPrice === 'function') {
+          var resolved = window.MultiverseProducts.resolveItemPrice(item);
+          if (resolved !== null) return resolved;
+        }
+        return parsePrice(item && item.price);
+      }
+
+      function formatDate(isoString) {
+        if (!isoString) return 'Just now';
+        var parsed = new Date(isoString);
+        if (isNaN(parsed.getTime())) return String(isoString);
+        return parsed.toLocaleString(undefined, {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function loadOrderRecord() {
+        try {
+          var rawLast = localStorage.getItem('mv_last_order');
+          if (rawLast) {
+            var parsedLast = JSON.parse(rawLast);
+            if (parsedLast && typeof parsedLast === 'object') {
+              return parsedLast;
+            }
+          }
+          var rawOrders = localStorage.getItem('mv_orders');
+          if (rawOrders) {
+            var parsedOrders = JSON.parse(rawOrders);
+            if (Array.isArray(parsedOrders) && parsedOrders.length > 0 && parsedOrders[0]) {
+              return parsedOrders[0];
+            }
+          }
+        } catch (err) {
+          // Ignore storage parse errors
+        }
+        return null;
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var order = loadOrderRecord();
+        var emptyState = document.getElementById('confirmed-empty-state');
+        var contentGrid = document.getElementById('confirmed-content-grid');
+        var orderPill = document.getElementById('confirmed-order-pill');
+
+        if (!order || !order.orderNumber) {
+          if (emptyState) emptyState.hidden = false;
+          if (contentGrid) contentGrid.hidden = true;
+          if (orderPill) orderPill.hidden = true;
+          return;
+        }
+
+        if (emptyState) emptyState.hidden = true;
+        if (contentGrid) contentGrid.hidden = false;
+        if (orderPill) orderPill.hidden = false;
+
+        var orderNumEl = document.getElementById('confirmed-order-number');
+        if (orderNumEl) orderNumEl.textContent = order.orderNumber;
+
+        var customer = order.customer || {};
+        var address = order.address || {};
+
+        var nameEl = document.getElementById('confirmed-customer-name');
+        if (nameEl) nameEl.textContent = customer.fullName || 'Vault Member';
+
+        var contactEl = document.getElementById('confirmed-customer-contact');
+        if (contactEl) {
+          var parts = [];
+          if (customer.email) parts.push(customer.email);
+          if (customer.phone) parts.push(customer.phone);
+          contactEl.textContent = parts.join(' · ') || '—';
+        }
+
+        var dateEl = document.getElementById('confirmed-order-date');
+        if (dateEl) dateEl.textContent = formatDate(order.placedAt);
+
+        var deliveryEl = document.getElementById('confirmed-delivery-method');
+        if (deliveryEl) deliveryEl.textContent = order.deliveryMethod || 'Standard Vault Courier';
+
+        var addrEl = document.getElementById('confirmed-shipping-address');
+        if (addrEl) {
+          var line1 = address.street || '';
+          var line2 = address.apartment ? ', ' + address.apartment : '';
+          var cityLine = [address.city, address.postalCode].filter(Boolean).join(' ');
+          var fullAddr = [line1 + line2, cityLine, address.country].filter(Boolean).join(', ');
+          addrEl.textContent = fullAddr || '—';
+        }
+
+        var paymentEl = document.getElementById('confirmed-payment-summary');
+        if (paymentEl) paymentEl.textContent = order.paymentSummary || 'Recorded';
+
+        var items = Array.isArray(order.items) ? order.items : [];
+        var totalQty = items.reduce(function (sum, item) {
+          var q = parseInt(item.quantity != null ? item.quantity : item.qty, 10);
+          return sum + (isFinite(q) && q > 0 ? q : 1);
+        }, 0);
+
+        var itemCountEl = document.getElementById('confirmed-item-count');
+        if (itemCountEl) itemCountEl.textContent = String(totalQty);
+
+        var itemsListEl = document.getElementById('confirmed-items-list');
+        var computedSubtotal = 0;
+        if (itemsListEl) {
+          if (items.length === 0) {
+            itemsListEl.innerHTML = '<li class="mv-card-meta">No individual items listed on this order record.</li>';
+          } else {
+            itemsListEl.innerHTML = items.map(function (item) {
+              var qty = parseInt(item.quantity != null ? item.quantity : item.qty, 10);
+              if (!isFinite(qty) || qty < 1) qty = 1;
+              var price = resolveItemUnitPrice(item);
+              computedSubtotal += price * qty;
+              var title = item.title || 'Untitled Volume';
+              var meta = [
+                'Qty ' + qty,
+                item.format || item.edition || '',
+                item.author ? 'By ' + item.author : ''
+              ].filter(Boolean).join(' · ');
+              var imgSrc = item.image || item.cover || item.fallbackImage || '../images/logo.jpg';
+              var fallbackSrc = item.fallbackImage || '../images/logo.jpg';
+
+              return (
+                '<li class="order-item-row">' +
+                  '<div class="order-item-thumb">' +
+                    '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(title) + ' cover" data-fallback="' + escapeHtml(fallbackSrc) + '">' +
+                  '</div>' +
+                  '<div class="order-item-info">' +
+                    '<div class="order-item-title">' + escapeHtml(title) + '</div>' +
+                    '<div class="mv-card-meta">' + escapeHtml(meta) + '</div>' +
+                  '</div>' +
+                  '<div class="order-item-price">' + formatPrice(price * qty) + '</div>' +
+                '</li>'
+              );
+            }).join('');
+
+            itemsListEl.querySelectorAll('img[data-fallback]').forEach(function (img) {
+              img.addEventListener('error', function () {
+                var fb = img.getAttribute('data-fallback');
+                if (fb && img.getAttribute('src') !== fb) {
+                  img.setAttribute('src', fb);
+                }
+              });
+            });
+          }
+        }
+
+        var finalSubtotal = computedSubtotal > 0 ? Number(computedSubtotal.toFixed(2)) : parsePrice(order.subtotal);
+        var subtotalEl = document.getElementById('confirmed-subtotal');
+        if (subtotalEl) subtotalEl.textContent = formatPrice(finalSubtotal);
+
+        var discountAmount = parsePrice(order.discountAmount);
+        var discountRowEl = document.getElementById('confirmed-discount-row');
+        var promoCodeEl = document.getElementById('confirmed-promo-code');
+        var discountValEl = document.getElementById('confirmed-discount');
+        if (discountRowEl) {
+          if (discountAmount > 0) {
+            discountRowEl.hidden = false;
+            if (promoCodeEl) promoCodeEl.textContent = order.promoCode || 'PROMO';
+            if (discountValEl) discountValEl.textContent = '−' + formatPrice(discountAmount);
+          } else {
+            discountRowEl.hidden = true;
+          }
+        }
+
+        var shippingCost = parsePrice(order.shippingCost);
+        var shippingEl = document.getElementById('confirmed-shipping');
+        if (shippingEl) shippingEl.textContent = shippingCost === 0 ? 'Free' : formatPrice(shippingCost);
+
+        var finalTotal = Math.max(0, finalSubtotal - discountAmount) + shippingCost;
+        var totalEl = document.getElementById('confirmed-total');
+        if (totalEl) totalEl.textContent = formatPrice(finalTotal);
+      });
+    })();
+  </script>
+</body>
+</html>
