@@ -1,0 +1,162 @@
+/* ============================================================
+   MULTIVERSE VAULT — RESPONSIVE STYLESHEET
+   Breakpoints: 1200px | 992px | 768px | 480px
+   ============================================================ */
+
+/* ---- Large screens ---- */
+@media (max-width: 1200px) {
+  .book-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---- Tablet landscape ---- */
+@media (max-width: 992px) {
+  /* Header */
+  .nav-toggle { display: flex; }
+
+  .main-nav {
+    position: fixed;
+    top: 70px;
+    left: 0; right: 0;
+    background: rgba(13,10,26,0.98);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+    transform: translateY(-110%);
+    transition: transform 0.35s ease;
+    z-index: 999;
+  }
+
+  .main-nav.open { transform: translateY(0); }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  /* Hero */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-cta { justify-content: center; }
+  .hero-desc { margin: 0 auto 2rem; }
+
+  /* Hero image */
+  .hero-image-wrap img { height: 350px; }
+
+  /* Category */
+  .category-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Read section */
+  .read-cards { grid-template-columns: 1fr; }
+
+  /* Book grid */
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Details */
+  .details-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .details-cover-wrap { position: static; }
+  .details-cover-img-wrap { max-width: 320px; margin: 0 auto; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+/* ---- Tablet portrait ---- */
+@media (max-width: 768px) {
+  /* Hero */
+  .hero-section { padding: 4rem 0 3rem; }
+  .hero-title { font-size: 2rem; }
+  .hero-image-wrap img { height: 280px; }
+
+  /* Section padding */
+  .section-padded { padding: 3.5rem 0; }
+  .category-section,
+  .join-vault-section,
+  .read-section { padding: 3.5rem 0; }
+
+  /* Category */
+  .category-grid { grid-template-columns: 1fr; }
+
+  /* Join vault */
+  .join-vault-img-wrap img { height: 300px; }
+
+  /* Book grid */
+  .book-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Purchase options */
+  .purchase-options { grid-template-columns: 1fr; }
+
+  /* Tabs */
+  .tab-btn { padding: 0.75rem 1rem; font-size: 0.8rem; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  /* Collection header */
+  .collection-header { flex-direction: column; align-items: flex-start; }
+
+  /* Breadcrumb */
+  .breadcrumb { font-size: 0.8rem; }
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+
+  /* Header */
+  .logo-name { font-size: 0.95rem; }
+
+  /* Hero */
+  .hero-title { font-size: 1.75rem; }
+  .hero-desc { font-size: 0.95rem; }
+  .hero-image-wrap img { height: 220px; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+
+  /* Book grid */
+  .book-grid { grid-template-columns: 1fr; }
+
+  /* Read cards */
+  .read-card { padding: 2rem 1.5rem; }
+  .read-card-btns { flex-direction: column; }
+  .read-card-btns .btn { width: 100%; justify-content: center; }
+
+  /* Collection tabs */
+  .collection-tabs { gap: 0.5rem; }
+  .collection-tab { padding: 0.5rem 1.2rem; font-size: 0.82rem; }
+
+  /* Details */
+  .details-title { font-size: 1.75rem; }
+  .purchase-options { grid-template-columns: 1fr; }
+
+  /* Tab nav */
+  .tab-nav { overflow-x: auto; }
+
+  /* Footer */
+  .footer-bottom-links { flex-wrap: wrap; justify-content: center; }
+
+  /* Toast */
+  .toast-container { left: 1rem; right: 1rem; bottom: 1rem; }
+  .toast { min-width: auto; width: 100%; }
+}
+
+/* ---- Very small screens ---- */
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.5rem; }
+  .section-title { font-size: 1.4rem; }
+  .details-title { font-size: 1.5rem; }
+}
