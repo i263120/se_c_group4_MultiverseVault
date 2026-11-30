@@ -9,82 +9,6 @@
   <link rel="stylesheet" href="../css/responsive.css" />
   <style>
     /* ---- Explore-specific enhancements ---- */
-    .explore-page-hero {
-      padding: 5rem 0 3.5rem;
-      text-align: center;
-      background: linear-gradient(135deg, var(--bg-dark) 0%, #150e30 60%, #0d0820 100%);
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .explore-page-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 60% at 50% 50%, rgba(124,58,237,0.13), transparent 70%),
-        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(201,168,76,0.07), transparent 60%);
-      pointer-events: none;
-    }
-    .explore-page-hero .container { position: relative; z-index: 1; }
-
-    .explore-hero-eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      border: 1px solid var(--border-color);
-      border-radius: 2rem;
-      padding: 0.3rem 1rem;
-      margin-bottom: 1.5rem;
-      background: rgba(201,168,76,0.07);
-    }
-
-    .explore-hero-title {
-      font-family: var(--font-heading);
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      color: var(--cream);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-
-    .explore-hero-desc {
-      color: var(--cream-muted);
-      font-size: 1.05rem;
-      max-width: 560px;
-      margin: 0 auto 3rem;
-      line-height: 1.75;
-    }
-
-    /* Stats row */
-    .explore-stats {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .explore-stat {
-      text-align: center;
-    }
-    .explore-stat-num {
-      font-family: var(--font-heading);
-      font-size: 1.8rem;
-      color: var(--gold);
-      display: block;
-      line-height: 1;
-      margin-bottom: 0.25rem;
-    }
-    .explore-stat-label {
-      font-size: 0.78rem;
-      color: var(--cream-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    .stat-sep { width: 1px; height: 40px; background: var(--border-subtle); }
 
     /* Collections section */
     .collections-section {
@@ -308,39 +232,6 @@
   <main>
 
     <!-- ============================================================
-         HERO
-    ============================================================ -->
-    <section class="explore-page-hero" aria-label="Explore the Vault">
-      <div class="container">
-        <span class="explore-hero-eyebrow">The Vault Collection</span>
-        <h1 class="explore-hero-title">
-          Explore the <span style="color:var(--gold)">Vault</span>
-        </h1>
-        <p class="explore-hero-desc">
-          Every story inside the Vault has been chosen with care. Browse our Comics, Manga and
-          Webtoon collections — then find the one that will keep you up past midnight.
-        </p>
-
-        <div class="explore-stats">
-          <div class="explore-stat">
-            <span class="explore-stat-num">4</span>
-            <span class="explore-stat-label">Comics</span>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="explore-stat">
-            <span class="explore-stat-num">4</span>
-            <span class="explore-stat-label">Manga</span>
-          </div>
-          <div class="stat-sep"></div>
-          <div class="explore-stat">
-            <span class="explore-stat-num">PKR</span>
-            <span class="explore-stat-label">Currency</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
          JOIN THE VAULT
     ============================================================ -->
     <section class="join-vault-section" id="join-vault" aria-label="Join the Vault">
@@ -395,8 +286,8 @@
               look stunning on any shelf.
             </p>
             <div class="read-card-btns">
-              <a href="explore.html?collection=comics" class="btn btn-primary">Shop Comics</a>
-              <a href="explore.html?collection=manga" class="btn btn-outline">Shop Manga</a>
+              <a href="explore.html?collection=comics#collections" class="btn btn-primary">Shop Comics</a>
+              <a href="explore.html?collection=manga#collections" class="btn btn-outline">Shop Manga</a>
             </div>
           </div>
 
@@ -425,7 +316,7 @@
     <!-- ============================================================
          COLLECTIONS
     ============================================================ -->
-    <section class="collections-section" aria-label="Browse collections">
+    <section class="collections-section" id="collections" aria-label="Browse collections">
       <div class="container">
 
         <!-- TABS -->
@@ -564,8 +455,8 @@
   <script src="../js/main.js"></script>
   <script>
     /* ============================================================
-       Explore page — build book cards from product data & handle
-       URL param ?collection=comics|manga|webtoons
+       Explore page — build book cards, handle ?collection= param,
+       and smooth-scroll to the collections section with header offset
     ============================================================ */
     (function () {
 
@@ -612,19 +503,52 @@
         mangaGrid.innerHTML = MULTIVERSE_PRODUCTS.manga.map(buildBookCard).join('');
       }
 
-      /* Handle ?collection= URL param */
-      const params = new URLSearchParams(window.location.search);
-      const col    = (params.get('collection') || '').toLowerCase();
-      if (col === 'manga' || col === 'webtoons') {
-        // Activate the correct tab
+      /* ---- Scroll helper: jumps to #collections accounting for sticky header ---- */
+      function scrollToCollections() {
+        const target = document.getElementById('collections');
+        if (!target) return;
+        const header = document.querySelector('.site-header');
+        const headerH = header ? header.getBoundingClientRect().height : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerH - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+
+      /* ---- Activate a collection tab by name ---- */
+      function activateCollection(col) {
         document.querySelectorAll('.collection-tab').forEach(t => {
-          t.classList.toggle('active', t.dataset.collection === col);
-          t.setAttribute('aria-selected', t.dataset.collection === col ? 'true' : 'false');
+          const match = t.dataset.collection === col;
+          t.classList.toggle('active', match);
+          t.setAttribute('aria-selected', match ? 'true' : 'false');
         });
         document.querySelectorAll('.collection-panel').forEach(p => {
           p.classList.toggle('active', p.id === 'panel-' + col);
         });
       }
+
+      /* ---- Handle ?collection= URL param on page load ---- */
+      const params = new URLSearchParams(window.location.search);
+      const col    = (params.get('collection') || '').toLowerCase();
+      const validCols = ['comics', 'manga', 'webtoons'];
+
+      if (validCols.includes(col)) {
+        activateCollection(col);
+
+        /* Scroll to collections after the browser has painted, so heights are correct.
+           Use a small timeout as a reliable cross-browser fallback after rendering. */
+        if (window.location.hash === '#collections') {
+          requestAnimationFrame(function () {
+            setTimeout(scrollToCollections, 80);
+          });
+        }
+      }
+
+      /* ---- Wire up tab-click buttons to also scroll on the same page ---- */
+      document.querySelectorAll('.collection-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activateCollection(tab.dataset.collection);
+          scrollToCollections();
+        });
+      });
 
     })();
   </script>
