@@ -23,7 +23,7 @@ Website name: Multiverse Vault
 
 Tagline: Read. Collect. Belong.
 
-Theme: A fantasy-inspired comic, manga and illustrated bookstore.
+Theme: A fantasy-inspired comic, manga and illustrated bookstore
 
 Follow the existing shared design system:
 - Deep midnight purple backgrounds.
